@@ -1,0 +1,5 @@
+C     PRINT A GREETING
+      PRINT 10
+   10 FORMAT (13H HELLO, WORLD)
+      STOP
+      END

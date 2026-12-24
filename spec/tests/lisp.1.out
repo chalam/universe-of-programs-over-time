@@ -1,0 +1,36 @@
+(A B C)
+42
+-7
+NIL
+T
+NIL
+A
+NIL
+(1 . 2)
+(1 2 . 3)
+(A B C)
+T
+NIL
+T
+NIL
+T
+14
+-7
+T
+(2 . 1)
+YES
+N
+10
+FA
+FB
+5040
+120
+REST
+((2 3) 4)
+APP
+APPA
+(A B C (D) E)
+MAP
+MAPA
+(1 4 9 16)
+(A (B . C) D)

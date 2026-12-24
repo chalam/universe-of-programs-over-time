@@ -1,0 +1,30 @@
+C     ALL SOLUTIONS OF THE EIGHT QUEENS PROBLEM
+C     K(I) IS THE COLUMN OF THE QUEEN IN ROW I
+      DIMENSION K(8)
+      NSOL=0
+      I=1
+   10 K(I)=0
+   20 K(I)=K(I)+1
+      IF (K(I)-8) 30,30,70
+   30 IF (I-1) 50,50,35
+   35 M=I-1
+      DO 40 J=1,M
+      IDIFF=XABSF(K(I)-K(J))
+      IF (IDIFF) 37,20,37
+   37 IF (IDIFF-(I-J)) 40,20,40
+   40 CONTINUE
+   50 IF (I-8) 55,60,60
+   55 I=I+1
+      GO TO 10
+   60 NSOL=NSOL+1
+      IF (NSOL-1) 20,65,20
+   65 PRINT 200, (K(J),J=1,8)
+      GO TO 20
+C     ROW EXHAUSTED, GO BACK ONE
+   70 I=I-1
+      IF (I) 80,80,20
+   80 PRINT 210, NSOL
+      STOP
+  200 FORMAT (1H 8I2)
+  210 FORMAT (1H I3,10H SOLUTIONS)
+      END

@@ -1,0 +1,161 @@
+<HTML>
+<HEAD>
+<TITLE>Line Editor</TITLE>
+<SCRIPT LANGUAGE="JavaScript">
+<!-- hide from old browsers
+var text = "";
+function nextLine() {
+  var end = text.indexOf("\n");
+  var line = text.substring(0, end);
+  text = text.substring(end + 1, text.length);
+  if (line.charAt(line.length - 1) == "\r")
+    line = line.substring(0, line.length - 1);
+  return line;
+}
+
+function Lines() {
+  this.length = 0;
+}
+var lines = new Lines();
+var changed = null;
+var previous = null;
+var out = "";
+function add(line) {
+  changed.length++;
+  changed[changed.length] = line;
+}
+function copy(first, last) {
+  for (var i = first; i <= last; i++)
+    add(lines[i]);
+}
+function begin(last) {
+  changed = new Lines();
+  copy(1, last);
+}
+function finish(first) {
+  copy(first, lines.length);
+  previous = lines;
+  lines = changed;
+  return true;
+}
+function inRange(m, n) {
+  return 1 <= m && m <= n && n <= lines.length;
+}
+function show(i) {
+  out += i + " " + lines[i] + "\n";
+}
+function appendLines(k) {
+  var valid = 0 <= k && k <= lines.length;
+  if (valid)
+    begin(k);
+  var line = nextLine();
+  while (line != ".") {
+    if (valid)
+      add(line);
+    line = nextLine();
+  }
+  return valid && finish(k + 1);
+}
+function deleteLines(m, n) {
+  if (!inRange(m, n))
+    return false;
+  begin(m - 1);
+  return finish(n + 1);
+}
+function moveLines(m, n, k) {
+  if (!inRange(m, n) || k < 0 || k > lines.length || (m <= k && k < n))
+    return false;
+  if (k < m) {
+    begin(k);
+    copy(m, n);
+    copy(k + 1, m - 1);
+    return finish(n + 1);
+  }
+  begin(m - 1);
+  copy(n + 1, k);
+  copy(m, n);
+  return finish(k + 1);
+}
+function substitute(n, from, to) {
+  if (!inRange(n, n))
+    return false;
+  var line = lines[n];
+  var start = line.indexOf(from);
+  if (start < 0)
+    return false;
+  begin(n - 1);
+  add(line.substring(0, start) + to +
+    line.substring(start + from.length, line.length));
+  return finish(n + 1);
+}
+function printLines(m, n) {
+  if (!inRange(m, n))
+    return false;
+  for (var i = m; i <= n; i++)
+    show(i);
+  return true;
+}
+function findText(s) {
+  for (var i = 1; i <= lines.length; i++)
+    if (lines[i].indexOf(s) >= 0)
+      show(i);
+  return true;
+}
+function undo() {
+  if (previous == null)
+    return false;
+  changed = previous;
+  return finish(lines.length + 1);
+}
+function field(s, delimiter, n) {
+  for (var i = 1; i <= n; i++) {
+    var start = s.indexOf(delimiter);
+    s = start < 0 ? "" : s.substring(start + 1, s.length);
+  }
+  var end = s.indexOf(delimiter);
+  return end < 0 ? s : s.substring(0, end);
+}
+function argument(command, n) {
+  return parseInt(field(command, " ", n), 10);
+}
+function execute(command) {
+  var c = command.charAt(0);
+  var m = argument(command, 1);
+  var n = argument(command, 2);
+  if (c == "A")
+    return appendLines(m);
+  if (c == "D")
+    return deleteLines(m, n);
+  if (c == "M")
+    return moveLines(m, n, argument(command, 3));
+  if (c == "S")
+    return substitute(m, field(command, "/", 1), field(command, "/", 2));
+  if (c == "P")
+    return printLines(m, n);
+  if (c == "F")
+    return findText(field(command, "/", 1));
+  if (c == "U")
+    return undo();
+  return false;
+}
+function edit(form) {
+  text = form.input.value + "\n";
+  var command = nextLine();
+  while (command != "Q") {
+    if (!execute(command))
+      out += "?\n";
+    command = nextLine();
+  }
+  form.output.value = out;
+}
+// -->
+</SCRIPT>
+</HEAD>
+<BODY>
+<FORM NAME="main">
+<TEXTAREA NAME="input" ROWS=10 COLS=72></TEXTAREA><BR>
+<INPUT TYPE="button" VALUE="Run" onClick="edit(this.form)"><BR>
+<TEXTAREA NAME="output" ROWS=20 COLS=72></TEXTAREA>
+</FORM>
+</BODY>
+</HTML>

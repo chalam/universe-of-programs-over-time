@@ -1,0 +1,180 @@
+<HTML>
+<HEAD>
+<TITLE>Lisp</TITLE>
+<SCRIPT LANGUAGE="JavaScript">
+<!-- hide from old browsers
+var text = "";
+function nextLine() {
+  var end = text.indexOf("\n");
+  var line = text.substring(0, end);
+  text = text.substring(end + 1, text.length);
+  return line;
+}
+
+// Everything is a Cell: kind is "symbol", "number" or "pair".
+function Cell(kind, value) {
+  this.kind = kind;
+  this.value = value;
+  this.car = null;
+  this.cdr = null;
+}
+function symbol(name) {
+  return new Cell("symbol", name);
+}
+function number(n) {
+  return new Cell("number", n);
+}
+function pair(a, d) {
+  var p = new Cell("pair", null);
+  p.car = a;
+  p.cdr = d;
+  return p;
+}
+function truth(condition) {
+  return symbol(condition ? "T" : "NIL");
+}
+function isNil(x) {
+  return x.value == "NIL";
+}
+var line = "";
+var position = 0;
+function skipBlanks() {
+  while (line.charAt(position) == " ")
+    position++;
+  return line.charAt(position);
+}
+function read() {
+  if (skipBlanks() == "(") {
+    position++;
+    return readRest();
+  }
+  var start = position;
+  while (position < line.length && " ()".indexOf(line.charAt(position)) < 0)
+    position++;
+  var word = line.substring(start, position);
+  var c = word.charAt(word.length - 1);
+  if (c >= "0" && c <= "9")
+    return number(parseInt(word, 10));
+  return symbol(word);
+}
+function readRest() {
+  var c = skipBlanks();
+  if (c == ")") {
+    position++;
+    return symbol("NIL");
+  }
+  if (c == ".") {
+    position++;
+    var tail = read();
+    skipBlanks();
+    position++;
+    return tail;
+  }
+  var head = read();
+  return pair(head, readRest());
+}
+function show(x) {
+  if (x.kind != "pair")
+    return "" + x.value;
+  var s = "(" + show(x.car);
+  for (x = x.cdr; x.kind == "pair"; x = x.cdr)
+    s += " " + show(x.car);
+  if (!isNil(x))
+    s += " . " + show(x);
+  return s + ")";
+}
+var globals = null;
+function find(name, list) {
+  for (; list != null; list = list.cdr)
+    if (list.car.value == name)
+      return list.car.cdr;
+  return null;
+}
+function bind(name, value, list) {
+  var binding = symbol(name);
+  binding.cdr = value;
+  return pair(binding, list);
+}
+function evaluate(x, env) {
+  if (x.kind == "number")
+    return x;
+  if (x.kind == "symbol") {
+    var value = find(x.value, env);
+    if (value == null)
+      value = find(x.value, globals);
+    return value == null ? x : value;
+  }
+  var f = x.car.value;
+  if (f == "QUOTE")
+    return x.cdr.car;
+  if (f == "LAMBDA")
+    return x;
+  if (f == "DEFINE") {
+    var name = x.cdr.car;
+    globals = bind(name.value, evaluate(x.cdr.cdr.car, env), globals);
+    return name;
+  }
+  if (f == "COND") {
+    for (var c = x.cdr; !isNil(c); c = c.cdr)
+      if (!isNil(evaluate(c.car.car, env)))
+        return evaluate(c.car.cdr.car, env);
+    return symbol("NIL");
+  }
+  return apply(evaluate(x.car, env), evaluateList(x.cdr, env), env);
+}
+function evaluateList(x, env) {
+  if (isNil(x))
+    return x;
+  var first = evaluate(x.car, env);
+  return pair(first, evaluateList(x.cdr, env));
+}
+function apply(f, args, env) {
+  if (f.kind == "symbol")
+    return builtin(f.value, args.car, args.cdr.car);
+  for (var p = f.cdr.car; !isNil(p); p = p.cdr) {
+    env = bind(p.car.value, args.car, env);
+    args = args.cdr;
+  }
+  return evaluate(f.cdr.cdr.car, env);
+}
+function builtin(f, x, y) {
+  if (f == "CAR")
+    return x.car;
+  if (f == "CDR")
+    return x.cdr;
+  if (f == "CONS")
+    return pair(x, y);
+  if (f == "ATOM")
+    return truth(x.kind != "pair");
+  if (f == "EQ")
+    return truth(x.kind == y.kind && x.value == y.value);
+  if (f == "PLUS")
+    return number(x.value + y.value);
+  if (f == "DIFFERENCE")
+    return number(x.value - y.value);
+  if (f == "TIMES")
+    return number(x.value * y.value);
+  return truth(x.value < y.value);
+}
+function lisp(form) {
+  text = form.input.value + "\n";
+  var out = "";
+  var n = parseInt(nextLine(), 10);
+  for (var i = 1; i <= n; i++) {
+    line = nextLine();
+    position = 0;
+    out += show(evaluate(read(), null)) + "\n";
+  }
+  form.output.value = out;
+}
+// -->
+</SCRIPT>
+</HEAD>
+<BODY>
+<FORM NAME="main">
+<TEXTAREA NAME="input" ROWS=10 COLS=72></TEXTAREA><BR>
+<INPUT TYPE="button" VALUE="Run" onClick="lisp(this.form)"><BR>
+<TEXTAREA NAME="output" ROWS=20 COLS=72></TEXTAREA>
+</FORM>
+</BODY>
+</HTML>

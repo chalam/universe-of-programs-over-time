@@ -1,0 +1,61 @@
+(defvar *variables* (make-hash-table))
+(defvar *line*)
+(defvar *position*)
+
+(defun peek ()
+  "The next non-blank character of the line, or NIL at the end."
+  (setf *position* (position #\Space *line* :start *position* :test #'char/=))
+  (if *position*
+      (char *line* *position*)
+      (progn (setf *position* (length *line*)) nil)))
+
+(defun accept (wanted)
+  (when (eql (peek) wanted)
+    (incf *position*)))
+
+(defun expression ()
+  (let ((value (term)))
+    (loop (cond ((accept #\+) (incf value (term)))
+                ((accept #\-) (decf value (term)))
+                (t (return value))))))
+
+(defun term ()
+  (let ((value (factor)))
+    (loop (cond ((accept #\*) (setf value (* value (factor))))
+                ((accept #\/) (setf value (truncate value (factor))))
+                (t (return value))))))
+
+(defun factor ()
+  (let ((c (peek)))
+    (cond ((accept #\-) (- (factor)))
+          ((accept #\()
+           (prog1 (expression)
+             (unless (accept #\)) (error "Missing )"))))
+          ((null c) (error "Unexpected end"))
+          ((alpha-char-p c)
+           (incf *position*)
+           (gethash c *variables* 0))
+          (t (multiple-value-bind (value end)
+                 (parse-integer *line* :start *position* :junk-allowed t)
+               (unless (and value (digit-char-p c)) (error "Syntax error"))
+               (setf *position* end)
+               value)))))
+
+(defun statement ()
+  (let* ((start *position*)
+         (target (peek)))
+    (when target (incf *position*))
+    (unless (and target (alpha-char-p target) (accept #\=))
+      (setf target nil
+            *position* start))
+    (let ((value (expression)))
+      (when (peek) (error "Syntax error"))
+      (if target
+          (setf (gethash target *variables*) value)
+          (format t "~D~%" value)))))
+
+(loop repeat (parse-integer (read-line))
+      do (let ((*line* (read-line))
+               (*position* 0))
+           (handler-case (statement)
+             (error () (format t "ERROR~%")))))

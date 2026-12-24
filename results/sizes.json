@@ -1,0 +1,1022 @@
+{
+ "mc704/hello": {
+  "lines": 11,
+  "tokens": 22,
+  "chars": 189,
+  "longest": 18
+ },
+ "mc704/primes": {
+  "lines": 78,
+  "tokens": 156,
+  "chars": 1395,
+  "longest": 18
+ },
+ "mc704/sort": {
+  "lines": 98,
+  "tokens": 196,
+  "chars": 1755,
+  "longest": 18
+ },
+ "mc704/payroll": {
+  "lines": 153,
+  "tokens": 306,
+  "chars": 2745,
+  "longest": 18
+ },
+ "mc704/editor": {
+  "lines": 412,
+  "tokens": 824,
+  "chars": 7407,
+  "longest": 18
+ },
+ "sap/hello": {
+  "lines": 10,
+  "tokens": 34,
+  "chars": 229,
+  "longest": 61
+ },
+ "sap/primes": {
+  "lines": 87,
+  "tokens": 291,
+  "chars": 1426,
+  "longest": 59
+ },
+ "sap/sort": {
+  "lines": 107,
+  "tokens": 354,
+  "chars": 1453,
+  "longest": 56
+ },
+ "sap/payroll": {
+  "lines": 168,
+  "tokens": 471,
+  "chars": 2167,
+  "longest": 55
+ },
+ "sap/editor": {
+  "lines": 426,
+  "tokens": 1361,
+  "chars": 4503,
+  "longest": 66
+ },
+ "f2/hello": {
+  "lines": 4,
+  "tokens": 9,
+  "chars": 43,
+  "longest": 31
+ },
+ "f2/primes": {
+  "lines": 16,
+  "tokens": 96,
+  "chars": 191,
+  "longest": 24
+ },
+ "f2/sort": {
+  "lines": 18,
+  "tokens": 131,
+  "chars": 232,
+  "longest": 29
+ },
+ "f2/payroll": {
+  "lines": 31,
+  "tokens": 219,
+  "chars": 610,
+  "longest": 53
+ },
+ "f2/words": {
+  "lines": 71,
+  "tokens": 624,
+  "chars": 1164,
+  "longest": 56
+ },
+ "f2/queens": {
+  "lines": 27,
+  "tokens": 204,
+  "chars": 388,
+  "longest": 34
+ },
+ "f2/linear": {
+  "lines": 38,
+  "tokens": 353,
+  "chars": 552,
+  "longest": 45
+ },
+ "f2/calc": {
+  "lines": 109,
+  "tokens": 790,
+  "chars": 1759,
+  "longest": 65
+ },
+ "f2/lisp": {
+  "lines": 302,
+  "tokens": 2455,
+  "chars": 5376,
+  "longest": 70
+ },
+ "f2/editor": {
+  "lines": 176,
+  "tokens": 1423,
+  "chars": 2861,
+  "longest": 68
+ },
+ "f90/hello": {
+  "lines": 4,
+  "tokens": 11,
+  "chars": 70,
+  "longest": 29
+ },
+ "f90/primes": {
+  "lines": 14,
+  "tokens": 72,
+  "chars": 229,
+  "longest": 37
+ },
+ "f90/sort": {
+  "lines": 13,
+  "tokens": 96,
+  "chars": 216,
+  "longest": 35
+ },
+ "f90/payroll": {
+  "lines": 26,
+  "tokens": 151,
+  "chars": 723,
+  "longest": 71
+ },
+ "f90/words": {
+  "lines": 55,
+  "tokens": 341,
+  "chars": 1018,
+  "longest": 50
+ },
+ "f90/queens": {
+  "lines": 32,
+  "tokens": 184,
+  "chars": 644,
+  "longest": 75
+ },
+ "f90/linear": {
+  "lines": 41,
+  "tokens": 380,
+  "chars": 873,
+  "longest": 68
+ },
+ "f90/calc": {
+  "lines": 112,
+  "tokens": 610,
+  "chars": 2243,
+  "longest": 72
+ },
+ "f90/lisp": {
+  "lines": 231,
+  "tokens": 1580,
+  "chars": 5369,
+  "longest": 79
+ },
+ "f90/editor": {
+  "lines": 123,
+  "tokens": 1129,
+  "chars": 3143,
+  "longest": 78
+ },
+ "lisp15/hello": {
+  "lines": 2,
+  "tokens": 5,
+  "chars": 28,
+  "longest": 24
+ },
+ "lisp15/primes": {
+  "lines": 17,
+  "tokens": 225,
+  "chars": 517,
+  "longest": 71
+ },
+ "lisp15/sort": {
+  "lines": 16,
+  "tokens": 185,
+  "chars": 414,
+  "longest": 71
+ },
+ "lisp15/payroll": {
+  "lines": 45,
+  "tokens": 360,
+  "chars": 1002,
+  "longest": 63
+ },
+ "lisp15/words": {
+  "lines": 51,
+  "tokens": 673,
+  "chars": 1496,
+  "longest": 67
+ },
+ "lisp15/queens": {
+  "lines": 25,
+  "tokens": 281,
+  "chars": 632,
+  "longest": 69
+ },
+ "lisp15/linear": {
+  "lines": 65,
+  "tokens": 785,
+  "chars": 1967,
+  "longest": 70
+ },
+ "lisp15/calc": {
+  "lines": 73,
+  "tokens": 743,
+  "chars": 1737,
+  "longest": 55
+ },
+ "lisp15/lisp": {
+  "lines": 51,
+  "tokens": 618,
+  "chars": 1478,
+  "longest": 61
+ },
+ "lisp15/editor": {
+  "lines": 107,
+  "tokens": 1348,
+  "chars": 3172,
+  "longest": 67
+ },
+ "cl/hello": {
+  "lines": 1,
+  "tokens": 4,
+  "chars": 27,
+  "longest": 27
+ },
+ "cl/primes": {
+  "lines": 8,
+  "tokens": 83,
+  "chars": 264,
+  "longest": 78
+ },
+ "cl/sort": {
+  "lines": 2,
+  "tokens": 31,
+  "chars": 93,
+  "longest": 52
+ },
+ "cl/payroll": {
+  "lines": 20,
+  "tokens": 167,
+  "chars": 630,
+  "longest": 78
+ },
+ "cl/words": {
+  "lines": 19,
+  "tokens": 210,
+  "chars": 648,
+  "longest": 77
+ },
+ "cl/queens": {
+  "lines": 14,
+  "tokens": 120,
+  "chars": 487,
+  "longest": 78
+ },
+ "cl/linear": {
+  "lines": 39,
+  "tokens": 392,
+  "chars": 1073,
+  "longest": 77
+ },
+ "cl/calc": {
+  "lines": 54,
+  "tokens": 452,
+  "chars": 1570,
+  "longest": 78
+ },
+ "cl/lisp": {
+  "lines": 30,
+  "tokens": 313,
+  "chars": 903,
+  "longest": 68
+ },
+ "cl/editor": {
+  "lines": 69,
+  "tokens": 662,
+  "chars": 2316,
+  "longest": 78
+ },
+ "cob60/hello": {
+  "lines": 11,
+  "tokens": 35,
+  "chars": 208,
+  "longest": 34
+ },
+ "cob60/primes": {
+  "lines": 55,
+  "tokens": 274,
+  "chars": 1479,
+  "longest": 63
+ },
+ "cob60/sort": {
+  "lines": 70,
+  "tokens": 403,
+  "chars": 2080,
+  "longest": 65
+ },
+ "cob60/payroll": {
+  "lines": 111,
+  "tokens": 624,
+  "chars": 3331,
+  "longest": 65
+ },
+ "cob60/words": {
+  "lines": 98,
+  "tokens": 590,
+  "chars": 2938,
+  "longest": 65
+ },
+ "cob60/queens": {
+  "lines": 76,
+  "tokens": 406,
+  "chars": 1993,
+  "longest": 62
+ },
+ "cob60/linear": {
+  "lines": 125,
+  "tokens": 842,
+  "chars": 3859,
+  "longest": 65
+ },
+ "cob60/calc": {
+  "lines": 177,
+  "tokens": 965,
+  "chars": 5082,
+  "longest": 70
+ },
+ "cob60/lisp": {
+  "lines": 384,
+  "tokens": 2311,
+  "chars": 10060,
+  "longest": 71
+ },
+ "cob60/editor": {
+  "lines": 248,
+  "tokens": 1508,
+  "chars": 6882,
+  "longest": 68
+ },
+ "cob85/hello": {
+  "lines": 5,
+  "tokens": 15,
+  "chars": 92,
+  "longest": 33
+ },
+ "cob85/primes": {
+  "lines": 42,
+  "tokens": 189,
+  "chars": 1020,
+  "longest": 68
+ },
+ "cob85/sort": {
+  "lines": 46,
+  "tokens": 171,
+  "chars": 998,
+  "longest": 54
+ },
+ "cob85/payroll": {
+  "lines": 84,
+  "tokens": 442,
+  "chars": 2434,
+  "longest": 66
+ },
+ "cob85/words": {
+  "lines": 78,
+  "tokens": 350,
+  "chars": 1867,
+  "longest": 62
+ },
+ "cob85/queens": {
+  "lines": 67,
+  "tokens": 306,
+  "chars": 1598,
+  "longest": 68
+ },
+ "cob85/linear": {
+  "lines": 96,
+  "tokens": 610,
+  "chars": 2658,
+  "longest": 70
+ },
+ "cob85/calc": {
+  "lines": 203,
+  "tokens": 818,
+  "chars": 4561,
+  "longest": 71
+ },
+ "cob85/lisp": {
+  "lines": 402,
+  "tokens": 1946,
+  "chars": 9151,
+  "longest": 68
+ },
+ "cob85/editor": {
+  "lines": 244,
+  "tokens": 1095,
+  "chars": 5466,
+  "longest": 71
+ },
+ "c/hello": {
+  "lines": 4,
+  "tokens": 10,
+  "chars": 33,
+  "longest": 26
+ },
+ "c/primes": {
+  "lines": 13,
+  "tokens": 85,
+  "chars": 168,
+  "longest": 32
+ },
+ "c/sort": {
+  "lines": 17,
+  "tokens": 129,
+  "chars": 242,
+  "longest": 41
+ },
+ "c/payroll": {
+  "lines": 36,
+  "tokens": 197,
+  "chars": 576,
+  "longest": 51
+ },
+ "c/words": {
+  "lines": 39,
+  "tokens": 253,
+  "chars": 652,
+  "longest": 57
+ },
+ "c/queens": {
+  "lines": 37,
+  "tokens": 196,
+  "chars": 441,
+  "longest": 44
+ },
+ "c/linear": {
+  "lines": 53,
+  "tokens": 445,
+  "chars": 789,
+  "longest": 40
+ },
+ "c/calc": {
+  "lines": 104,
+  "tokens": 504,
+  "chars": 1234,
+  "longest": 36
+ },
+ "c/lisp": {
+  "lines": 239,
+  "tokens": 1539,
+  "chars": 3843,
+  "longest": 64
+ },
+ "c/editor": {
+  "lines": 176,
+  "tokens": 1152,
+  "chars": 2491,
+  "longest": 58
+ },
+ "hs10/hello": {
+  "lines": 2,
+  "tokens": 10,
+  "chars": 68,
+  "longest": 52
+ },
+ "hs10/primes": {
+  "lines": 6,
+  "tokens": 83,
+  "chars": 240,
+  "longest": 80
+ },
+ "hs10/sort": {
+  "lines": 8,
+  "tokens": 92,
+  "chars": 271,
+  "longest": 79
+ },
+ "hs10/payroll": {
+  "lines": 22,
+  "tokens": 291,
+  "chars": 990,
+  "longest": 93
+ },
+ "hs10/words": {
+  "lines": 14,
+  "tokens": 205,
+  "chars": 599,
+  "longest": 85
+ },
+ "hs10/queens": {
+  "lines": 10,
+  "tokens": 123,
+  "chars": 399,
+  "longest": 69
+ },
+ "hs10/linear": {
+  "lines": 30,
+  "tokens": 342,
+  "chars": 1176,
+  "longest": 85
+ },
+ "hs10/calc": {
+  "lines": 48,
+  "tokens": 567,
+  "chars": 1900,
+  "longest": 74
+ },
+ "hs10/lisp": {
+  "lines": 73,
+  "tokens": 811,
+  "chars": 2912,
+  "longest": 95
+ },
+ "hs10/editor": {
+  "lines": 60,
+  "tokens": 782,
+  "chars": 2683,
+  "longest": 94
+ },
+ "hs98/hello": {
+  "lines": 2,
+  "tokens": 9,
+  "chars": 43,
+  "longest": 30
+ },
+ "hs98/primes": {
+  "lines": 9,
+  "tokens": 83,
+  "chars": 235,
+  "longest": 75
+ },
+ "hs98/sort": {
+  "lines": 6,
+  "tokens": 49,
+  "chars": 166,
+  "longest": 53
+ },
+ "hs98/payroll": {
+  "lines": 20,
+  "tokens": 237,
+  "chars": 911,
+  "longest": 93
+ },
+ "hs98/words": {
+  "lines": 7,
+  "tokens": 105,
+  "chars": 323,
+  "longest": 82
+ },
+ "hs98/queens": {
+  "lines": 10,
+  "tokens": 125,
+  "chars": 363,
+  "longest": 70
+ },
+ "hs98/linear": {
+  "lines": 24,
+  "tokens": 247,
+  "chars": 856,
+  "longest": 70
+ },
+ "hs98/calc": {
+  "lines": 42,
+  "tokens": 523,
+  "chars": 1680,
+  "longest": 84
+ },
+ "hs98/lisp": {
+  "lines": 73,
+  "tokens": 791,
+  "chars": 2875,
+  "longest": 81
+ },
+ "hs98/editor": {
+  "lines": 60,
+  "tokens": 743,
+  "chars": 2369,
+  "longest": 75
+ },
+ "py0/hello": {
+  "lines": 1,
+  "tokens": 2,
+  "chars": 20,
+  "longest": 20
+ },
+ "py0/primes": {
+  "lines": 8,
+  "tokens": 80,
+  "chars": 212,
+  "longest": 51
+ },
+ "py0/sort": {
+  "lines": 7,
+  "tokens": 56,
+  "chars": 172,
+  "longest": 55
+ },
+ "py0/payroll": {
+  "lines": 21,
+  "tokens": 194,
+  "chars": 622,
+  "longest": 75
+ },
+ "py0/words": {
+  "lines": 10,
+  "tokens": 109,
+  "chars": 316,
+  "longest": 60
+ },
+ "py0/queens": {
+  "lines": 16,
+  "tokens": 123,
+  "chars": 345,
+  "longest": 60
+ },
+ "py0/linear": {
+  "lines": 39,
+  "tokens": 417,
+  "chars": 890,
+  "longest": 74
+ },
+ "py0/calc": {
+  "lines": 59,
+  "tokens": 459,
+  "chars": 1517,
+  "longest": 74
+ },
+ "py0/lisp": {
+  "lines": 83,
+  "tokens": 684,
+  "chars": 1942,
+  "longest": 56
+ },
+ "py0/editor": {
+  "lines": 75,
+  "tokens": 798,
+  "chars": 2038,
+  "longest": 71
+ },
+ "py3/hello": {
+  "lines": 1,
+  "tokens": 4,
+  "chars": 21,
+  "longest": 21
+ },
+ "py3/primes": {
+  "lines": 7,
+  "tokens": 64,
+  "chars": 149,
+  "longest": 40
+ },
+ "py3/sort": {
+  "lines": 3,
+  "tokens": 37,
+  "chars": 99,
+  "longest": 46
+ },
+ "py3/payroll": {
+  "lines": 13,
+  "tokens": 138,
+  "chars": 516,
+  "longest": 76
+ },
+ "py3/words": {
+  "lines": 6,
+  "tokens": 72,
+  "chars": 198,
+  "longest": 76
+ },
+ "py3/queens": {
+  "lines": 8,
+  "tokens": 78,
+  "chars": 229,
+  "longest": 50
+ },
+ "py3/linear": {
+  "lines": 21,
+  "tokens": 245,
+  "chars": 540,
+  "longest": 67
+ },
+ "py3/calc": {
+  "lines": 55,
+  "tokens": 365,
+  "chars": 1120,
+  "longest": 66
+ },
+ "py3/lisp": {
+  "lines": 73,
+  "tokens": 599,
+  "chars": 1729,
+  "longest": 83
+ },
+ "py3/editor": {
+  "lines": 57,
+  "tokens": 531,
+  "chars": 1633,
+  "longest": 79
+ },
+ "js1/hello": {
+  "lines": 8,
+  "tokens": 39,
+  "chars": 129,
+  "longest": 33
+ },
+ "js1/primes": {
+  "lines": 33,
+  "tokens": 224,
+  "chars": 643,
+  "longest": 65
+ },
+ "js1/sort": {
+  "lines": 45,
+  "tokens": 346,
+  "chars": 924,
+  "longest": 70
+ },
+ "js1/payroll": {
+  "lines": 61,
+  "tokens": 459,
+  "chars": 1506,
+  "longest": 73
+ },
+ "js1/words": {
+  "lines": 70,
+  "tokens": 502,
+  "chars": 1438,
+  "longest": 69
+ },
+ "js1/queens": {
+  "lines": 36,
+  "tokens": 226,
+  "chars": 592,
+  "longest": 61
+ },
+ "js1/linear": {
+  "lines": 78,
+  "tokens": 702,
+  "chars": 1659,
+  "longest": 67
+ },
+ "js1/calc": {
+  "lines": 126,
+  "tokens": 746,
+  "chars": 2302,
+  "longest": 71
+ },
+ "js1/lisp": {
+  "lines": 176,
+  "tokens": 1273,
+  "chars": 3625,
+  "longest": 76
+ },
+ "js1/editor": {
+  "lines": 158,
+  "tokens": 1108,
+  "chars": 3131,
+  "longest": 73
+ },
+ "es6/hello": {
+  "lines": 1,
+  "tokens": 7,
+  "chars": 28,
+  "longest": 28
+ },
+ "es6/primes": {
+  "lines": 8,
+  "tokens": 97,
+  "chars": 252,
+  "longest": 58
+ },
+ "es6/sort": {
+  "lines": 3,
+  "tokens": 68,
+  "chars": 171,
+  "longest": 87
+ },
+ "es6/payroll": {
+  "lines": 21,
+  "tokens": 205,
+  "chars": 680,
+  "longest": 83
+ },
+ "es6/words": {
+  "lines": 9,
+  "tokens": 140,
+  "chars": 332,
+  "longest": 66
+ },
+ "es6/queens": {
+  "lines": 15,
+  "tokens": 127,
+  "chars": 356,
+  "longest": 57
+ },
+ "es6/linear": {
+  "lines": 30,
+  "tokens": 427,
+  "chars": 898,
+  "longest": 98
+ },
+ "es6/calc": {
+  "lines": 58,
+  "tokens": 506,
+  "chars": 1465,
+  "longest": 73
+ },
+ "es6/lisp": {
+  "lines": 79,
+  "tokens": 758,
+  "chars": 2027,
+  "longest": 90
+ },
+ "es6/editor": {
+  "lines": 74,
+  "tokens": 648,
+  "chars": 1878,
+  "longest": 89
+ },
+ "j10/hello": {
+  "lines": 5,
+  "tokens": 26,
+  "chars": 97,
+  "longest": 44
+ },
+ "j10/primes": {
+  "lines": 16,
+  "tokens": 128,
+  "chars": 371,
+  "longest": 63
+ },
+ "j10/sort": {
+  "lines": 25,
+  "tokens": 216,
+  "chars": 514,
+  "longest": 66
+ },
+ "j10/payroll": {
+  "lines": 39,
+  "tokens": 358,
+  "chars": 1212,
+  "longest": 97
+ },
+ "j10/words": {
+  "lines": 53,
+  "tokens": 396,
+  "chars": 1152,
+  "longest": 70
+ },
+ "j10/queens": {
+  "lines": 40,
+  "tokens": 248,
+  "chars": 725,
+  "longest": 60
+ },
+ "j10/linear": {
+  "lines": 58,
+  "tokens": 580,
+  "chars": 1295,
+  "longest": 77
+ },
+ "j10/calc": {
+  "lines": 108,
+  "tokens": 623,
+  "chars": 1974,
+  "longest": 86
+ },
+ "j10/lisp": {
+  "lines": 176,
+  "tokens": 1200,
+  "chars": 3424,
+  "longest": 69
+ },
+ "j10/editor": {
+  "lines": 140,
+  "tokens": 1018,
+  "chars": 3416,
+  "longest": 82
+ },
+ "j17/hello": {
+  "lines": 5,
+  "tokens": 26,
+  "chars": 97,
+  "longest": 44
+ },
+ "j17/primes": {
+  "lines": 14,
+  "tokens": 110,
+  "chars": 302,
+  "longest": 49
+ },
+ "j17/sort": {
+  "lines": 15,
+  "tokens": 109,
+  "chars": 314,
+  "longest": 50
+ },
+ "j17/payroll": {
+  "lines": 29,
+  "tokens": 315,
+  "chars": 975,
+  "longest": 97
+ },
+ "j17/words": {
+  "lines": 16,
+  "tokens": 153,
+  "chars": 500,
+  "longest": 87
+ },
+ "j17/queens": {
+  "lines": 34,
+  "tokens": 294,
+  "chars": 969,
+  "longest": 80
+ },
+ "j17/linear": {
+  "lines": 49,
+  "tokens": 458,
+  "chars": 959,
+  "longest": 73
+ },
+ "j17/calc": {
+  "lines": 81,
+  "tokens": 564,
+  "chars": 1905,
+  "longest": 83
+ },
+ "j17/lisp": {
+  "lines": 116,
+  "tokens": 1207,
+  "chars": 3467,
+  "longest": 94
+ },
+ "j17/editor": {
+  "lines": 94,
+  "tokens": 889,
+  "chars": 2796,
+  "longest": 95
+ },
+ "claude/hello": {
+  "lines": 1,
+  "tokens": 4,
+  "chars": 18,
+  "longest": 18
+ },
+ "claude/primes": {
+  "lines": 2,
+  "tokens": 21,
+  "chars": 79,
+  "longest": 71
+ },
+ "claude/sort": {
+  "lines": 2,
+  "tokens": 28,
+  "chars": 120,
+  "longest": 70
+ },
+ "claude/payroll": {
+  "lines": 8,
+  "tokens": 103,
+  "chars": 487,
+  "longest": 71
+ },
+ "claude/words": {
+  "lines": 4,
+  "tokens": 45,
+  "chars": 216,
+  "longest": 69
+ },
+ "claude/queens": {
+  "lines": 4,
+  "tokens": 50,
+  "chars": 228,
+  "longest": 70
+ },
+ "claude/linear": {
+  "lines": 5,
+  "tokens": 64,
+  "chars": 297,
+  "longest": 71
+ },
+ "claude/calc": {
+  "lines": 8,
+  "tokens": 101,
+  "chars": 496,
+  "longest": 71
+ },
+ "claude/lisp": {
+  "lines": 10,
+  "tokens": 146,
+  "chars": 625,
+  "longest": 72
+ },
+ "claude/editor": {
+  "lines": 16,
+  "tokens": 232,
+  "chars": 865,
+  "longest": 71
+ }
+}

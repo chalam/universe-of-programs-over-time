@@ -1,0 +1,642 @@
+{
+ "c/calc": [
+  "PASS",
+  "1 tests on V7 Unix"
+ ],
+ "c/editor": [
+  "PASS",
+  "6 tests on V7 Unix"
+ ],
+ "c/hello": [
+  "PASS",
+  "1 tests on V7 Unix"
+ ],
+ "c/linear": [
+  "PASS",
+  "4 tests on V7 Unix"
+ ],
+ "c/lisp": [
+  "PASS",
+  "1 tests on V7 Unix"
+ ],
+ "c/payroll": [
+  "PASS",
+  "5 tests on V7 Unix"
+ ],
+ "c/primes": [
+  "PASS",
+  "3 tests on V7 Unix"
+ ],
+ "c/queens": [
+  "PASS",
+  "1 tests on V7 Unix"
+ ],
+ "c/sort": [
+  "PASS",
+  "3 tests on V7 Unix"
+ ],
+ "c/words": [
+  "PASS",
+  "3 tests on V7 Unix"
+ ],
+ "cl/calc": [
+  "PASS",
+  "1 tests"
+ ],
+ "cl/editor": [
+  "PASS",
+  "6 tests"
+ ],
+ "cl/hello": [
+  "PASS",
+  "1 tests"
+ ],
+ "cl/linear": [
+  "PASS",
+  "4 tests"
+ ],
+ "cl/lisp": [
+  "PASS",
+  "1 tests"
+ ],
+ "cl/payroll": [
+  "PASS",
+  "5 tests"
+ ],
+ "cl/primes": [
+  "PASS",
+  "3 tests"
+ ],
+ "cl/queens": [
+  "PASS",
+  "1 tests"
+ ],
+ "cl/sort": [
+  "PASS",
+  "3 tests"
+ ],
+ "cl/words": [
+  "PASS",
+  "3 tests"
+ ],
+ "cob60/calc": [
+  "PASS",
+  "1 tests"
+ ],
+ "cob60/editor": [
+  "PASS",
+  "6 tests"
+ ],
+ "cob60/hello": [
+  "PASS",
+  "1 tests"
+ ],
+ "cob60/linear": [
+  "PASS",
+  "4 tests"
+ ],
+ "cob60/lisp": [
+  "PASS",
+  "1 tests"
+ ],
+ "cob60/payroll": [
+  "PASS",
+  "5 tests"
+ ],
+ "cob60/primes": [
+  "PASS",
+  "3 tests"
+ ],
+ "cob60/queens": [
+  "PASS",
+  "1 tests"
+ ],
+ "cob60/sort": [
+  "PASS",
+  "3 tests"
+ ],
+ "cob60/words": [
+  "PASS",
+  "3 tests"
+ ],
+ "cob85/calc": [
+  "PASS",
+  "1 tests"
+ ],
+ "cob85/editor": [
+  "PASS",
+  "3 tests"
+ ],
+ "cob85/hello": [
+  "PASS",
+  "1 tests"
+ ],
+ "cob85/linear": [
+  "PASS",
+  "4 tests"
+ ],
+ "cob85/lisp": [
+  "PASS",
+  "1 tests"
+ ],
+ "cob85/payroll": [
+  "PASS",
+  "3 tests"
+ ],
+ "cob85/primes": [
+  "PASS",
+  "3 tests"
+ ],
+ "cob85/queens": [
+  "PASS",
+  "1 tests"
+ ],
+ "cob85/sort": [
+  "PASS",
+  "3 tests"
+ ],
+ "cob85/words": [
+  "PASS",
+  "3 tests"
+ ],
+ "es6/calc": [
+  "PASS",
+  "1 tests"
+ ],
+ "es6/editor": [
+  "PASS",
+  "6 tests"
+ ],
+ "es6/hello": [
+  "PASS",
+  "1 tests"
+ ],
+ "es6/linear": [
+  "PASS",
+  "4 tests"
+ ],
+ "es6/lisp": [
+  "PASS",
+  "1 tests"
+ ],
+ "es6/payroll": [
+  "PASS",
+  "5 tests"
+ ],
+ "es6/primes": [
+  "PASS",
+  "3 tests"
+ ],
+ "es6/queens": [
+  "PASS",
+  "1 tests"
+ ],
+ "es6/sort": [
+  "PASS",
+  "3 tests"
+ ],
+ "es6/words": [
+  "PASS",
+  "3 tests"
+ ],
+ "f2/calc": [
+  "PASS",
+  "1 tests"
+ ],
+ "f2/editor": [
+  "PASS",
+  "6 tests"
+ ],
+ "f2/hello": [
+  "PASS",
+  "1 tests"
+ ],
+ "f2/linear": [
+  "PASS",
+  "4 tests"
+ ],
+ "f2/lisp": [
+  "PASS",
+  "1 tests"
+ ],
+ "f2/payroll": [
+  "PASS",
+  "5 tests"
+ ],
+ "f2/primes": [
+  "PASS",
+  "3 tests"
+ ],
+ "f2/queens": [
+  "PASS",
+  "1 tests"
+ ],
+ "f2/sort": [
+  "PASS",
+  "3 tests"
+ ],
+ "f2/words": [
+  "PASS",
+  "3 tests"
+ ],
+ "f90/calc": [
+  "PASS",
+  "1 tests"
+ ],
+ "f90/editor": [
+  "PASS",
+  "3 tests"
+ ],
+ "f90/hello": [
+  "PASS",
+  "1 tests"
+ ],
+ "f90/linear": [
+  "PASS",
+  "4 tests"
+ ],
+ "f90/lisp": [
+  "PASS",
+  "1 tests"
+ ],
+ "f90/payroll": [
+  "PASS",
+  "3 tests"
+ ],
+ "f90/primes": [
+  "PASS",
+  "3 tests"
+ ],
+ "f90/queens": [
+  "PASS",
+  "1 tests"
+ ],
+ "f90/sort": [
+  "PASS",
+  "3 tests"
+ ],
+ "f90/words": [
+  "PASS",
+  "3 tests"
+ ],
+ "hs10/calc": [
+  "PASS",
+  "1 tests"
+ ],
+ "hs10/editor": [
+  "PASS",
+  "3 tests"
+ ],
+ "hs10/hello": [
+  "PASS",
+  "1 tests"
+ ],
+ "hs10/linear": [
+  "PASS",
+  "4 tests"
+ ],
+ "hs10/lisp": [
+  "PASS",
+  "1 tests"
+ ],
+ "hs10/payroll": [
+  "PASS",
+  "3 tests"
+ ],
+ "hs10/primes": [
+  "PASS",
+  "3 tests"
+ ],
+ "hs10/queens": [
+  "PASS",
+  "1 tests"
+ ],
+ "hs10/sort": [
+  "PASS",
+  "3 tests"
+ ],
+ "hs10/words": [
+  "PASS",
+  "3 tests"
+ ],
+ "hs98/calc": [
+  "PASS",
+  "1 tests"
+ ],
+ "hs98/editor": [
+  "PASS",
+  "3 tests"
+ ],
+ "hs98/hello": [
+  "PASS",
+  "1 tests"
+ ],
+ "hs98/linear": [
+  "PASS",
+  "4 tests"
+ ],
+ "hs98/lisp": [
+  "PASS",
+  "1 tests"
+ ],
+ "hs98/payroll": [
+  "PASS",
+  "3 tests"
+ ],
+ "hs98/primes": [
+  "PASS",
+  "3 tests"
+ ],
+ "hs98/queens": [
+  "PASS",
+  "1 tests"
+ ],
+ "hs98/sort": [
+  "PASS",
+  "3 tests"
+ ],
+ "hs98/words": [
+  "PASS",
+  "3 tests"
+ ],
+ "j10/calc": [
+  "PASS",
+  "1 tests"
+ ],
+ "j10/editor": [
+  "PASS",
+  "6 tests"
+ ],
+ "j10/hello": [
+  "PASS",
+  "1 tests"
+ ],
+ "j10/linear": [
+  "PASS",
+  "4 tests"
+ ],
+ "j10/lisp": [
+  "PASS",
+  "1 tests"
+ ],
+ "j10/payroll": [
+  "PASS",
+  "5 tests"
+ ],
+ "j10/primes": [
+  "PASS",
+  "3 tests"
+ ],
+ "j10/queens": [
+  "PASS",
+  "1 tests"
+ ],
+ "j10/sort": [
+  "PASS",
+  "3 tests"
+ ],
+ "j10/words": [
+  "PASS",
+  "3 tests"
+ ],
+ "j17/calc": [
+  "PASS",
+  "1 tests"
+ ],
+ "j17/editor": [
+  "PASS",
+  "6 tests"
+ ],
+ "j17/hello": [
+  "PASS",
+  "1 tests"
+ ],
+ "j17/linear": [
+  "PASS",
+  "4 tests"
+ ],
+ "j17/lisp": [
+  "PASS",
+  "1 tests"
+ ],
+ "j17/payroll": [
+  "PASS",
+  "5 tests"
+ ],
+ "j17/primes": [
+  "PASS",
+  "3 tests"
+ ],
+ "j17/queens": [
+  "PASS",
+  "1 tests"
+ ],
+ "j17/sort": [
+  "PASS",
+  "3 tests"
+ ],
+ "j17/words": [
+  "PASS",
+  "3 tests"
+ ],
+ "js1/calc": [
+  "PASS",
+  "1 tests"
+ ],
+ "js1/editor": [
+  "PASS",
+  "3 tests"
+ ],
+ "js1/hello": [
+  "PASS",
+  "1 tests"
+ ],
+ "js1/linear": [
+  "PASS",
+  "4 tests"
+ ],
+ "js1/lisp": [
+  "PASS",
+  "1 tests"
+ ],
+ "js1/payroll": [
+  "PASS",
+  "3 tests"
+ ],
+ "js1/primes": [
+  "PASS",
+  "3 tests"
+ ],
+ "js1/queens": [
+  "PASS",
+  "1 tests"
+ ],
+ "js1/sort": [
+  "PASS",
+  "3 tests"
+ ],
+ "js1/words": [
+  "PASS",
+  "3 tests"
+ ],
+ "lisp15/calc": [
+  "PASS",
+  "1 tests"
+ ],
+ "lisp15/editor": [
+  "PASS",
+  "3 tests"
+ ],
+ "lisp15/hello": [
+  "PASS",
+  "1 tests"
+ ],
+ "lisp15/linear": [
+  "PASS",
+  "4 tests"
+ ],
+ "lisp15/lisp": [
+  "PASS",
+  "1 tests"
+ ],
+ "lisp15/payroll": [
+  "PASS",
+  "3 tests"
+ ],
+ "lisp15/primes": [
+  "PASS",
+  "3 tests"
+ ],
+ "lisp15/queens": [
+  "PASS",
+  "1 tests"
+ ],
+ "lisp15/sort": [
+  "PASS",
+  "3 tests"
+ ],
+ "lisp15/words": [
+  "PASS",
+  "3 tests"
+ ],
+ "mc704/editor": [
+  "PASS",
+  "6 tests"
+ ],
+ "mc704/hello": [
+  "PASS",
+  "1 tests"
+ ],
+ "mc704/payroll": [
+  "PASS",
+  "5 tests"
+ ],
+ "mc704/primes": [
+  "PASS",
+  "3 tests"
+ ],
+ "mc704/sort": [
+  "PASS",
+  "3 tests"
+ ],
+ "py0/calc": [
+  "PASS",
+  "1 tests"
+ ],
+ "py0/editor": [
+  "PASS",
+  "3 tests"
+ ],
+ "py0/hello": [
+  "PASS",
+  "1 tests"
+ ],
+ "py0/linear": [
+  "PASS",
+  "4 tests"
+ ],
+ "py0/lisp": [
+  "PASS",
+  "1 tests"
+ ],
+ "py0/payroll": [
+  "PASS",
+  "3 tests"
+ ],
+ "py0/primes": [
+  "PASS",
+  "3 tests"
+ ],
+ "py0/queens": [
+  "PASS",
+  "1 tests"
+ ],
+ "py0/sort": [
+  "PASS",
+  "3 tests"
+ ],
+ "py0/words": [
+  "PASS",
+  "3 tests"
+ ],
+ "py3/calc": [
+  "PASS",
+  "1 tests"
+ ],
+ "py3/editor": [
+  "PASS",
+  "6 tests"
+ ],
+ "py3/hello": [
+  "PASS",
+  "1 tests"
+ ],
+ "py3/linear": [
+  "PASS",
+  "4 tests"
+ ],
+ "py3/lisp": [
+  "PASS",
+  "1 tests"
+ ],
+ "py3/payroll": [
+  "PASS",
+  "5 tests"
+ ],
+ "py3/primes": [
+  "PASS",
+  "3 tests"
+ ],
+ "py3/queens": [
+  "PASS",
+  "1 tests"
+ ],
+ "py3/sort": [
+  "PASS",
+  "3 tests"
+ ],
+ "py3/words": [
+  "PASS",
+  "3 tests"
+ ],
+ "sap/editor": [
+  "PASS",
+  "6 tests"
+ ],
+ "sap/hello": [
+  "PASS",
+  "1 tests"
+ ],
+ "sap/payroll": [
+  "PASS",
+  "5 tests"
+ ],
+ "sap/primes": [
+  "PASS",
+  "3 tests"
+ ],
+ "sap/sort": [
+  "PASS",
+  "3 tests"
+ ]
+}

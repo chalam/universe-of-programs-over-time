@@ -1,0 +1,26 @@
+{
+ "hello": [
+  "PASS",
+  "1 tests"
+ ],
+ "primes": [
+  "PASS",
+  "3 tests"
+ ],
+ "sort": [
+  "PASS",
+  "3 tests"
+ ],
+ "queens": [
+  "PASS",
+  "1 tests"
+ ],
+ "payroll": [
+  "PASS",
+  "5 tests"
+ ],
+ "linear": [
+  "PASS",
+  "4 tests"
+ ]
+}

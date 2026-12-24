@@ -1,0 +1,3 @@
+The first input line says how many lines of text follow. Count how
+often each word appears and print each word and its count, most
+frequent first, ties in alphabetical order.

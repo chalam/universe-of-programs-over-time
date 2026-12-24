@@ -1,0 +1,16 @@
+diff --git a/I7000/i7090_cpu.c b/I7000/i7090_cpu.c
+index 11e5a33..c61897e 100644
+--- a/I7000/i7090_cpu.c
++++ b/I7000/i7090_cpu.c
+@@ -957,8 +957,10 @@ sim_instr(void)
+         if (hltinst) {
+              sim_interval = sim_interval - 1;        /* count down */
+              chan_proc();
+-             if (chan_active(0))
++             { static int hlt_wait = 0;   /* harness patch: bounded wait after a tape write */
++             if (chan_active(0) && ++hlt_wait < 500000)
+                 goto hltloop;
++             hlt_wait = 0; }
+              reason = STOP_HALT;
+              break;
+         }

@@ -1,0 +1,47 @@
+<HTML>
+<HEAD>
+<TITLE>Sort</TITLE>
+<SCRIPT LANGUAGE="JavaScript">
+<!-- hide from old browsers
+function MakeArray(n) {
+  this.length = n;
+  for (var i = 1; i <= n; i++)
+    this[i] = 0;
+  return this;
+}
+var text = "";
+function nextLine() {
+  var end = text.indexOf("\n");
+  var line = text.substring(0, end);
+  text = text.substring(end + 1, text.length);
+  return line;
+}
+function sortNumbers(form) {
+  text = form.input.value + "\n";
+  var n = parseInt(nextLine(), 10);
+  var a = new MakeArray(n);
+  for (var i = 1; i <= n; i++)
+    a[i] = parseInt(nextLine(), 10);
+  for (var i = 1; i < n; i++)
+    for (var j = i + 1; j <= n; j++)
+      if (a[j] < a[i]) {
+        var keep = a[i];
+        a[i] = a[j];
+        a[j] = keep;
+      }
+  var out = "";
+  for (var i = 1; i <= n; i++)
+    out += a[i] + "\n";
+  form.output.value = out;
+}
+// -->
+</SCRIPT>
+</HEAD>
+<BODY>
+<FORM NAME="main">
+<TEXTAREA NAME="input" ROWS=10 COLS=72></TEXTAREA><BR>
+<INPUT TYPE="button" VALUE="Run" onClick="sortNumbers(this.form)"><BR>
+<TEXTAREA NAME="output" ROWS=20 COLS=72></TEXTAREA>
+</FORM>
+</BODY>
+</HTML>

@@ -1,0 +1,35 @@
+<HTML>
+<HEAD>
+<TITLE>Primes</TITLE>
+<SCRIPT LANGUAGE="JavaScript">
+<!-- hide from old browsers
+function MakeArray(n) {
+  this.length = n;
+  for (var i = 1; i <= n; i++)
+    this[i] = 0;
+  return this;
+}
+function primes(form) {
+  var n = parseInt(form.input.value, 10);
+  var composite = new MakeArray(n);
+  var out = "";
+  for (var i = 2; i <= n; i++) {
+    if (composite[i] == 0) {
+      out += i + "\n";
+      for (var j = 2 * i; j <= n; j += i)
+        composite[j] = 1;
+    }
+  }
+  form.output.value = out;
+}
+// -->
+</SCRIPT>
+</HEAD>
+<BODY>
+<FORM NAME="main">
+<TEXTAREA NAME="input" ROWS=10 COLS=72></TEXTAREA><BR>
+<INPUT TYPE="button" VALUE="Run" onClick="primes(this.form)"><BR>
+<TEXTAREA NAME="output" ROWS=20 COLS=72></TEXTAREA>
+</FORM>
+</BODY>
+</HTML>

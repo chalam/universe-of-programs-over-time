@@ -1,0 +1,7 @@
+Write a calculator. The first input line is the number of statements
+that follow, one per line. A statement is either an expression, whose
+value is printed, or V = expression, which sets a one-letter variable
+and prints nothing. Values are integers. Support + - * / with the usual
+precedence, parentheses and unary minus (but not unary plus). Division
+truncates toward zero. Unset variables are 0. If a statement has a
+syntax error or divides by zero, print ERROR and don't assign anything.

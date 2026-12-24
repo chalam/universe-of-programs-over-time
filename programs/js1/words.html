@@ -1,0 +1,73 @@
+<HTML>
+<HEAD>
+<TITLE>Word Count</TITLE>
+<SCRIPT LANGUAGE="JavaScript">
+<!-- hide from old browsers
+var text = "";
+function nextWord() {
+  var start = 0;
+  while (start < text.length && isBlank(text.charAt(start)))
+    start++;
+  var end = start;
+  while (end < text.length && !isBlank(text.charAt(end)))
+    end++;
+  var word = text.substring(start, end);
+  text = text.substring(end, text.length);
+  return word;
+}
+function isBlank(c) {
+  return c == " " || c == "\n" || c == "\r";
+}
+
+function Entry(word) {
+  this.word = word;
+  this.count = 1;
+}
+function precedes(a, b) {
+  if (a.count != b.count)
+    return a.count > b.count;
+  return a.word < b.word;
+}
+function Table() {
+  this.length = 0;
+}
+function countWords(form) {
+  var table = new Table();
+  text = form.input.value;
+  nextWord();
+  var word = nextWord();
+  while (word != "") {
+    var i = 1;
+    while (i <= table.length && table[i].word != word)
+      i++;
+    if (i <= table.length)
+      table[i].count++;
+    else {
+      table[i] = new Entry(word);
+      table.length = i;
+    }
+    word = nextWord();
+  }
+  for (var i = 1; i < table.length; i++)
+    for (var j = i + 1; j <= table.length; j++)
+      if (precedes(table[j], table[i])) {
+        var keep = table[i];
+        table[i] = table[j];
+        table[j] = keep;
+      }
+  var out = "";
+  for (var i = 1; i <= table.length; i++)
+    out += table[i].word + " " + table[i].count + "\n";
+  form.output.value = out;
+}
+// -->
+</SCRIPT>
+</HEAD>
+<BODY>
+<FORM NAME="main">
+<TEXTAREA NAME="input" ROWS=10 COLS=72></TEXTAREA><BR>
+<INPUT TYPE="button" VALUE="Run" onClick="countWords(this.form)"><BR>
+<TEXTAREA NAME="output" ROWS=20 COLS=72></TEXTAREA>
+</FORM>
+</BODY>
+</HTML>

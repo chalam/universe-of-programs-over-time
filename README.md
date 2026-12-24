@@ -1,1 +1,36 @@
-# universe-of-programs-over-time
+# Universe of programs over time
+
+How many lines of code does it take to write a program, and how has that changed? The same five programs, written in 17 language versions from 1955 machine code to Java 17, and as prompts to Claude.
+
+![Lines of code by year of the language](charts/lines.png)
+
+The biggest cut came first: a typical program took 161 lines of IBM 704 assembly and 35 of FORTRAN II. Python 3 takes 11 and a prompt about 5, though the Python that Claude writes from that prompt is about 30. [REPORT.md](REPORT.md) has the full results, the method and the objections that still stand.
+
+All programs, prompts and reviews here were written by an AI (Claude).
+
+## What is here
+
+- `REPORT.md`: the findings, method and open objections
+- `page/index.html`: interactive chart and source viewer (open in a browser)
+- `charts/`: the two charts as PNG and SVG
+- `programs/<language>/`: every program. The main comparison uses hello, primes, sort, payroll and editor; the other five are extras
+- `all-programs.txt`: the 90 main programs and prompts in one plain file
+- `spec/`: program definitions, tests and the scripts that made them
+- `results/`: counts, test results and Claude's answers
+- `critics/`: the reviewers' reports, and the draft they reviewed
+- `harness/`: Python scripts that run, check, count and draw
+
+## Rerun
+
+    python3 harness/count.py && python3 harness/stats.py && python3 harness/robust.py
+    python3 harness/chart.py && python3 harness/build_page.py
+    python3 harness/run.py -c py3,f90,cl -p hello,editor
+    python3 harness/run_v7.py hello,editor      # C on 1979 Unix
+
+Counting and drawing need only Python (the PNGs also need Node with Playwright). Running needs the compilers: gfortran, GnuCOBOL, SBCL, Hugs, Node, JDK 8 and JDK 17 or later. The oldest languages also need tools that are not included because they are large or belong to others. Put them in a folder and set `LOC_TOOLS` to it:
+
+- `probe/sims/BIN/i704`: the IBM 704 simulator from github.com/rcornwell/sims, with `harness/i704-halt.patch`
+- `probe/opensimh/BIN/i1401` and `f1401/fortran.tap`: open-simh's IBM 1401 and the IBM FORTRAN compiler tape
+- `tc/v7a/rp06-0.disk`: a Unix V7 disk image for open-simh's PDP-11
+- `probe/py091`: Python 0.9.1 built from source
+- `tc/jdk10/lib/classes.zip`: the class library from JDK 1.0.2

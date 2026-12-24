@@ -1,0 +1,82 @@
+<HTML>
+<HEAD>
+<TITLE>Linear Equations</TITLE>
+<SCRIPT LANGUAGE="JavaScript">
+<!-- hide from old browsers
+var text = "";
+function nextLine() {
+  var end = text.indexOf("\n");
+  var line = text.substring(0, end);
+  text = text.substring(end + 1, text.length);
+  return line;
+}
+
+function MakeArray(n) {
+  this.length = n;
+  for (var i = 1; i <= n; i++)
+    this[i] = 0;
+  return this;
+}
+
+function solve(a, n) {
+  for (var k = 1; k <= n; k++) {
+    var p = k;
+    for (var i = k + 1; i <= n; i++)
+      if (Math.abs(a[i][k]) > Math.abs(a[p][k]))
+        p = i;
+    if (Math.abs(a[p][k]) < 0.0001)
+      return null;
+    var row = a[k];
+    a[k] = a[p];
+    a[p] = row;
+    for (var i = k + 1; i <= n; i++) {
+      var factor = a[i][k] / a[k][k];
+      for (var j = k; j <= n + 1; j++)
+        a[i][j] -= factor * a[k][j];
+    }
+  }
+  var x = new MakeArray(n);
+  for (var i = n; i >= 1; i--) {
+    x[i] = a[i][n + 1];
+    for (var j = i + 1; j <= n; j++)
+      x[i] -= a[i][j] * x[j];
+    x[i] /= a[i][i];
+  }
+  return x;
+}
+function fixed(x) {
+  var n = Math.round(Math.abs(x) * 1000);
+  var digits = "" + (1000 + n % 1000);
+  return (x < 0 && n > 0 ? "-" : "") + Math.floor(n / 1000) + "." +
+    digits.substring(1, 4);
+}
+function linear(form) {
+  text = form.input.value + "\n";
+  var n = parseInt(nextLine(), 10);
+  var a = new MakeArray(n);
+  for (var i = 1; i <= n; i++) {
+    a[i] = new MakeArray(n + 1);
+    for (var j = 1; j <= n + 1; j++)
+      a[i][j] = parseFloat(nextLine());
+  }
+  var x = solve(a, n);
+  if (x == null)
+    form.output.value = "SINGULAR";
+  else {
+    var out = "";
+    for (var i = 1; i <= n; i++)
+      out += "X " + i + " = " + fixed(x[i]) + "\n";
+    form.output.value = out;
+  }
+}
+// -->
+</SCRIPT>
+</HEAD>
+<BODY>
+<FORM NAME="main">
+<TEXTAREA NAME="input" ROWS=10 COLS=72></TEXTAREA><BR>
+<INPUT TYPE="button" VALUE="Run" onClick="linear(this.form)"><BR>
+<TEXTAREA NAME="output" ROWS=20 COLS=72></TEXTAREA>
+</FORM>
+</BODY>
+</HTML>

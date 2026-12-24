@@ -1,0 +1,125 @@
+"""Build page/index.html and page/programs.js from the results. Run after count.py, stats.py, robust.py."""
+import json,os
+from html import escape
+from chart import svg,load,CSS,R,PROG
+from run import EXT
+D=load(); X=json.load(open(f'{R}/results/extra.json')); B=json.load(open(f'{R}/results/robust.json'))
+K=sorted(D,key=lambda k:D[k]['year']); ORDER=['hello','primes','sort','payroll','editor']
+RAN={ # what each column ran on, and how close that is to the original: 1 original software, 2 modern tool held to old features, 3 our own stand-in
+'mc704':(2,'Simulated IBM 704. The octal is what our assembler made from the SAP version, not hand-coded.'),
+'sap':(3,'Simulated IBM 704, assembled by an assembler written for this project.'),
+'f2':(1,"IBM's own FORTRAN compiler on a simulated IBM 1401 (a few years later than 1958). The editor needs subroutines, so it ran only on modern gfortran in old mode."),
+'cob60':(2,'GnuCOBOL. A checker rejects later features, and a few 1960 spellings are translated.'),
+'lisp15':(3,'An interpreter written for this project. No original was available, so this is weak evidence.'),
+'c':(1,'The original 1979 Unix C compiler on a simulated PDP-11.'),
+'cob85':(2,'GnuCOBOL.'),'hs10':(2,'Hugs, with an adapter for the 1990 input and output system.'),
+'f90':(2,'gfortran, restricted to the older standard.'),'py0':(1,'Real Python 0.9.1, built from its 1991 source.'),
+'cl':(2,'SBCL, a current Common Lisp.'),'js1':(2,'Node with a simulated 1996 web form. A checker rejects later features.'),
+'j10':(2,"A later Java compiler, checked against Sun's real Java 1.0.2 library."),'hs98':(2,'Hugs.'),
+'py3':(2,'Current Python. A checker rejects syntax newer than 2008.'),'es6':(2,'Node. A checker rejects common features newer than 2015.'),
+'j17':(2,'Java 21, limited to the features of Java 17.'),'claude':(1,'A fresh Claude with no tools, three tries per prompt. All 15 answers passed.')}
+KIND={1:'Original software',2:'Modern tool or simulator',3:'Partly our own tools'}
+f=lambda v:f'{v:.0f}' if v>=9.95 else f'{v:.1f}'.rstrip('0').rstrip('.')
+srcs=[]
+for k in K:
+    for p in ORDER: srcs.append(dict(k=k,p=p,s=open(f'{R}/programs/{k}/{p}.{dict(EXT,claude="txt")[k]}').read().expandtabs(8).rstrip()))
+for p in ORDER: srcs.append(dict(k='claudepy',p=p,s=open(f'{R}/results/claude/{p}.1.py').read().rstrip()))
+os.makedirs(f'{R}/page',exist_ok=True)
+open(f'{R}/page/programs.js','w').write('const PROGRAMS=[\n'+',\n'.join(json.dumps(x) for x in srcs).replace('</','<\\/')+'\n];\n')
+info={k:dict(n=D[k]['name'],y=D[k]['year'],l=D[k]['lines'],t=D[k]['tokens'] if k!='mc704' else None,lg=f(D[k]['lines_gm4']),tg=f(D[k]['tokens_gm4']),r=RAN[k][1]) for k in K}
+opts=''.join(f'<option value="{k}">{escape(D[k]["name"])}, {D[k]["year"]}</option>' for k in K)+'<option value="claudepy">Python that Claude wrote, 2026</option>'
+rows=''.join(f'<tr><td class="name">{escape(D[k]["name"])}</td><td>{D[k]["year"]}</td>'+''.join(f'<td>{D[k]["lines"][p]}</td>' for p in ORDER)+f'<td><b>{f(D[k]["lines_gm4"])}</b></td><td>{"n/a" if k=="mc704" else f(D[k]["tokens_gm4"])}</td></tr>' for k in K)
+rng=lambda k:f'{B[k]["lines_range"][0]:.1f} to {B[k]["lines_range"][1]:.1f}'
+ran=''.join(f'<tr><td>{escape(D[k]["name"])}</td><td>{KIND[RAN[k][0]]}</td><td>{escape(RAN[k][1])}</td></tr>' for k in K)
+bars=[('Your prompt',D['claude']['lines_gm4'],'me'),('Prompt plus hidden instructions',B['claude_with_system_prompt']['lines'],'me'),('Polished Python 3',D['py3']['lines_gm4'],''),('Python Claude wrote',X['claude_wrote']['lines_gm4'],'me'),('FORTRAN II, 1958',D['f2']['lines_gm4'],'')]
+bh=''.join(f'<div class="b"><span>{n}</span><i class="{c}" style="width:{v/bars[-1][1]*100:.1f}%"></i><b>{f(v)}</b></div>' for n,v,c in bars)
+r=lambda a,b,m='lines':D[a][m+'_gm4']/D[b][m+'_gm4']
+btn=lambda g,v,t,on:f'<button data-g="{g}" data-v="{v}" aria-pressed="{str(on).lower()}">{t}</button>'
+H=f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>How many lines does a program take?</title>
+<meta name="claude:search" content="An experiment that counts the lines of code needed to write the same five programs in 17 language versions from 1955 machine code to Java 17, and as a prompt to Claude. Has an interactive chart of lines and tokens by year, every program's source code to read, how each was tested, and the critics' objections.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<style>
+:root{{color-scheme:light dark;--bg:light-dark(#fff,#111814);--ink:light-dark(#17211b,#e8efe9);--mute:light-dark(#56635b,#a3b1a8);--line:light-dark(#c9d3cc,#3a463f);--faint:light-dark(#97a59c,#75847a);--bar:light-dark(#e3f2e4,#1b2a20);--typ:light-dark(#1f5fd0,#6ea2f5);--me:light-dark(#e2521b,#f07a48);--on:light-dark(#fff,#111814)}}
+:root[data-theme=light]{{color-scheme:light}}:root[data-theme=dark]{{color-scheme:dark}}
+*{{box-sizing:border-box;min-width:0}}
+body{{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "IBM Plex Sans",Arial,sans-serif;overflow-x:clip}}
+main>*,header>*{{max-width:1240px;margin-inline:auto;padding-inline:clamp(16px,3vw,32px)}}
+header{{padding:clamp(28px,5vw,52px) 0 20px}}
+h1{{font-size:clamp(32px,5vw,52px);line-height:1.05;margin-block:0 14px;letter-spacing:-.015em}}
+header p{{font-size:clamp(18px,2vw,21px);line-height:1.45}}header p{{max-width:none}}header p span{{display:block;max-width:44em}}
+h2{{font-size:clamp(25px,3vw,32px);line-height:1.12;margin:0 0 14px}}h3{{font-size:19px;margin:0 0 4px}}p{{margin:0 0 12px;max-width:42em}}
+.ctl{{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:8px}}.ctl div{{display:flex;flex-wrap:wrap;gap:4px}}
+button,select{{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:3px;cursor:pointer}}
+button[aria-pressed=true]{{background:var(--ink);color:var(--on);border-color:var(--ink)}}:focus-visible{{outline:3px solid var(--typ);outline-offset:2px}}
+.scroll{{overflow-x:auto}}{CSS}.wrap svg{{min-width:860px}}.wrap svg[hidden]{{display:none}}.hit{{cursor:pointer;outline:none}}.hit.on,.hit:focus{{fill:var(--typ);fill-opacity:.12}}
+#read{{min-height:5.2em;border-top:2px solid var(--ink);padding-top:10px;margin-top:4px}}#read p{{max-width:none;margin:0}}#read b{{font-size:19px}}
+.key{{color:var(--mute);font-size:15px}}
+section{{padding-block:clamp(34px,5vw,56px)}}.band{{}}section.tint{{background:var(--bar);max-width:none}}section.tint>*{{max-width:1176px;margin-inline:auto}}
+.three{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px 40px}}.three strong{{display:block;font-size:44px;line-height:1.1}}.three p{{margin:4px 0 0}}
+.b{{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3em;gap:14px;align-items:center;margin:8px 0}}.b i{{height:24px;background:var(--typ);border-radius:0 4px 4px 0}}.b i.me{{background:var(--me)}}
+.two{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:26px 56px}}
+pre{{font:14px/1.5 "IBM Plex Mono",Menlo,monospace;margin:12px 0 0;max-height:560px;overflow:auto;padding:0;border:1px solid var(--line);background:repeating-linear-gradient(var(--bg) 0 42px,var(--bar) 42px 84px) local}}pre code{{display:block;padding:0 16px;width:max-content;min-width:100%;overflow-wrap:normal}}
+table{{border-collapse:collapse;width:100%;font-size:16px}}th,td{{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}}th:first-child,td:first-child,.stack td,.stack th{{text-align:left}}th{{font-weight:600;color:var(--mute)}}
+ul{{margin:0;padding-left:1.1em}}li{{margin-bottom:10px;max-width:44em}}
+@media(max-width:600px){{table{{font-size:14px}}.b{{grid-template-columns:minmax(0,1fr) 3em}}.b span{{grid-column:1/-1;margin-bottom:-12px}}.scroll .name{{position:sticky;inset-inline-start:0;width:34vw;background:var(--bg)}}.stack thead{{display:none}}.stack tr{{display:grid;padding-block:10px}}.stack td{{border:0;padding:2px 0}}.stack td:first-child{{font-weight:700}}}}
+</style></head><body>
+<header><h1>The biggest cut in code came first</h1>
+<p><span>I wrote the same five programs in 17 language versions, from 1955 machine code to Java 17, and as prompts to Claude. Assembly to FORTRAN made a typical program {r("sap","f2"):.1f} times shorter. The next fifty years, FORTRAN to Python, made it {r("f2","py3"):.1f} times shorter again. A prompt has less than half the lines of the Python, but it is a different kind of thing.</span></p></header>
+<main>
+<div><div class="ctl"><div role="group" aria-label="Measure">{btn("m","lines","Lines",1)}{btn("m","tokens","Tokens",0)}</div><div role="group" aria-label="Program">{btn("q","typ","Typical",1)}{"".join(btn("q",p,n,0) for p,n in PROG[::-1])}</div></div>
+<div class="scroll wrap">{svg(D,"lines")}{svg(D,"tokens").replace("<svg ","<svg hidden ",1)}</div>
+<p class="key">Each doubling is one band of the green-bar paper. Small dots are the five programs. The large dot is the one you selected, and "typical" is the geometric mean of the four larger programs. Lines join versions of the same language. The hollow dot is the Python that Claude wrote.</p>
+<div id="read" aria-live="polite"><p>Point at a language or tap it to see its five numbers and how it was tested.</p></div></div>
+
+<section><h2>What the numbers show</h2><div class="three">
+<div><strong>{D["sap"]["lines_gm4"]:.0f} → {D["f2"]["lines_gm4"]:.0f}</strong><p>Lines for a typical program, 1956 assembly to 1958 FORTRAN. In tokens the drop is {r("sap","f2","tokens"):.1f} times, not {r("sap","f2"):.1f}, because each assembly line says very little.</p></div>
+<div><strong>1958 ≈ 1979</strong><p>FORTRAN, LISP 1.5 and C all come out at 34 or 35 lines. Java 1.0 in 1996 is longer. After FORTRAN, length depends more on what a language was designed for than on its date.</p></div>
+<div><strong>{D["js1"]["lines_gm4"]:.0f} → {D["es6"]["lines_gm4"]:.0f}</strong><p>JavaScript, 1996 to 2015: the largest leap between versions of one language. About a quarter of the 1996 lines are the web page around the script.</p></div>
+<div><strong>{D["sap"]["lines"]["editor"]} → {D["claude"]["lines"]["editor"]}</strong><p>Lines for the text editor, from 1956 assembly to a prompt. COBOL needs {D["cob60"]["lines"]["editor"]}, C {D["c"]["lines"]["editor"]}, Java 17 {D["j17"]["lines"]["editor"]} and Python 3 {D["py3"]["lines"]["editor"]}.</p></div>
+</div></section>
+
+<section class="tint"><h2>Is a prompt a program?</h2>
+<p>It is what you type, so it is on the chart. But someone still has to run, check and maintain what comes back. Lines for a typical program:</p>
+{bh}
+<p style="margin-top:16px">In lines, the prompt is {r("claude","py3"):.2f} times the length of my Python. In tokens it is {r("claude","py3","tokens"):.2f} times, and in characters {r("claude","py3","chars"):.2f} times. Count the hidden instructions in full for every program and the token advantage nearly disappears: {B["claude_with_system_prompt"]["tokens"]:.0f} against {D["py3"]["tokens_gm4"]:.0f}.</p>
+<p>Claude's own Python is {X["claude_wrote"]["lines_gm4"]/D["py3"]["lines_gm4"]:.1f} times as long as the polished version I compared it with. Style can move these numbers about as much as fifty years of language design.</p></section>
+
+<section><h2>Read the programs</h2><div class="ctl"><label>Program <select id="vp">{"".join(f'<option value="{p}">{n}</option>' for p,n in PROG)}</select></label><label>Language <select id="vk">{opts}</select></label></div>
+<pre tabindex="0"><code id="src"></code></pre></section>
+
+<section><h2>What the critics said</h2><div class="two"><div><h3>Fixed after review</h3><ul>
+<li><b>Bugs.</b> Three code reviewers found faults that my tests had missed in six languages, and weak spots in four more. One was dollars held in floating point, which would have lost a cent on a real IBM 704. I fixed them, wrote fresh random tests, and every version passed.</li>
+<li><b>A trend line.</b> The first chart drew one line through every language, which suggested a steady decline. The statistician showed there isn't one, so lines now join only versions of the same language.</li>
+<li><b>Wrong years.</b> Five languages moved to the year of the version I actually used, such as LISP 1.5 to 1962 and C to 1979.</li>
+<li><b>Later features.</b> The Python 3 and JavaScript ES6 programs used newer syntax. I rewrote them to fit 2008 and 2015.</li>
+<li><b>Machine code tokens.</b> They were counted by a different rule from the rest, so they are gone.</li></ul></div>
+<div><h3>Objections that still stand</h3><ul>
+<li><b>One author.</b> A single AI wrote every program and every prompt, and AI reviewers checked them. Another author's numbers would differ.</li>
+<li><b>Five small programs.</b> Nothing here uses files, databases, networks or several modules. Assembly is roughly {B["sap"]["lines_range"][0]:.0f} to {B["sap"]["lines_range"][1]:.0f} times Python, depending on which program you leave out.</li>
+<li><b>Lines are not effort.</b> I didn't measure time, debugging, testing or upkeep.</li>
+<li><b>Prompts got a second draft.</b> I reworded three of the five. The first editor prompt failed all three tries because one rule was unclear.</li>
+<li><b>Libraries count for a lot.</b> Python sorts in 3 lines because the library does it. A 1956 shop would also have borrowed its number conversion routines, which my assembly spells out.</li>
+<li><b>Missing languages.</b> APL would probably have been very short in the 1960s. Perl, BASIC and Smalltalk are missing too.</li>
+<li><b>Not a full-screen editor.</b> It edits by typed commands, like the Unix editor ed, so that a 1956 machine could run it.</li></ul></div></div></section>
+
+<section><h2>Every count</h2><div class="scroll"><table><thead><tr><th>Lines</th><th>Year</th><th>Hello</th><th>Primes</th><th>Sort</th><th>Payroll</th><th>Editor</th><th>Typical</th><th>Typical, tokens</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="key" style="margin-top:12px">Lines leave out blanks and comments. Prompts are wrapped at 72 columns. Machine code comes out shorter than assembly only because storage reservations aren't counted as words.</p></section>
+
+<section><h2>How each one was tested</h2><p>Every program ran and passed the same tests: up to six per program, including random ones made after the code was finished. None had to be stepped through by hand alone, but not everything ran on original software.</p>
+<table class="stack"><thead><tr><th>Language</th><th>Closeness</th><th>Ran on</th></tr></thead><tbody>{ran}</tbody></table></section>
+</main>
+<script src="programs.js"></script>
+<script>{{
+const I={json.dumps(info)},$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],P={json.dumps({p:n for p,n in PROG[::-1]})};
+let m='lines',q='typ';
+const draw=()=>{{$$('.wrap svg').forEach((s,i)=>s.toggleAttribute('hidden',(i?'tokens':'lines')!==m));$$('.layer').forEach(g=>g.toggleAttribute('hidden',g.dataset.q!==q));$$('button[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(b.dataset.g==='m'?m:q)))}};
+$$('button[data-g]').forEach(b=>b.addEventListener('click',()=>{{b.dataset.g==='m'?m=b.dataset.v:q=b.dataset.v;draw()}}));
+const show=e=>{{const k=e.currentTarget.dataset.k,d=I[k],v=m==='lines'?d.l:d.t;$$('.hit').forEach(h=>h.classList.toggle('on',h.dataset.k===k));
+$('#read').innerHTML='<p><b>'+d.n+', '+d.y+'</b></p><p>'+(v?Object.keys(P).map(p=>P[p]+' '+v[p]).join(' · ')+' · Typical '+(m==='lines'?d.lg:d.tg)+' '+m:'Tokens are not comparable for machine code.')+'</p><p class="key">'+d.r+'</p>'}};
+$$('.hit').forEach(h=>['pointerenter','focus','click'].forEach(t=>h.addEventListener(t,show)));
+const src=()=>{{const x=PROGRAMS.find(x=>x.k===$('#vk').value&&x.p===$('#vp').value);$('#src').textContent=x?x.s:'';$('pre').scrollTo(0,0)}};
+$('#vk').value='sap';$('#vp').value='editor';['#vk','#vp'].forEach(i=>$(i).addEventListener('change',src));src();draw();
+}}</script></body></html>'''
+open(f'{R}/page/index.html','w').write(H); print(len(H),os.path.getsize(f'{R}/page/programs.js'))

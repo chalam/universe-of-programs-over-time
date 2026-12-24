@@ -1,0 +1,242 @@
+{
+ "hello.1": {
+  "status": "PASS",
+  "why": "",
+  "lines": 1
+ },
+ "primes-v1.1": {
+  "status": "PASS",
+  "why": "",
+  "lines": 27
+ },
+ "sort.1": {
+  "status": "PASS",
+  "why": "",
+  "lines": 10
+ },
+ "hello.2": {
+  "status": "PASS",
+  "why": "",
+  "lines": 1
+ },
+ "hello.3": {
+  "status": "PASS",
+  "why": "",
+  "lines": 1
+ },
+ "primes-v1.2": {
+  "status": "PASS",
+  "why": "",
+  "lines": 26
+ },
+ "primes-v1.3": {
+  "status": "PASS",
+  "why": "",
+  "lines": 24
+ },
+ "sort.2": {
+  "status": "PASS",
+  "why": "",
+  "lines": 10
+ },
+ "sort.3": {
+  "status": "PASS",
+  "why": "",
+  "lines": 10
+ },
+ "payroll-v1.1": {
+  "status": "PASS",
+  "why": "",
+  "lines": 35
+ },
+ "payroll-v1.2": {
+  "status": "PASS",
+  "why": "",
+  "lines": 36
+ },
+ "payroll-v1.3": {
+  "status": "PASS",
+  "why": "",
+  "lines": 34
+ },
+ "words-v1.1": {
+  "status": "PASS",
+  "why": "",
+  "lines": 14
+ },
+ "words-v1.2": {
+  "status": "PASS",
+  "why": "",
+  "lines": 13
+ },
+ "words-v1.3": {
+  "status": "PASS",
+  "why": "",
+  "lines": 13
+ },
+ "queens.1": {
+  "status": "PASS",
+  "why": "",
+  "lines": 24
+ },
+ "queens.2": {
+  "status": "PASS",
+  "why": "",
+  "lines": 20
+ },
+ "queens.3": {
+  "status": "PASS",
+  "why": "",
+  "lines": 18
+ },
+ "linear.1": {
+  "status": "PASS",
+  "why": "",
+  "lines": 36
+ },
+ "linear.2": {
+  "status": "PASS",
+  "why": "",
+  "lines": 35
+ },
+ "linear.3": {
+  "status": "PASS",
+  "why": "",
+  "lines": 36
+ },
+ "calc-v1.1": {
+  "status": "PASS",
+  "why": "",
+  "lines": 96
+ },
+ "calc-v1.2": {
+  "status": "PASS",
+  "why": "",
+  "lines": 100
+ },
+ "calc-v1.3": {
+  "status": "PASS",
+  "why": "",
+  "lines": 98
+ },
+ "lisp-v1.1": {
+  "status": "PASS",
+  "why": "",
+  "lines": 163
+ },
+ "lisp-v1.2": {
+  "status": "PASS",
+  "why": "",
+  "lines": 157
+ },
+ "lisp-v1.3": {
+  "status": "PASS",
+  "why": "",
+  "lines": 175
+ },
+ "editor-v1.1": {
+  "status": "FAIL",
+  "why": "editor.2.in line 21: got ['2 FOUR', '3 FIVE'] want ['2 TWO', '3 THREE'] ",
+  "lines": 82
+ },
+ "editor-v1.2": {
+  "status": "FAIL",
+  "why": "editor.2.in line 21: got ['2 FOUR', '3 FIVE'] want ['2 TWO', '3 THREE'] ",
+  "lines": 90
+ },
+ "editor-v1.3": {
+  "status": "FAIL",
+  "why": "editor.2.in line 21: got ['2 FOUR', '3 FIVE'] want ['2 TWO', '3 THREE'] ",
+  "lines": 108
+ },
+ "editor.1": {
+  "status": "PASS",
+  "why": "",
+  "lines": 96
+ },
+ "editor.2": {
+  "status": "PASS",
+  "why": "",
+  "lines": 97
+ },
+ "editor.3": {
+  "status": "PASS",
+  "why": "",
+  "lines": 105
+ },
+ "primes.1": {
+  "status": "PASS",
+  "why": "",
+  "lines": 19
+ },
+ "primes.2": {
+  "status": "PASS",
+  "why": "",
+  "lines": 24
+ },
+ "primes.3": {
+  "status": "PASS",
+  "why": "",
+  "lines": 26
+ },
+ "payroll.1": {
+  "status": "PASS",
+  "why": "",
+  "lines": 36
+ },
+ "payroll.2": {
+  "status": "PASS",
+  "why": "",
+  "lines": 36
+ },
+ "payroll.3": {
+  "status": "PASS",
+  "why": "",
+  "lines": 34
+ },
+ "words.1": {
+  "status": "PASS",
+  "why": "",
+  "lines": 18
+ },
+ "words.2": {
+  "status": "PASS",
+  "why": "",
+  "lines": 15
+ },
+ "words.3": {
+  "status": "PASS",
+  "why": "",
+  "lines": 13
+ },
+ "calc.1": {
+  "status": "PASS",
+  "why": "",
+  "lines": 98
+ },
+ "calc.2": {
+  "status": "PASS",
+  "why": "",
+  "lines": 109
+ },
+ "calc.3": {
+  "status": "PASS",
+  "why": "",
+  "lines": 95
+ },
+ "lisp.1": {
+  "status": "PASS",
+  "why": "",
+  "lines": 150
+ },
+ "lisp.2": {
+  "status": "PASS",
+  "why": "",
+  "lines": 171
+ },
+ "lisp.3": {
+  "status": "PASS",
+  "why": "",
+  "lines": 165
+ }
+}

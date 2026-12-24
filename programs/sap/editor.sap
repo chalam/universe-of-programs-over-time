@@ -1,0 +1,486 @@
+       REM    LINE EDITOR
+       REM    A LINE IS 12 WORDS. LINE NUMBERS AND SIZES ARE KEPT
+       REM    MULTIPLIED BY 12, SO THEY COUNT WORDS. TABLES ARE STORED
+       REM    BACKWARDS, ENTRY I OF TABLE T BEING AT T-I.
+       REM    T1 IS THE TEXT, T2 THE TEXT BEFORE THE LAST CHANGE, T3
+       REM    THE NEW TEXT WHILE IT IS BEING PUT TOGETHER.
+       ORG 64
+START  STZ SIZE1
+       STZ SIZE2
+       STZ UNDOF
+       LXA K144,1
+       CLA BLANK           L-73 TO L-144 STAY BLANK
+FILL   STO L,1
+       TIX FILL,1,1
+       REM
+       REM    READ A COMMAND, ITS NUMBERS, AND FIND ITS SLASHES
+       REM
+NEXT   TSX READ,4
+       TSX UNPK,4
+       PZE CARD
+       PZE C
+       STZ M
+       STZ N
+       STZ K
+       LXA ZERO,2
+       LXA TWO,1
+SC1    CLA C,1
+       CAS BLANK
+       TRA SC4             SLASH
+       TRA SC2
+       LDQ C,1             DIGIT
+       MPY TWELVE
+       STQ TEMP
+       LDQ NUM,2
+       MPY TEN
+       STQ NUM,2
+       CLA TEMP
+       ADD NUM,2
+       STO NUM,2
+       TRA SC3
+SC2    TXI *+1,2,1         A BLANK, SO ANOTHER NUMBER
+SC3    TXI *+1,1,1
+       TXL SC1,1,72
+       TRA GO
+SC4    LXA ONE,2
+SC5    CLA C,1
+       SUB SLASH
+       TNZ SC6
+       PXD 0,1
+       ARS 18
+       STO SL,2
+       TXI *+1,2,1
+SC6    TXI *+1,1,1
+       TXL SC5,1,72
+       REM    GO TO THE ROUTINE FOR THE LETTER
+GO     LXA EIGHT,1
+GO1    CLA C-1
+       CAS LETTER+8,1
+       TRA GO2
+       TRA ROUTE+8,1
+GO2    TIX GO1,1,1
+BAD    WTD 2
+       CPY QMARK
+       TRA NEXT
+ROUTE  TRA APPEND
+       TRA DELETE
+       TRA MOVE
+       TRA SUBST
+       TRA PRINT
+       TRA FIND
+       TRA UNDO
+       WEF 2               QUIT
+       HTR START
+       REM
+       REM    APPEND
+       REM
+APPEND CLA SIZE1
+       SUB M
+       TMI SKIP
+       STZ SIZE3
+       TSX COPY,4
+       PZE T1
+       PZE ZERO
+       PZE M
+AP1    TSX READ,4
+       TSX DOT,4
+       TRA AP2
+       TSX COPY,4          END OF NEW LINES
+       PZE T1
+       PZE M
+       PZE SIZE1
+       TRA ADOPT
+AP2    TSX COPY,4
+       PZE CARD
+       PZE ZERO
+       PZE TWELVE
+       TRA AP1
+SKIP   TSX READ,4
+       TSX DOT,4
+       TRA SKIP
+       TRA BAD
+       REM
+       REM    DELETE
+       REM
+DELETE TSX RANGE,4
+       TSX COPY,4
+       PZE T1
+       PZE ZERO
+       PZE M1
+       TSX COPY,4
+       PZE T1
+       PZE N
+       PZE SIZE1
+       TRA ADOPT
+       REM
+       REM    MOVE
+       REM
+MOVE   TSX RANGE,4
+       CLA SIZE1
+       SUB K
+       TMI BAD
+       CLA K
+       SUB M
+       TMI MOVEUP
+       CLA K
+       SUB N
+       TMI BAD
+       TSX COPY,4
+       PZE T1
+       PZE ZERO
+       PZE M1
+       TSX COPY,4
+       PZE T1
+       PZE N
+       PZE K
+       TSX COPY,4
+       PZE T1
+       PZE M1
+       PZE N
+       TSX COPY,4
+       PZE T1
+       PZE K
+       PZE SIZE1
+       TRA ADOPT
+MOVEUP TSX COPY,4
+       PZE T1
+       PZE ZERO
+       PZE K
+       TSX COPY,4
+       PZE T1
+       PZE M1
+       PZE N
+       TSX COPY,4
+       PZE T1
+       PZE K
+       PZE M1
+       TSX COPY,4
+       PZE T1
+       PZE N
+       PZE SIZE1
+       TRA ADOPT
+       REM
+       REM    SUBSTITUTE. THE NEW LINE IS MADE IN T3, A CHARACTER
+       REM    TO A WORD, THEN PACKED INTO W
+       REM
+SUBST  CLA M
+       STO N
+       TSX RANGE,4
+       CLA M1
+       STO LN
+       TSX SEARCH,4
+       TRA BAD
+       CLA POS
+       SUB ONE
+       STO A1
+       ADD SL-2
+       SUB SL-1
+       SUB ONE
+       STO A3              LAST COLUMN OF OLD TEXT
+       ADD K72
+       STO A4
+       CLA SL-3
+       SUB ONE
+       STO A2
+       TSX COPY,4          WHAT COMES BEFORE
+       PZE L
+       PZE ZERO
+       PZE A1
+       TSX COPY,4          THE NEW TEXT
+       PZE C
+       PZE SL-2
+       PZE A2
+       TSX COPY,4          WHAT COMES AFTER
+       PZE L
+       PZE A3
+       PZE A4
+       LXA ONE,1
+       LXA ONE,2
+PK1    LXA SIX,4
+       PXD 0,0
+PK2    ALS 6
+       ORA T3,2
+       TXI *+1,2,1
+       TIX PK2,4,1
+       SLW W,1
+       TXI *+1,1,1
+       TXL PK1,1,12
+       STZ SIZE3
+       TSX COPY,4
+       PZE T1
+       PZE ZERO
+       PZE M1
+       TSX COPY,4
+       PZE W
+       PZE ZERO
+       PZE TWELVE
+       TSX COPY,4
+       PZE T1
+       PZE M
+       PZE SIZE1
+       TRA ADOPT
+       REM
+       REM    PRINT
+       REM
+PRINT  TSX RANGE,4
+       CLA M1
+       STO LN
+PR1    TSX PRLINE,4
+       CLA LN
+       SUB N
+       TMI PR1
+       TRA NEXT
+       REM
+       REM    FIND
+       REM
+FIND   STZ LN
+FI1    CLA LN
+       SUB SIZE1
+       TPL NEXT
+       TSX SEARCH,4
+       TRA FI2
+       TSX PRLINE,4
+       TRA FI1
+FI2    CLA LN
+       ADD TWELVE
+       STO LN
+       TRA FI1
+       REM
+       REM    UNDO
+       REM
+UNDO   CLA UNDOF
+       TZE BAD
+       STZ SIZE3
+       TSX COPY,4
+       PZE T2
+       PZE ZERO
+       PZE SIZE2
+       REM    MAKE T3 THE TEXT AND KEEP THE OLD TEXT IN T2
+ADOPT  LXA K1200,1
+AD1    CLA T1,1
+       STO T2,1
+       CLA T3,1
+       STO T1,1
+       TIX AD1,1,1
+       CLA SIZE1
+       STO SIZE2
+       CLA SIZE3
+       STO SIZE1
+       CLA ONE
+       STO UNDOF
+       TRA NEXT
+       REM
+       REM    CHECK THAT M TO N IS A PROPER RANGE. SET M1 TO THE LINE
+       REM    BEFORE M AND CLEAR THE NEW TEXT
+       REM
+RANGE  CLA M
+       TZE BAD
+       CLA N
+       SUB M
+       TMI BAD
+       CLA SIZE1
+       SUB N
+       TMI BAD
+       CLA M
+       SUB TWELVE
+       STO M1
+       STZ SIZE3
+       TRA 1,4
+       REM
+       REM    COPY TO THE END OF T3. CALLED BY
+       REM    TSX COPY,4  PZE TABLE  PZE ENTRIES TO SKIP  PZE LAST ENTRY
+       REM
+COPY   CLA 1,4
+       STA CP4
+       CLA 2,4
+       STA CP1
+       CLA 3,4
+       STA CP2
+CP1    CLA **
+       ADD ONE
+       PAX 0,1
+CP2    CLA **
+       ALS 18
+       STD CP3
+       CLA SIZE3
+       ADD ONE
+       PAX 0,2
+CP3    TXH CP5,1,**
+CP4    CLA **,1
+       STO T3,2
+       TXI *+1,1,1
+       TXI CP3,2,1
+CP5    PXD 0,2
+       ARS 18
+       SUB ONE
+       STO SIZE3
+       TRA 4,4
+       REM
+       REM    SEARCH THE LINE AFTER LN FOR THE TEXT BETWEEN SLASHES 1
+       REM    AND 2. RETURN TO 1,4 IF ABSENT, 2,4 IF FOUND AT POS
+       REM
+SEARCH SXD SAVE,4
+       CLA ST1
+       SUB LN
+       STA SR1
+       TSX UNPK,4
+SR1    PZE **
+       PZE L
+       LXD SAVE,4
+       CLA SL-2
+       SUB ONE
+       ALS 18
+       STD SR3
+       CLA K74
+       SUB SL-2
+       ADD SL-1
+       STO LIMIT           LAST PLACE IT COULD START
+       CLA ONE
+       STO POS
+SR2    LXA POS,2
+       CLA SL-1
+       ADD ONE
+       PAX 0,1
+SR3    TXH SR5,1,**
+       CLA C,1
+       SUB L,2
+       TNZ SR4
+       TXI *+1,1,1
+       TXI SR3,2,1
+SR4    CLA POS
+       ADD ONE
+       STO POS
+       CLA LIMIT
+       SUB POS
+       TPL SR2
+       TRA 1,4
+SR5    TRA 2,4
+       REM
+       REM    PRINT THE LINE AFTER LN WITH ITS NUMBER, AND ADVANCE LN
+       REM
+PRLINE CLA LN
+       ADD ONE
+       PAX 0,1
+       ADD ELEVEN
+       STO LN
+       ALS 18
+       STD PL3
+       ARS 18
+       LRS 35
+       DVP TWELVE
+       CLA BLANK
+       STO LINE
+       LXA K30,2
+PL1    PXD 0,0
+       DVP TEN             REMAINDER IS NEXT DIGIT
+       STQ TEMP
+       ALS 36,2
+       ORS LINE
+       CLA TEMP
+       TZE PL2
+       TIX PL1,2,6
+PL2    TNX PL4,2,6         FILL WITH BLANKS
+       CLA BLANK
+       ALS 36,2
+       ORS LINE
+       TRA PL2
+PL4    WTD 2
+       CPY LINE
+PL5    CPY T1,1
+       TXI *+1,1,1
+PL3    TXL PL5,1,**
+       IOD                 WAIT FOR TAPE, WHICH USES MQ
+       TRA 1,4
+       REM
+       REM    UNPACK 12 WORDS TO 72, A CHARACTER IN EACH. CALLED BY
+       REM    TSX UNPK,4  PZE FROM  PZE TO
+       REM
+UNPK   CLA 1,4
+       STA UN1
+       CLA 2,4
+       STA UN3
+       SXD SAVE4,4
+       LXA ONE,1
+       LXA ONE,2
+UN1    LDQ **,1
+       LXA SIX,4
+UN2    PXD 0,0
+       LGL 6
+UN3    STO **,2
+       TXI *+1,2,1
+       TIX UN2,4,1
+       TXI *+1,1,1
+       TXL UN1,1,12
+       LXD SAVE4,4
+       TRA 3,4
+       REM    READ A CARD
+READ   RTD 1
+       LXA ONE,2
+RE1    CPY CARD,2
+       TXI RE1,2,1
+       HTR START           END OF FILE
+       TRA 1,4             END OF RECORD
+       REM    RETURN TO 2,4 IF THE CARD IS A SINGLE PERIOD, ELSE 1,4
+DOT    LXA TWELVE,1
+DO1    CLA CARD,1
+       SUB PERIOD,1
+       TNZ 1,4
+       TIX DO1,1,1
+       TRA 2,4
+       REM
+       REM    CONSTANTS
+       REM
+ZERO   DEC 0
+ONE    DEC 1
+TWO    DEC 2
+SIX    DEC 6
+EIGHT  DEC 8
+TEN    DEC 10
+ELEVEN DEC 11
+TWELVE DEC 12
+K30    DEC 30
+K72    DEC 72
+K74    DEC 74
+K144   DEC 144
+K1200  DEC 1200
+BLANK  OCT 60
+SLASH  OCT 61
+QMARK  OCT 326060606060
+LETTER OCT 21,24,44,62,47,26,64,50
+       BCD 9                                                      
+       BCD 2            
+       BCD 1.     
+PERIOD BSS 0
+ST1    PZE T1
+       REM
+       REM    WORKING STORAGE
+       REM
+SIZE1  BSS 1
+SIZE2  BSS 1
+SIZE3  BSS 1
+UNDOF  BSS 1
+M1     BSS 1
+LN     BSS 1
+POS    BSS 1
+LIMIT  BSS 1
+TEMP   BSS 1
+LINE   BSS 1
+A1     BSS 1
+A2     BSS 1
+A3     BSS 1
+A4     BSS 1
+SAVE   BSS 1
+SAVE4  BSS 1
+NUM    BES 72
+M      EQU NUM-1
+N      EQU NUM-2
+K      EQU NUM-3
+SL     BES 3
+CARD   BES 14
+W      BES 12
+C      BES 72
+L      BES 144
+T1     BES 1200
+T2     BES 1200
+T3     BES 1200
+       END START

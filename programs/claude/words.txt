@@ -1,0 +1,4 @@
+The first input line says how many lines of text follow. Words are
+separated by blanks. Count how often each word appears and print each
+word and its count, one per line, most frequent first, ties in
+alphabetical order.

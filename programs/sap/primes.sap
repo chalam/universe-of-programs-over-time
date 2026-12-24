@@ -1,0 +1,90 @@
+       REM    PRIMES UP TO N BY THE SIEVE OF ERATOSTHENES
+       ORG 64
+START  RTD 1               READ A CARD
+       LXA K14,2
+COPY   CPY CARD+14,2
+       TXI COPY,2,-1
+       HTR START           END OF FILE
+       LDQ CARD            END OF RECORD, COLUMNS 1-6 TO MQ
+       TSX BIN,4           CONVERT TO BINARY
+       PAX 0,1
+       ALS 18              N TO DECREMENTS OF LOOP TESTS
+       STD MTEST
+       STD LTEST
+CLEAR  STZ TAB,1           CLEAR TABLE, ENTRY I IS AT TAB-I
+       TIX CLEAR,1,1
+       LXA TWO,1           I = 2
+LOOP   CLA TAB,1
+       TNZ NEXT            CROSSED OUT
+       PXD 0,1
+       STD MULT
+       PDX 0,2             J = I
+       ARS 18
+       TSX PRINT,4
+MULT   TXI *+1,2,**        J = J + I
+MTEST  TXH NEXT,2,**       J GREATER THAN N
+       CLA TWO
+       STO TAB,2           CROSS OUT J
+       TRA MULT
+NEXT   TXI *+1,1,1
+LTEST  TXL LOOP,1,**       I NOT GREATER THAN N
+       WEF 2
+       HTR START
+       REM    CONVERT SIX BCD CHARACTERS IN MQ TO BINARY IN AC
+BIN    STZ NUM
+       LXA SIX,2
+BIN1   PXD 0,0
+       LGL 6               NEXT CHARACTER TO AC
+       STQ REST
+       CAS BLANK
+       TRA BIN2
+       TRA BIN2            SKIP BLANKS
+       STO DIG
+       LDQ NUM
+       MPY TEN
+       STQ NUM
+       CLA NUM
+       ADD DIG
+       STO NUM
+BIN2   LDQ REST
+       TIX BIN1,2,1
+       CLA NUM
+       TRA 1,4
+       REM    PRINT INTEGER IN AC, LEADING ZEROS SUPPRESSED
+PRINT  STZ LINE
+       SXD SAVE,2
+       LRS 35              NUMBER TO MQ
+       LXA K36,2
+PR1    PXD 0,0
+       DVP TEN             REMAINDER IS NEXT DIGIT
+       STQ QUOT
+       ALS 36,2
+       ORS LINE
+       CLA QUOT
+       TZE PR2
+       TIX PR1,2,6
+PR2    TNX PR3,2,6         FILL WITH BLANKS
+       CLA BLANK
+       ALS 36,2
+       ORS LINE
+       TRA PR2
+PR3    WTD 2
+       CPY LINE
+       IOD                 WAIT FOR TAPE, WHICH USES MQ
+       LXD SAVE,2
+       TRA 1,4
+TWO    DEC 2
+SIX    DEC 6
+TEN    DEC 10
+K14    DEC 14
+K36    DEC 36
+BLANK  OCT 60
+NUM    BSS 1
+DIG    BSS 1
+REST   BSS 1
+QUOT   BSS 1
+CARD   BSS 14
+LINE   BSS 1
+SAVE   BSS 1
+TAB    BES 1000
+       END START

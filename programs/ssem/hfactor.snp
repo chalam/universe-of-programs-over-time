@@ -1,0 +1,26 @@
+* Highest proper factor - Manchester Baby, 1948. A 19-instruction version commonly
+* reproduced; the program first run on 21 June 1948 is usually described as 17 instructions.
+01 LDN 24
+02 STO 26
+03 LDN 26
+04 STO 27
+05 LDN 23
+06 SUB 27
+07 CMP
+08 JRP 20
+09 SUB 26
+10 STO 25
+11 LDN 25
+12 CMP
+13 STP
+14 LDN 26
+15 SUB 21
+16 STO 27
+17 LDN 27
+18 STO 26
+19 JMP 22
+20 NUM -3
+21 NUM 1
+22 NUM 4
+23 NUM -314
+24 NUM 313

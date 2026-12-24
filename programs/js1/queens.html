@@ -1,0 +1,38 @@
+<HTML>
+<HEAD><TITLE>Eight Queens</TITLE></HEAD>
+<BODY>
+<SCRIPT LANGUAGE="JavaScript">
+<!-- hide from old browsers
+function Board() {
+  this.length = 8;
+}
+var column = new Board();
+var count = 0;
+function safe(row, c) {
+  for (var r = 1; r < row; r++)
+    if (column[r] == c || Math.abs(column[r] - c) == row - r)
+      return false;
+  return true;
+}
+function place(row) {
+  if (row > 8) {
+    count++;
+    if (count == 1) {
+      for (var r = 1; r <= 8; r++)
+        document.write(column[r] + " ");
+      document.write("<BR>");
+    }
+    return;
+  }
+  for (var c = 1; c <= 8; c++)
+    if (safe(row, c)) {
+      column[row] = c;
+      place(row + 1);
+    }
+}
+place(1);
+document.write(count + " SOLUTIONS");
+// -->
+</SCRIPT>
+</BODY>
+</HTML>

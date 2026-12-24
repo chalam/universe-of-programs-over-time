@@ -1,0 +1,30 @@
+{
+ "claude_wrote": {
+  "lines": {
+   "hello": 1,
+   "primes": 24,
+   "sort": 10,
+   "payroll": 35,
+   "editor": 96
+  },
+  "tokens": {
+   "hello": 4,
+   "primes": 183,
+   "sort": 80,
+   "payroll": 290,
+   "editor": 712
+  },
+  "lines_gm4": 29.966610966636615,
+  "tokens_gm4": 234.47943937641512
+ },
+ "js1_script_only": {
+  "lines": {
+   "hello": 1,
+   "primes": 19,
+   "sort": 31,
+   "payroll": 47,
+   "editor": 144
+  },
+  "lines_gm4": 44.68316332342847
+ }
+}

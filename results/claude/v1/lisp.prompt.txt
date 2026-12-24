@@ -1,0 +1,9 @@
+Write a tiny Lisp interpreter. The first input line is a count; that
+many expressions follow, one per line. Evaluate each and print its
+value. Data are upper-case symbols, integers and pairs, printed the
+usual way, e.g. (A B), (1 . 2) and NIL for the empty list. Support
+QUOTE, COND, LAMBDA, (DEFINE name expr), which evaluates expr and
+prints the name, and the functions CAR CDR CONS ATOM EQ PLUS DIFFERENCE
+TIMES LESSP. True is T. NIL, T, LAMBDA expressions and the names of
+built-in functions evaluate to themselves. Functions can be recursive
+and can be passed as arguments. No error handling is needed.

@@ -1,0 +1,16 @@
+Write a line editor that reads commands from standard input, one per
+line, and keeps a buffer of text lines numbered from 1:
+A n: insert the lines that follow, up to a line holding just a dot,
+after line n (n may be 0)
+D m n: delete lines m to n
+M m n k: move lines m to n to after line k (k may be 0)
+S n /old/new/: replace the first occurrence of old on line n with new
+P m n: print lines m to n, each as its number, a blank and the text
+F /text/: print every line containing text in the same format
+U: undo the last change; a second U redoes it. Every valid A, D, M or S
+counts as a change, even if the text ends up the same.
+Q: quit
+Print a single ? and change nothing if a line number doesn't exist, m
+is greater than n, m <= k < n in a move, old isn't found, there is
+nothing to undo, or the command is unknown. After a bad A, still skip
+its text lines. Don't print prompts.

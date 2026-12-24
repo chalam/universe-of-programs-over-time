@@ -1,0 +1,46 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. SORTNUM.
+       ENVIRONMENT DIVISION.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT CARD-FILE ASSIGN TO CARDIN.
+           SELECT PRINT-FILE ASSIGN TO PRINTOUT.
+           SELECT SORT-FILE ASSIGN TO SORTWK.
+       DATA DIVISION.
+       FILE SECTION.
+       FD  CARD-FILE.
+       01  CARD-IN.
+           05  CARD-NUMBER         PIC -(5)9.
+           05  FILLER              PIC X(66).
+       FD  PRINT-FILE.
+       01  PRINT-LINE.
+           05  NUMBER-OUT          PIC -(5)9.
+       SD  SORT-FILE.
+       01  SORT-RECORD.
+           05  SORT-NUMBER         PIC S9(6).
+       WORKING-STORAGE SECTION.
+       01  N                       PIC 9(6) BINARY.
+       PROCEDURE DIVISION.
+       MAIN-LOGIC.
+           OPEN INPUT CARD-FILE OUTPUT PRINT-FILE
+           SORT SORT-FILE ON ASCENDING KEY SORT-NUMBER
+               INPUT PROCEDURE IS READ-NUMBERS
+               OUTPUT PROCEDURE IS PRINT-NUMBERS
+           CLOSE CARD-FILE PRINT-FILE
+           STOP RUN.
+       READ-NUMBERS.
+           READ CARD-FILE
+           MOVE CARD-NUMBER TO N
+           PERFORM N TIMES
+               READ CARD-FILE
+               MOVE CARD-NUMBER TO SORT-NUMBER
+               RELEASE SORT-RECORD
+           END-PERFORM.
+       PRINT-NUMBERS.
+           PERFORM N TIMES
+               RETURN SORT-FILE
+                   AT END CONTINUE
+               END-RETURN
+               MOVE SORT-NUMBER TO NUMBER-OUT
+               WRITE PRINT-LINE
+           END-PERFORM.

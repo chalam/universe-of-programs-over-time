@@ -1,0 +1,111 @@
+       REM    READ N INTEGERS, SORT ASCENDING, PRINT
+       ORG 64
+START  TSX READ,4
+       ALS 18              N TO DECREMENTS OF LOOP TESTS
+       STD TEST
+       STD ENDP
+       STD LAST
+       LXA ONE,1
+IN     TSX READ,4          ENTRY I IS AT TAB-I
+       STO TAB,1
+       TXI *+1,1,1
+ENDP   TXL IN,1,**
+       REM    EXCHANGE SORT
+       LXA ONE,1
+OUTER  PXD 0,1
+       PDX 0,2
+INNER  TXI *+1,2,1
+TEST   TXH NEXT,2,**
+       CLA TAB,1
+       CAS TAB,2
+       TRA SWAP            OUT OF ORDER
+       TRA INNER
+       TRA INNER
+SWAP   LDQ TAB,2
+       STO TAB,2
+       STQ TAB,1
+       TRA INNER
+NEXT   CLA TAB,1           ENTRY I NOW FINAL
+       TSX PRINT,4
+       TXI *+1,1,1
+LAST   TXL OUTER,1,**
+       WEF 2
+       HTR START
+       REM    READ A CARD, CONVERT COLUMNS 1-6 TO BINARY IN AC
+READ   RTD 1
+       LXA K14,2
+COPY   CPY CARD+14,2
+       TXI COPY,2,-1
+       HTR START           END OF FILE
+       LDQ CARD            END OF RECORD
+       STZ NUM
+       STZ SIGN
+       LXA SIX,2
+RD1    PXD 0,0
+       LGL 6               NEXT CHARACTER TO AC
+       STQ REST
+       CAS MINUS
+       TRA RD2             BLANK
+       TRA RD3             MINUS SIGN
+       STO DIG
+       LDQ NUM
+       MPY TEN
+       STQ NUM
+       CLA NUM
+       ADD DIG
+       STO NUM
+RD2    LDQ REST
+       TIX RD1,2,1
+       CLA NUM
+       LDQ SIGN
+       TQP 1,4
+       CHS
+       TRA 1,4
+RD3    CLS SIX
+       STO SIGN
+       TRA RD2
+       REM    PRINT SIGNED INTEGER IN AC
+PRINT  STO NUM
+       STZ LINE
+       SSP
+       LRS 35              MAGNITUDE TO MQ
+       LXA K36,2
+PR1    PXD 0,0
+       DVP TEN             REMAINDER IS NEXT DIGIT
+       STQ QUOT
+       ALS 36,2
+       ORS LINE
+       CLA QUOT
+       TZE PR2
+       TIX PR1,2,6
+PR2    CLA NUM
+       TPL PR3
+       TNX PR4,2,6
+       CLA MINUS
+       ALS 36,2
+       ORS LINE
+PR3    TNX PR4,2,6         FILL WITH BLANKS
+       CLA BLANK
+       ALS 36,2
+       ORS LINE
+       TRA PR3
+PR4    WTD 2
+       CPY LINE
+       IOD                 WAIT FOR TAPE, WHICH USES MQ
+       TRA 1,4
+ONE    DEC 1
+SIX    DEC 6
+TEN    DEC 10
+K14    DEC 14
+K36    DEC 36
+MINUS  OCT 40
+BLANK  OCT 60
+NUM    BSS 1
+SIGN   BSS 1
+DIG    BSS 1
+REST   BSS 1
+QUOT   BSS 1
+CARD   BSS 14
+LINE   BSS 1
+TAB    BES 100
+       END START

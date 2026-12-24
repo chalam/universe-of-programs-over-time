@@ -1,0 +1,33 @@
+(defvar *definitions* (make-hash-table))
+(defvar *functions*
+  (list (cons 'car #'car) (cons 'cdr #'cdr) (cons 'cons #'cons)
+        (cons 'atom #'atom) (cons 'eq #'eql) (cons 'plus #'+)
+        (cons 'difference #'-) (cons 'times #'*) (cons 'lessp #'<)))
+
+(defun evaluate (x env)
+  (if (atom x)
+      (let ((binding (and (symbolp x) (assoc x env))))
+        (if binding
+            (cdr binding)
+            (gethash x *definitions* x)))
+      (case (first x)
+        (quote (second x))
+        (lambda x)
+        (define (setf (gethash (second x) *definitions*)
+                      (evaluate (third x) env))
+                (second x))
+        (cond (loop for (test result) in (rest x)
+                    when (evaluate test env)
+                      return (evaluate result env)))
+        (t (invoke (evaluate (first x) env)
+                   (loop for a in (rest x) collect (evaluate a env))
+                   env)))))
+
+(defun invoke (f args env)
+  (if (atom f)
+      (apply (cdr (assoc f *functions*)) args)
+      (evaluate (third f) (pairlis (second f) args env))))
+
+(let ((*print-pretty* nil))
+  (loop repeat (read)
+        do (format t "~A~%" (evaluate (read) '()))))

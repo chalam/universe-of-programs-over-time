@@ -1,0 +1,614 @@
+{
+ "mc704": {
+  "name": "704 machine code",
+  "year": 1955,
+  "lines": {
+   "hello": 11,
+   "primes": 78,
+   "sort": 98,
+   "payroll": 153,
+   "editor": 412
+  },
+  "tokens": {
+   "hello": 22,
+   "primes": 156,
+   "sort": 196,
+   "payroll": 306,
+   "editor": 824
+  },
+  "chars": {
+   "hello": 189,
+   "primes": 1395,
+   "sort": 1755,
+   "payroll": 2745,
+   "editor": 7407
+  },
+  "lines_gm": 88.07657176108715,
+  "lines_sum": 752,
+  "lines_gm4": 148.15875888779274,
+  "tokens_gm": 176.15314352217416,
+  "tokens_sum": 1504,
+  "tokens_gm4": 296.3175177755855,
+  "chars_gm": 1565.6676030538424,
+  "chars_sum": 13491,
+  "chars_gm4": 2656.1891934368014
+ },
+ "sap": {
+  "name": "704 assembly (SAP)",
+  "year": 1956,
+  "lines": {
+   "hello": 10,
+   "primes": 87,
+   "sort": 107,
+   "payroll": 168,
+   "editor": 426
+  },
+  "tokens": {
+   "hello": 34,
+   "primes": 291,
+   "sort": 354,
+   "payroll": 471,
+   "editor": 1361
+  },
+  "chars": {
+   "hello": 229,
+   "primes": 1426,
+   "sort": 1453,
+   "payroll": 2167,
+   "editor": 4503
+  },
+  "lines_gm": 92.19861182826497,
+  "lines_sum": 798,
+  "lines_gm4": 160.6591547621896,
+  "tokens_gm": 295.2914280284422,
+  "tokens_sum": 2511,
+  "tokens_gm4": 506.9251295643488,
+  "chars_gm": 1358.6772266900741,
+  "chars_sum": 9778,
+  "chars_gm4": 2120.4913222552486
+ },
+ "f2": {
+  "name": "FORTRAN II",
+  "year": 1958,
+  "lines": {
+   "hello": 4,
+   "primes": 16,
+   "sort": 18,
+   "payroll": 31,
+   "editor": 176
+  },
+  "tokens": {
+   "hello": 9,
+   "primes": 96,
+   "sort": 131,
+   "payroll": 219,
+   "editor": 1423
+  },
+  "chars": {
+   "hello": 43,
+   "primes": 191,
+   "sort": 232,
+   "payroll": 610,
+   "editor": 2861
+  },
+  "lines_gm": 22.891031771492997,
+  "lines_sum": 245,
+  "lines_gm4": 35.40517230986536,
+  "tokens_gm": 128.67281749022604,
+  "tokens_sum": 1878,
+  "tokens_gm4": 250.20609559953047,
+  "chars_gm": 319.42396782686586,
+  "chars_sum": 3937,
+  "chars_gm4": 527.341877691276
+ },
+ "cob60": {
+  "name": "COBOL-60",
+  "year": 1960,
+  "lines": {
+   "hello": 11,
+   "primes": 55,
+   "sort": 70,
+   "payroll": 111,
+   "editor": 248
+  },
+  "tokens": {
+   "hello": 35,
+   "primes": 274,
+   "sort": 403,
+   "payroll": 624,
+   "editor": 1508
+  },
+  "chars": {
+   "hello": 208,
+   "primes": 1479,
+   "sort": 2080,
+   "payroll": 3331,
+   "editor": 6882
+  },
+  "lines_gm": 65.0617311698491,
+  "lines_sum": 495,
+  "lines_gm4": 101.46326823662629,
+  "tokens_gm": 325.19354538995157,
+  "tokens_sum": 2844,
+  "tokens_gm4": 567.7542384582641,
+  "chars_gm": 1711.105664424194,
+  "chars_sum": 13980,
+  "chars_gm4": 2897.8786983697155
+ },
+ "lisp15": {
+  "name": "LISP 1.5",
+  "year": 1962,
+  "lines": {
+   "hello": 2,
+   "primes": 17,
+   "sort": 16,
+   "payroll": 45,
+   "editor": 107
+  },
+  "tokens": {
+   "hello": 5,
+   "primes": 225,
+   "sort": 185,
+   "payroll": 360,
+   "editor": 1348
+  },
+  "chars": {
+   "hello": 28,
+   "primes": 517,
+   "sort": 414,
+   "payroll": 1002,
+   "editor": 3172
+  },
+  "lines_gm": 19.214940245301797,
+  "lines_sum": 187,
+  "lines_gm4": 33.82916660278369,
+  "tokens_gm": 158.80469161121613,
+  "tokens_sum": 2123,
+  "tokens_gm4": 376.99592846092173,
+  "chars_gm": 452.86625749847053,
+  "chars_sum": 5133,
+  "chars_gm4": 908.1821172816449
+ },
+ "c": {
+  "name": "C (V7 Unix)",
+  "year": 1979,
+  "lines": {
+   "hello": 4,
+   "primes": 13,
+   "sort": 17,
+   "payroll": 36,
+   "editor": 176
+  },
+  "tokens": {
+   "hello": 10,
+   "primes": 85,
+   "sort": 129,
+   "payroll": 197,
+   "editor": 1152
+  },
+  "chars": {
+   "hello": 33,
+   "primes": 168,
+   "sort": 242,
+   "payroll": 576,
+   "editor": 2491
+  },
+  "lines_gm": 22.36935628397547,
+  "lines_sum": 246,
+  "lines_gm4": 34.39947865040429,
+  "tokens_gm": 120.0011666439822,
+  "tokens_sum": 1573,
+  "tokens_gm4": 223.34788039919889,
+  "chars_gm": 286.3432564673329,
+  "chars_sum": 3510,
+  "chars_gm4": 491.45099045304465
+ },
+ "cob85": {
+  "name": "COBOL-85",
+  "year": 1985,
+  "lines": {
+   "hello": 5,
+   "primes": 42,
+   "sort": 46,
+   "payroll": 84,
+   "editor": 244
+  },
+  "tokens": {
+   "hello": 15,
+   "primes": 189,
+   "sort": 171,
+   "payroll": 442,
+   "editor": 1095
+  },
+  "chars": {
+   "hello": 92,
+   "primes": 1020,
+   "sort": 998,
+   "payroll": 2434,
+   "editor": 5466
+  },
+  "lines_gm": 45.63827781963239,
+  "lines_sum": 421,
+  "lines_gm4": 79.32663984381425,
+  "tokens_gm": 187.96505340334608,
+  "tokens_sum": 1912,
+  "tokens_gm4": 353.64992944352605,
+  "chars_gm": 1044.9650093208927,
+  "chars_sum": 10010,
+  "chars_gm4": 1918.3605223874742
+ },
+ "hs10": {
+  "name": "Haskell 1.0",
+  "year": 1990,
+  "lines": {
+   "hello": 2,
+   "primes": 6,
+   "sort": 8,
+   "payroll": 22,
+   "editor": 60
+  },
+  "tokens": {
+   "hello": 10,
+   "primes": 83,
+   "sort": 92,
+   "payroll": 291,
+   "editor": 782
+  },
+  "chars": {
+   "hello": 68,
+   "primes": 240,
+   "sort": 271,
+   "payroll": 990,
+   "editor": 2683
+  },
+  "lines_gm": 10.485014438439658,
+  "lines_sum": 98,
+  "lines_gm4": 15.865501049788381,
+  "tokens_gm": 111.6845586581365,
+  "tokens_sum": 1258,
+  "tokens_gm4": 204.16975866967186,
+  "chars_gm": 411.13936663639254,
+  "chars_sum": 4252,
+  "chars_gm4": 644.702122438037
+ },
+ "f90": {
+  "name": "Fortran 90",
+  "year": 1991,
+  "lines": {
+   "hello": 4,
+   "primes": 14,
+   "sort": 13,
+   "payroll": 26,
+   "editor": 123
+  },
+  "tokens": {
+   "hello": 11,
+   "primes": 72,
+   "sort": 96,
+   "payroll": 151,
+   "editor": 1129
+  },
+  "chars": {
+   "hello": 70,
+   "primes": 229,
+   "sort": 216,
+   "payroll": 723,
+   "editor": 3143
+  },
+  "lines_gm": 18.767307406146205,
+  "lines_sum": 180,
+  "lines_gm4": 27.62087686982987,
+  "tokens_gm": 105.32548333587933,
+  "tokens_sum": 1459,
+  "tokens_gm4": 185.2757818667254,
+  "chars_gm": 379.4669794768357,
+  "chars_sum": 4381,
+  "chars_gm4": 579.0192173148333
+ },
+ "py0": {
+  "name": "Python 0.9",
+  "year": 1991,
+  "lines": {
+   "hello": 1,
+   "primes": 8,
+   "sort": 7,
+   "payroll": 21,
+   "editor": 75
+  },
+  "tokens": {
+   "hello": 2,
+   "primes": 80,
+   "sort": 56,
+   "payroll": 194,
+   "editor": 798
+  },
+  "chars": {
+   "hello": 20,
+   "primes": 212,
+   "sort": 172,
+   "payroll": 622,
+   "editor": 2038
+  },
+  "lines_gm": 9.752000548257515,
+  "lines_sum": 112,
+  "lines_gm4": 17.233248332753462,
+  "tokens_gm": 67.36317155606191,
+  "tokens_sum": 1130,
+  "tokens_gm4": 162.28211486983238,
+  "chars_gm": 247.27361246631187,
+  "chars_sum": 3064,
+  "chars_gm4": 463.67610759407273
+ },
+ "cl": {
+  "name": "Common Lisp",
+  "year": 1994,
+  "lines": {
+   "hello": 1,
+   "primes": 8,
+   "sort": 2,
+   "payroll": 20,
+   "editor": 69
+  },
+  "tokens": {
+   "hello": 4,
+   "primes": 83,
+   "sort": 31,
+   "payroll": 167,
+   "editor": 662
+  },
+  "chars": {
+   "hello": 27,
+   "primes": 264,
+   "sort": 93,
+   "payroll": 630,
+   "editor": 2316
+  },
+  "lines_gm": 7.39264435722391,
+  "lines_sum": 100,
+  "lines_gm4": 12.189889456761026,
+  "tokens_gm": 64.74628395983719,
+  "tokens_sum": 947,
+  "tokens_gm4": 129.86842144453303,
+  "chars_gm": 249.52033729560628,
+  "chars_sum": 3330,
+  "chars_gm4": 435.05232603692417
+ },
+ "js1": {
+  "name": "JavaScript 1.0",
+  "year": 1996,
+  "lines": {
+   "hello": 8,
+   "primes": 33,
+   "sort": 45,
+   "payroll": 61,
+   "editor": 158
+  },
+  "tokens": {
+   "hello": 39,
+   "primes": 224,
+   "sort": 346,
+   "payroll": 459,
+   "editor": 1108
+  },
+  "chars": {
+   "hello": 129,
+   "primes": 643,
+   "sort": 924,
+   "payroll": 1506,
+   "editor": 3131
+  },
+  "lines_gm": 40.90351898183781,
+  "lines_sum": 305,
+  "lines_gm4": 61.50753804318354,
+  "tokens_gm": 273.74628495063433,
+  "tokens_sum": 2176,
+  "tokens_gm4": 445.573281491929,
+  "chars_gm": 815.8233641139622,
+  "chars_sum": 6333,
+  "chars_gm4": 1293.7422043746465
+ },
+ "j10": {
+  "name": "Java 1.0",
+  "year": 1996,
+  "lines": {
+   "hello": 5,
+   "primes": 16,
+   "sort": 25,
+   "payroll": 39,
+   "editor": 140
+  },
+  "tokens": {
+   "hello": 26,
+   "primes": 128,
+   "sort": 216,
+   "payroll": 358,
+   "editor": 1018
+  },
+  "chars": {
+   "hello": 97,
+   "primes": 371,
+   "sort": 514,
+   "payroll": 1212,
+   "editor": 3416
+  },
+  "lines_gm": 25.5649252767905,
+  "lines_sum": 225,
+  "lines_gm4": 38.44263591577576,
+  "tokens_gm": 192.1558340731633,
+  "tokens_sum": 1746,
+  "tokens_gm4": 316.8280550982012,
+  "chars_gm": 598.1716815382824,
+  "chars_sum": 5610,
+  "chars_gm4": 942.6259198867593
+ },
+ "hs98": {
+  "name": "Haskell 98",
+  "year": 1998,
+  "lines": {
+   "hello": 2,
+   "primes": 9,
+   "sort": 6,
+   "payroll": 20,
+   "editor": 60
+  },
+  "tokens": {
+   "hello": 9,
+   "primes": 83,
+   "sort": 49,
+   "payroll": 237,
+   "editor": 743
+  },
+  "chars": {
+   "hello": 43,
+   "primes": 235,
+   "sort": 166,
+   "payroll": 911,
+   "editor": 2369
+  },
+  "lines_gm": 10.532246145679581,
+  "lines_sum": 97,
+  "lines_gm4": 15.954887690834967,
+  "tokens_gm": 91.59057137723852,
+  "tokens_sum": 1121,
+  "tokens_gm4": 163.58852366154247,
+  "chars_gm": 324.896900874109,
+  "chars_sum": 3724,
+  "chars_gm4": 538.6601491448158
+ },
+ "py3": {
+  "name": "Python 3",
+  "year": 2008,
+  "lines": {
+   "hello": 1,
+   "primes": 7,
+   "sort": 3,
+   "payroll": 13,
+   "editor": 57
+  },
+  "tokens": {
+   "hello": 4,
+   "primes": 64,
+   "sort": 37,
+   "payroll": 138,
+   "editor": 531
+  },
+  "chars": {
+   "hello": 21,
+   "primes": 149,
+   "sort": 99,
+   "payroll": 516,
+   "editor": 1633
+  },
+  "lines_gm": 6.892987652582828,
+  "lines_sum": 81,
+  "lines_gm4": 11.168873592164553,
+  "tokens_gm": 58.65203153072268,
+  "tokens_sum": 774,
+  "tokens_gm4": 114.77276024115379,
+  "chars_gm": 192.0150761291464,
+  "chars_sum": 2418,
+  "chars_gm4": 333.89839951542655
+ },
+ "es6": {
+  "name": "JavaScript ES6",
+  "year": 2015,
+  "lines": {
+   "hello": 1,
+   "primes": 8,
+   "sort": 3,
+   "payroll": 21,
+   "editor": 74
+  },
+  "tokens": {
+   "hello": 7,
+   "primes": 97,
+   "sort": 68,
+   "payroll": 205,
+   "editor": 648
+  },
+  "chars": {
+   "hello": 28,
+   "primes": 252,
+   "sort": 171,
+   "payroll": 680,
+   "editor": 1878
+  },
+  "lines_gm": 8.209797616066744,
+  "lines_sum": 107,
+  "lines_gm4": 13.89682421538004,
+  "tokens_gm": 90.68626402854771,
+  "tokens_sum": 1025,
+  "tokens_gm4": 172.04908943622422,
+  "chars_gm": 273.87465067537147,
+  "chars_sum": 3009,
+  "chars_gm4": 484.3399448122475
+ },
+ "j17": {
+  "name": "Java 17",
+  "year": 2021,
+  "lines": {
+   "hello": 5,
+   "primes": 14,
+   "sort": 15,
+   "payroll": 29,
+   "editor": 94
+  },
+  "tokens": {
+   "hello": 26,
+   "primes": 110,
+   "sort": 109,
+   "payroll": 315,
+   "editor": 889
+  },
+  "chars": {
+   "hello": 97,
+   "primes": 302,
+   "sort": 314,
+   "payroll": 975,
+   "editor": 2796
+  },
+  "lines_gm": 19.558837123618677,
+  "lines_sum": 157,
+  "lines_gm4": 27.506560386848374,
+  "tokens_gm": 154.24140377767856,
+  "tokens_sum": 1449,
+  "tokens_gm4": 240.71761646699025,
+  "chars_gm": 478.4648317025522,
+  "chars_sum": 4484,
+  "chars_gm4": 713.0493584163611
+ },
+ "claude": {
+  "name": "Claude prompt",
+  "year": 2026,
+  "lines": {
+   "hello": 1,
+   "primes": 2,
+   "sort": 2,
+   "payroll": 8,
+   "editor": 16
+  },
+  "tokens": {
+   "hello": 4,
+   "primes": 21,
+   "sort": 28,
+   "payroll": 103,
+   "editor": 232
+  },
+  "chars": {
+   "hello": 18,
+   "primes": 79,
+   "sort": 120,
+   "payroll": 487,
+   "editor": 865
+  },
+  "lines_gm": 3.4822022531844965,
+  "lines_sum": 29,
+  "lines_gm4": 4.756828460010884,
+  "tokens_gm": 35.47745888360003,
+  "tokens_sum": 388,
+  "tokens_gm4": 61.22455453528055,
+  "chars_gm": 148.3628550688766,
+  "chars_sum": 1569,
+  "chars_gm4": 251.3844162371804
+ }
+}

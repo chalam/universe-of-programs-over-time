@@ -1,0 +1,174 @@
+       REM    PAYROLL WITH DEPARTMENT TOTALS
+       REM    COLUMNS 1-18 OF A CARD ARE PRINTED AS THEY STAND
+       ORG 64
+START  TSX READ,4
+       LDQ CARD
+       TSX BIN,4
+       PAX 0,1             NUMBER OF EMPLOYEES
+       STZ LAST
+       STZ DSUM
+       STZ GSUM
+LOOP   TSX READ,4
+       CAL CARD
+       ANA LEFT            DEPARTMENT IS COLUMNS 1-3
+       ORA BLANK3
+       SLW DEPT
+       CLA LAST
+       TZE SAME            FIRST CARD
+       SUB DEPT
+       TZE SAME
+       TSX TOTAL,4
+SAME   CAL DEPT
+       SLW LAST
+       CAL CARD+2          HOURS ARE COLUMNS 16-18
+       ANA RIGHT
+       SLW HOURS
+       LDQ HOURS
+       TSX BIN,4
+       STO HOURS
+       LDQ CARD+3          RATE IS COLUMNS 20-23
+       TSX BIN,4
+       STO RATE
+       LDQ HOURS
+       MPY RATE
+       STQ GROSS
+       CLA HOURS
+       SUB FORTY
+       TMI ADDUP
+       STO HOURS           OVERTIME
+       LDQ HOURS
+       MPY RATE
+       STQ HOURS
+       CLA HOURS
+       ARS 1               HALF AS MUCH AGAIN
+       ADD GROSS
+       STO GROSS
+ADDUP  CLA GROSS
+       ADD DSUM
+       STO DSUM
+       CLA GROSS
+       ADD GSUM
+       STO GSUM
+       CLA GROSS
+       TSX EDIT,4
+       WTD 2
+       CPY CARD
+       CPY CARD+1
+       CPY CARD+2
+       CPY BLANKS
+       CPY MONEY
+       CPY MONEY+1
+       IOD                 WAIT FOR TAPE, WHICH USES MQ
+       TIX LOOP,1,1
+       TSX TOTAL,4
+       CLA GSUM
+       TSX EDIT,4
+       WTD 2
+       CPY GRAND
+       CPY TOTW
+       CPY MONEY
+       CPY MONEY+1
+       WEF 2
+       HTR START
+       REM    PRINT AND CLEAR THE DEPARTMENT TOTAL
+TOTAL  SXD SAVE4,4
+       CLA DSUM
+       TSX EDIT,4
+       WTD 2
+       CPY DEPTW
+       CPY LAST
+       CPY TOTW
+       CPY MONEY
+       CPY MONEY+1
+       IOD
+       STZ DSUM
+       LXD SAVE4,4
+       TRA 1,4
+       REM    READ A CARD
+READ   RTD 1
+       LXA K14,2
+COPY   CPY CARD+14,2
+       TXI COPY,2,-1
+       HTR START           END OF FILE
+       TRA 1,4             END OF RECORD
+       REM    CONVERT SIX BCD CHARACTERS IN MQ TO BINARY IN AC
+BIN    STZ NUM
+       LXA SIX,2
+BIN1   PXD 0,0
+       LGL 6               NEXT CHARACTER TO AC
+       STQ REST
+       CAS BLANK
+       TRA BIN2
+       TRA BIN2            SKIP BLANKS
+       STO DIG
+       LDQ NUM
+       MPY TEN
+       STQ NUM
+       CLA NUM
+       ADD DIG
+       STO NUM
+BIN2   LDQ REST
+       TIX BIN1,2,1
+       CLA NUM
+       TRA 1,4
+       REM    EDIT CENTS IN AC AS DOLLARS IN MONEY, MONEY+1
+EDIT   LRS 35
+       DVP HUND
+       STQ QUOT            DOLLARS
+       LRS 35
+       DVP TEN
+       ALS 18              UNITS TO THIRD CHARACTER
+       STO MONEY+1
+       STQ DIG
+       CLA DIG
+       ALS 24              TENS TO SECOND
+       ADD MONEY+1
+       ADD POINT
+       STO MONEY+1
+       STZ MONEY
+       LDQ QUOT
+       LXA K36,2
+ED1    PXD 0,0
+       DVP TEN             REMAINDER IS NEXT DIGIT
+       STQ QUOT
+       ALS 36,2
+       ORS MONEY
+       CLA QUOT
+       TZE ED2
+       TIX ED1,2,6
+ED2    TNX ED3,2,6         FILL WITH BLANKS
+       CLA BLANK
+       ALS 36,2
+       ORS MONEY
+       TRA ED2
+ED3    TRA 1,4
+SIX    DEC 6
+TEN    DEC 10
+K14    DEC 14
+K36    DEC 36
+FORTY  DEC 40
+HUND   DEC 100
+BLANK  OCT 60
+LEFT   OCT 777777000000
+RIGHT  OCT 777777
+BLANK3 OCT 606060
+POINT  OCT 330000606060
+GRAND  BCD 1GRAND 
+BLANKS BCD 1      
+DEPTW  BCD 1DEPT  
+TOTW   BCD 1TOTAL 
+LAST   BSS 1
+DEPT   BSS 1
+DSUM   BSS 1
+GSUM   BSS 1
+HOURS  BSS 1
+RATE   BSS 1
+GROSS  BSS 1
+NUM    BSS 1
+DIG    BSS 1
+REST   BSS 1
+QUOT   BSS 1
+MONEY  BSS 2
+SAVE4  BSS 1
+CARD   BSS 14
+       END START

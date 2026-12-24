@@ -1,0 +1,2 @@
+The first line of input is a count. That many integers follow, one per
+line. Print them in ascending order, one per line.

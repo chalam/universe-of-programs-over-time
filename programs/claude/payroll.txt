@@ -1,0 +1,8 @@
+Write a payroll report. The first input line is the number of
+employees; each line after that has a department number, a name, hours
+worked and an hourly rate in cents, separated by blanks. Employees are
+already grouped by department. Hours over 40 are paid at time and a
+half. For each employee print the department, name, hours and gross pay
+in dollars, like: 417 PERLIS 30 90.00
+After each department print a line like: DEPT 417 TOTAL 239.50
+At the end print a line like: GRAND TOTAL 1234.56

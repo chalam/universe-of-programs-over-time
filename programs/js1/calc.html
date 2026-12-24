@@ -1,0 +1,129 @@
+<HTML>
+<HEAD>
+<TITLE>Calculator</TITLE>
+<SCRIPT LANGUAGE="JavaScript">
+<!-- hide from old browsers
+var text = "";
+function nextLine() {
+  var end = text.indexOf("\n");
+  var line = text.substring(0, end);
+  text = text.substring(end + 1, text.length);
+  return line;
+}
+
+var LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+var DIGITS = "0123456789";
+function Variables() {
+  this.length = 0;
+}
+var variables = new Variables();
+var line = "";
+var position = 0;
+var error = false;
+function peek() {
+  while (line.charAt(position) == " ")
+    position++;
+  return position < line.length ? line.charAt(position) : "";
+}
+function accept(wanted) {
+  if (peek() != wanted)
+    return false;
+  position++;
+  return true;
+}
+function isIn(c, set) {
+  return c != "" && set.indexOf(c) >= 0;
+}
+function expression() {
+  var value = term();
+  while (true) {
+    if (accept("+"))
+      value += term();
+    else if (accept("-"))
+      value -= term();
+    else
+      return value;
+  }
+}
+function term() {
+  var value = factor();
+  while (true) {
+    if (accept("*"))
+      value *= factor();
+    else if (accept("/"))
+      value = quotient(value, factor());
+    else
+      return value;
+  }
+}
+function quotient(a, b) {
+  if (b == 0) {
+    error = true;
+    return 0;
+  }
+  var q = Math.floor(Math.abs(a) / Math.abs(b));
+  return (a < 0) == (b < 0) ? q : -q;
+}
+function factor() {
+  if (accept("-"))
+    return -factor();
+  if (accept("(")) {
+    var value = expression();
+    if (!accept(")"))
+      error = true;
+    return value;
+  }
+  var c = peek();
+  if (isIn(c, LETTERS)) {
+    position++;
+    return variables[c] == null ? 0 : variables[c];
+  }
+  var start = position;
+  while (position < line.length && isIn(line.charAt(position), DIGITS))
+    position++;
+  if (position == start) {
+    error = true;
+    return 0;
+  }
+  return parseInt(line.substring(start, position), 10);
+}
+function statement() {
+  position = 0;
+  error = false;
+  var target = peek();
+  position++;
+  if (!isIn(target, LETTERS) || !accept("=")) {
+    target = "";
+    position = 0;
+  }
+  var value = expression();
+  if (peek() != "")
+    error = true;
+  if (error)
+    return "ERROR\n";
+  if (target == "")
+    return value + "\n";
+  variables[target] = value;
+  return "";
+}
+function calculate(form) {
+  text = form.input.value + "\n";
+  var out = "";
+  var n = parseInt(nextLine(), 10);
+  for (var i = 1; i <= n; i++) {
+    line = nextLine();
+    out += statement();
+  }
+  form.output.value = out;
+}
+// -->
+</SCRIPT>
+</HEAD>
+<BODY>
+<FORM NAME="main">
+<TEXTAREA NAME="input" ROWS=10 COLS=72></TEXTAREA><BR>
+<INPUT TYPE="button" VALUE="Run" onClick="calculate(this.form)"><BR>
+<TEXTAREA NAME="output" ROWS=20 COLS=72></TEXTAREA>
+</FORM>
+</BODY>
+</HTML>

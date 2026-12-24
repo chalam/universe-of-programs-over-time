@@ -1,0 +1,5 @@
+Solve a system of n linear equations by Gaussian elimination with
+partial pivoting. The input is n, then the n by n+1 augmented matrix by
+rows, one number per line. Print lines like: X 1 = 2.000
+with three decimals. If the best available pivot is smaller than 0.0001
+in magnitude, print just SINGULAR.

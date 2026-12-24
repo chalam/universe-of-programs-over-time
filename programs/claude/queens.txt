@@ -1,0 +1,4 @@
+Find all solutions to the eight queens problem. Print the first one in
+lexicographic order as eight column numbers (1 to 8, for row 1 to row
+8) separated by blanks, then on the next line the number of solutions,
+like: 123 SOLUTIONS

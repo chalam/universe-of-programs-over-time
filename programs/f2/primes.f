@@ -1,0 +1,17 @@
+C     PRIMES UP TO N BY THE SIEVE OF ERATOSTHENES
+      DIMENSION K(1000)
+      READ 100, N
+      DO 10 I=1,N
+   10 K(I)=0
+      DO 40 I=2,N
+      IF (K(I)) 40,20,40
+   20 PRINT 200, I
+      M=I+I
+      IF (M-N) 30,30,40
+   30 DO 35 J=M,N,I
+   35 K(J)=1
+   40 CONTINUE
+      STOP
+  100 FORMAT (I6)
+  200 FORMAT (1H ,I6)
+      END
