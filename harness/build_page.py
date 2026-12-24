@@ -35,9 +35,15 @@ bars=[('Your prompt',D['claude']['lines_gm4'],'me'),('Prompt plus hidden instruc
 bh=''.join(f'<div class="b"><span>{n}</span><i class="{c}" style="width:{v/bars[-1][1]*100:.1f}%"></i><b>{f(v)}</b></div>' for n,v,c in bars)
 r=lambda a,b,m='lines':D[a][m+'_gm4']/D[b][m+'_gm4']
 btn=lambda g,v,t,on:f'<button data-g="{g}" data-v="{v}" aria-pressed="{str(on).lower()}">{t}</button>'
+N=json.load(open(f'{R}/novelty/results/summary.json')); NP=sorted(N['pairs'].items(),key=lambda x:x[1]['python'][0])
+import math
+RULE=dict(hello='different text',primes='crosses out one past each multiple',sort='orders by last digit',words='adds the position on the line',queens='diagonals reach three squares',payroll='overtime only for hours 31 to 40',linear='alternately adds and subtracts',calc='+ and - before * and /',lisp='COND takes the first false test',editor='moved lines come out reversed')
+NAME=dict(calc='Calculator',lisp='Lisp interpreter',editor='Text editor',linear='Linear equations',queens='Eight queens',words='Word count',payroll='Payroll report')
+gx=lambda v:(math.log(v)-math.log(.8))/(math.log(3.7)-math.log(.8))*100
+pairs=''.join(f'<div class="g"><span><b>{NAME.get(p,p.capitalize())}</b><small>{escape(RULE[p])}</small></span><i style="--one:{gx(1):.1f}%"><u style="left:{min(gx(v["prompt_growth"]),gx(v["python_growth"])):.1f}%;width:{abs(gx(v["prompt_growth"])-gx(v["python_growth"])):.1f}%"></u><s style="left:{gx(v["python_growth"]):.1f}%"></s><s class="me" style="left:{gx(v["prompt_growth"]):.1f}%"></s></i><em>{v["prompt_growth"]:.2f}x <span>vs {v["python_growth"]:.2f}x</span></em></div>' for p,v in NP)
 H=f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>How many lines does a program take?</title>
-<meta name="claude:search" content="An experiment that counts the lines of code needed to write the same five programs in 17 language versions from 1955 machine code to Java 17, and as a prompt to Claude. Has an interactive chart of lines and tokens by year, every program's source code to read, how each was tested, and the critics' objections.">
+<meta name="claude:search" content="An experiment that counts the lines of code needed to write the same five programs in 17 language versions from 1955 machine code to Java 17, and as a prompt to Claude. Has an interactive chart of lines and tokens by year, every program's source code to read, a follow-up test of familiar against unfamiliar programs, a suggested log of hours, how each was tested, and the critics' objections.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
 <style>
@@ -59,11 +65,14 @@ button[aria-pressed=true]{{background:var(--ink);color:var(--on);border-color:va
 section{{padding-block:clamp(34px,5vw,56px)}}.band{{}}section.tint{{background:var(--bar);max-width:none}}section.tint>*{{max-width:1176px;margin-inline:auto}}
 .three{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px 40px}}.three strong{{display:block;font-size:44px;line-height:1.1}}.three p{{margin:4px 0 0}}
 .b{{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3em;gap:14px;align-items:center;margin:8px 0}}.b i{{height:24px;background:var(--typ);border-radius:0 4px 4px 0}}.b i.me{{background:var(--me)}}
+.g{{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr) 8.6em;gap:4px 18px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}}.g small{{display:block;font-size:14px;line-height:1.35;color:var(--mute)}}.g>i{{position:relative;height:26px;background:linear-gradient(var(--faint),var(--faint)) var(--one) 0/2px 100% no-repeat}}
+.g u{{position:absolute;top:12px;height:2px;background:var(--faint)}}.g s,.dot{{width:15px;height:15px;border-radius:50%;background:var(--typ);border:2px solid var(--bg)}}.g s{{position:absolute;top:5.5px;margin-left:-7.5px}}.g s.me,.dot.me{{background:var(--me)}}.dot{{display:inline-block;vertical-align:-2px;margin-right:4px}}.g em{{font-style:normal;font-weight:600;text-align:right;white-space:nowrap}}.g em span{{font-weight:400;color:var(--mute)}}
+.four{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px 40px;margin:20px 0}}.four p{{margin:0}}
 .two{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:26px 56px}}
 pre{{font:14px/1.5 "IBM Plex Mono",Menlo,monospace;margin:12px 0 0;max-height:560px;overflow:auto;padding:0;border:1px solid var(--line);background:repeating-linear-gradient(var(--bg) 0 42px,var(--bar) 42px 84px) local}}pre code{{display:block;padding:0 16px;width:max-content;min-width:100%;overflow-wrap:normal}}
 table{{border-collapse:collapse;width:100%;font-size:16px}}th,td{{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}}th:first-child,td:first-child,.stack td,.stack th{{text-align:left}}th{{font-weight:600;color:var(--mute)}}
-ul{{margin:0;padding-left:1.1em}}li{{margin-bottom:10px;max-width:44em}}
-@media(max-width:600px){{table{{font-size:14px}}.b{{grid-template-columns:minmax(0,1fr) 3em}}.b span{{grid-column:1/-1;margin-bottom:-12px}}.scroll .name{{position:sticky;inset-inline-start:0;width:34vw;background:var(--bg)}}.stack thead{{display:none}}.stack tr{{display:grid;padding-block:10px}}.stack td{{border:0;padding:2px 0}}.stack td:first-child{{font-weight:700}}}}
+a{{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}}ul{{margin:0;padding-left:1.1em}}li{{margin-bottom:10px;max-width:44em}}
+@media(max-width:600px){{table{{font-size:14px}}.b{{grid-template-columns:minmax(0,1fr) 3em}}.b span{{grid-column:1/-1;margin-bottom:-12px}}.g{{grid-template-columns:minmax(0,1fr) auto}}.g>i{{grid-column:1/-1;grid-row:2}}.scroll .name{{position:sticky;inset-inline-start:0;width:34vw;background:var(--bg)}}.stack thead{{display:none}}.stack tr{{display:grid;padding-block:10px}}.stack td{{border:0;padding:2px 0}}.stack td:first-child{{font-weight:700}}}}
 </style></head><body>
 <header><h1>The biggest cut in code came first</h1>
 <p><span>I wrote the same five programs in 17 language versions, from 1955 machine code to Java 17, and as prompts to Claude. Assembly to FORTRAN made a typical program {r("sap","f2"):.1f} times shorter. The next fifty years, FORTRAN to Python, made it {r("f2","py3"):.1f} times shorter again. A prompt has less than half the lines of the Python, but it is a different kind of thing.</span></p></header>
@@ -88,6 +97,19 @@ ul{{margin:0;padding-left:1.1em}}li{{margin-bottom:10px;max-width:44em}}
 
 <section><h2>Read the programs</h2><div class="ctl"><label>Program <select id="vp">{"".join(f'<option value="{p}">{n}</option>' for p,n in PROG)}</select></label><label>Language <select id="vk">{opts}</select></label></div>
 <pre tabindex="0"><code id="src"></code></pre></section>
+
+<section><h2>A follow-up idea that failed its test</h2>
+<p>I suspected that prompts are short because the programs are well known, so an unfamiliar program should need a longer one. To test it, I gave ten programs an unfamiliar twin: one well-known rule swapped for an invented one, with little change to the code. Fresh Claudes that didn't know the purpose wrote the prompts.</p>
+<p><b>The prompt grew more than the program in {N["total"]["prompt_grew_more"]} of 10 pairs. The pass mark, fixed beforehand, was 9.</b></p>
+<p class="key" style="margin-top:18px;max-width:none"><span class="dot me"></span>Prompt growth &nbsp; <span class="dot"></span>Python growth. The upright line means no change in size. Smallest program at the top, with its invented rule underneath.</p>
+{pairs}
+<div class="two" style="margin-top:24px"><p><b>Where it held.</b> For primes, sort, eight queens and linear equations, the prompt grew more than the program, and every unfamiliar prompt was longer than every familiar one. The primes prompt went from {N["pairs"]["primes"]["prompt"][0]} characters to {N["pairs"]["primes"]["prompt"][1]}, while the code gained two. I noticed this group only afterwards, so it needs its own test.</p>
+<p><b>Where it didn't.</b> Payroll, the calculator and the Lisp interpreter got shorter prompts. Theirs are mostly formats and special cases, which have to be spelled out either way. The writers were also told to leave nothing out, which discourages relying on shared knowledge.</p></div></section>
+
+<section class="tint"><h2>The more useful next step: log your own hours</h2>
+<p>Record the hours you spend deciding, building, checking and waiting, because that tests the main claim of <a href="https://borischerny.com/ai/2026/12/21/software-singularity.html">Boris Cherny's essay on the software singularity</a> on real work. The essay says software is becoming faster to build than to plan. Five pieces of work are enough for a first look.</p>
+<div class="four"><div><h3>Deciding</h3><p>Working out what to build and how you'll know it's right.</p></div><div><h3>Building</h3><p>From the first request to a version that runs.</p></div><div><h3>Checking</h3><p>Testing, reviewing and fixing what that turns up.</p></div><div><h3>Waiting</h3><p>For people, approvals or slow tools.</p></div></div>
+<p>If building takes less time than deciding, the essay's claim holds for you. If checking takes longest, building faster won't help much until checking speeds up.</p></section>
 
 <section><h2>What the critics said</h2><div class="two"><div><h3>Fixed after review</h3><ul>
 <li><b>Bugs.</b> Three code reviewers found faults that my tests had missed in six languages, and weak spots in four more. One was dollars held in floating point, which would have lost a cent on a real IBM 704. I fixed them, wrote fresh random tests, and every version passed.</li>

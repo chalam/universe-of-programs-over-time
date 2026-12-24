@@ -134,6 +134,8 @@ Each program got an unfamiliar twin: one well-known rule was swapped for an inve
 
 **Limits.** One changed rule per program is a small dose for the larger ones. The writers were asked to leave out nothing that changes the output, which discourages leaning on shared knowledge. I chose the rules, and one AI did all the writing. The pairs, prompts, answers and tests are in `novelty/`.
 
+**What to do next.** The more useful next step is still logging your own hours spent deciding, building, checking and waiting, because it tests the essay's main claim on real work.
+
 ## How it was done
 
 **Programs.** Hello, primes by sieve, sorting integers, a payroll report with department totals, and a line editor with move, substitute, find and undo. `spec/SPEC.md` defines each one. The plan was ten programs. It was cut to five to save time, and these five were chosen to run from trivial to complex with one business job.
