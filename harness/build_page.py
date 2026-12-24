@@ -1,4 +1,4 @@
-"""Build page/index.html and page/programs.js from the results. Run after count.py, stats.py, robust.py."""
+"""Build page/index.html and page/programs.js from the results. Run after count.py, stats.py, robust.py and compare_chart.py."""
 import json,os
 from html import escape
 from chart import svg,load,CSS,R,PROG
@@ -41,9 +41,14 @@ RULE=dict(hello='different text',primes='crosses out one past each multiple',sor
 NAME=dict(calc='Calculator',lisp='Lisp interpreter',editor='Text editor',linear='Linear equations',queens='Eight queens',words='Word count',payroll='Payroll report')
 gx=lambda v:(math.log(v)-math.log(.8))/(math.log(3.7)-math.log(.8))*100
 pairs=''.join(f'<div class="g"><span><b>{NAME.get(p,p.capitalize())}</b><small>{escape(RULE[p])}</small></span><i style="--one:{gx(1):.1f}%"><u style="left:{min(gx(v["prompt_growth"]),gx(v["python_growth"])):.1f}%;width:{abs(gx(v["prompt_growth"])-gx(v["python_growth"])):.1f}%"></u><s style="left:{gx(v["python_growth"]):.1f}%"></s><s class="me" style="left:{gx(v["prompt_growth"]):.1f}%"></s></i><em>{v["prompt_growth"]:.2f}x <span>vs {v["python_growth"]:.2f}x</span></em></div>' for p,v in NP)
+# the comparison chart (run compare_chart.py first), with its classes renamed so that they don't meet the page's own
+import re
+CMP=re.sub(r'<style>.*?</style>','',open(f'{R}/charts/comparison.svg').read(),count=1); CMP=re.sub(r'<svg style="[^"]*"','<svg',CMP,count=1)
+CMP=re.sub(r'class="([^"]*)"',lambda m:'class="'+' '.join('c-'+c for c in m[1].split())+'"',CMP)
+VC=json.load(open(f'{R}/results/comparison.json'))['vs_c']; vs=lambda k,w,m='lines':VC[k][w][m]
 H=f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>How many lines does a program take?</title>
-<meta name="claude:search" content="An experiment that counts the lines of code needed to write the same five programs in 17 language versions from 1955 machine code to Java 17, and as a prompt to Claude. Has an interactive chart of lines and tokens by year, every program's source code to read, a follow-up test of familiar against unfamiliar programs, a suggested log of hours, how each was tested, and the critics' objections.">
+<meta name="claude:search" content="An experiment that counts the lines of code needed to write the same five programs in 17 language versions from 1955 machine code to Java 17, and as a prompt to Claude. Has an interactive chart of lines and tokens by year, every program's source code to read, a comparison with a larger published experiment, a follow-up test of familiar against unfamiliar programs, a suggested log of hours, how each was tested, and the critics' objections.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
 <style>
@@ -68,6 +73,8 @@ section{{padding-block:clamp(34px,5vw,56px)}}.band{{}}section.tint{{background:v
 .g{{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr) 8.6em;gap:4px 18px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}}.g small{{display:block;font-size:14px;line-height:1.35;color:var(--mute)}}.g>i{{position:relative;height:26px;background:linear-gradient(var(--faint),var(--faint)) var(--one) 0/2px 100% no-repeat}}
 .g u{{position:absolute;top:12px;height:2px;background:var(--faint)}}.g s,.dot{{width:15px;height:15px;border-radius:50%;background:var(--typ);border:2px solid var(--bg)}}.g s{{position:absolute;top:5.5px;margin-left:-7.5px}}.g s.me,.dot.me{{background:var(--me)}}.dot{{display:inline-block;vertical-align:-2px;margin-right:4px}}.g em{{font-style:normal;font-weight:600;text-align:right;white-space:nowrap}}.g em span{{font-weight:400;color:var(--mute)}}
 .four{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px 40px;margin:20px 0}}.four p{{margin:0}}
+.c-chart{{display:block;width:100%;min-width:1040px;height:auto;font-family:"IBM Plex Sans",Arial,sans-serif;margin:14px 0 6px}}.c-band{{fill:var(--bar);opacity:.55}}.c-n,.c-k,.c-h{{fill:var(--ink);font-size:16px}}.c-b,.c-h{{font-weight:700}}.c-h{{font-size:18px}}.c-s{{fill:var(--mute);font-size:13px}}.c-i{{fill:var(--ink)}}.c-g{{stroke:var(--line)}}.c-one{{stroke:var(--mute);stroke-width:2}}
+@media(min-width:1104px){{.swipe{{display:none}}}}.c-tr{{stroke-width:2;opacity:.75}}.c-ab{{stroke:var(--typ)}}.c-ao{{stroke:var(--me);stroke-dasharray:5 4}}.c-us{{fill:var(--typ);stroke:var(--bg);stroke-width:2}}.c-them{{fill:none;stroke:var(--me);stroke-width:3}}
 .two{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:26px 56px}}
 pre{{font:14px/1.5 "IBM Plex Mono",Menlo,monospace;margin:12px 0 0;max-height:560px;overflow:auto;padding:0;border:1px solid var(--line);background:repeating-linear-gradient(var(--bg) 0 42px,var(--bar) 42px 84px) local}}pre code{{display:block;padding:0 16px;width:max-content;min-width:100%;overflow-wrap:normal}}
 table{{border-collapse:collapse;width:100%;font-size:16px}}th,td{{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}}th:first-child,td:first-child,.stack td,.stack th{{text-align:left}}th{{font-weight:600;color:var(--mute)}}
@@ -97,6 +104,15 @@ a{{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}}ul{{ma
 
 <section><h2>Read the programs</h2><div class="ctl"><label>Program <select id="vp">{"".join(f'<option value="{p}">{n}</option>' for p,n in PROG)}</select></label><label>Language <select id="vk">{opts}</select></label></div>
 <pre tabindex="0"><code id="src"></code></pre></section>
+
+<section><h2>A larger experiment took nearly the same path</h2>
+<p>Boris Cherny, who created Claude Code, published <a href="https://github.com/bcherny/universe-of-programs-over-time">an experiment on the same question</a> with 100 programs in 28 languages and as prompts. Here each project's languages are compared with that project's own C, from oldest to newest. Left means shorter.</p>
+<p class="key swipe">Swipe the chart sideways to see it all.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Comparison chart, scrolls sideways on small screens">{CMP}</div>
+<p class="key" style="max-width:none">Each point is the geometric mean over that project's own programs, on a log scale. An arrow means "next in time", by the version year used here, not that one language grew out of the other. The published project's own dates would put Haskell just before Python. The last orange arrow goes from its prompts as first written to their shortened versions.</p>
+<div class="two" style="margin-top:20px"><p><b>Where they agree.</b> Size drops sharply from assembly to FORTRAN, then goes back and forth for decades, then drops again with prompts. Early Python takes about half the lines of C in both: {vs("Python (early)","ours"):.2f} times here and {vs("Python (early)","theirs"):.2f} times there.</p>
+<p><b>Where they don't.</b> JavaScript isn't a like-for-like pair: mine is the 1996 version with its web page, theirs the 1999 version without one. And their prompts fell from {vs("Prompt (theirs before shortening)","theirs"):.2f} to {vs("Prompt (theirs shortened)","theirs"):.2f} times C once they were cut to the shortest wording that still passed, so a prompt's length depends on how hard someone tries to shorten it.</p></div>
+<p>Claude wrote the programs in both projects, so they could share the same habits. I used the published counts and didn't rerun those programs.</p></section>
 
 <section><h2>A follow-up idea that failed its test</h2>
 <p>I suspected that prompts are short because the programs are well known, so an unfamiliar program should need a longer one. To test it, I gave ten programs an unfamiliar twin: one well-known rule swapped for an invented one, with little change to the code. Fresh Claudes that didn't know the purpose wrote the prompts.</p>
