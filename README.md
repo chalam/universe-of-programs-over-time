@@ -6,13 +6,15 @@ How many lines of code does it take to write a program, and how has that changed
 
 The biggest cut came first: a typical program took 161 lines of IBM 704 assembly and 35 of FORTRAN II. Python 3 takes 11 and a prompt about 5, though the Python that Claude writes from that prompt is about 30. [REPORT.md](REPORT.md) has the full results, the method and the objections that still stand.
 
+The report also compares these results with [a larger published project](https://github.com/bcherny/universe-of-programs-over-time) on the same question.
+
 All programs, prompts and reviews here were written by an AI (Claude).
 
 ## What is here
 
 - `REPORT.md`: the findings, method and open objections
 - `page/index.html`: interactive chart and source viewer (open in a browser)
-- `charts/`: the two charts as PNG and SVG
+- `charts/`: the charts as PNG and SVG
 - `programs/<language>/`: every program. The main comparison uses hello, primes, sort, payroll and editor; the other five are extras
 - `all-programs.txt`: the 90 main programs and prompts in one plain file
 - `spec/`: program definitions, tests and the scripts that made them
@@ -24,6 +26,7 @@ All programs, prompts and reviews here were written by an AI (Claude).
 
     python3 harness/count.py && python3 harness/stats.py && python3 harness/robust.py
     python3 harness/chart.py && python3 harness/build_page.py
+    python3 harness/compare.py PATH_TO_CLONE && python3 harness/compare_chart.py   # needs a clone of the larger project
     python3 harness/run.py -c py3,f90,cl -p hello,editor
     python3 harness/run_v7.py hello,editor      # C on 1979 Unix
 

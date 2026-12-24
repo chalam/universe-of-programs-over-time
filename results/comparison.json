@@ -1,0 +1,268 @@
+{
+ "source": "https://github.com/bcherny/universe-of-programs-over-time",
+ "commit": "db1657b6412d7a4e091c0674e4cf297d11dda34c",
+ "vs_c": {
+  "Assembly": {
+   "ours": {
+    "n": 4,
+    "lines": 4.67,
+    "chars": 3.643
+   },
+   "theirs": {
+    "n": 98,
+    "lines": 6.542,
+    "chars": 3.676
+   },
+   "theirs_same_four": {
+    "n": 4,
+    "lines": 9.605,
+    "chars": 4.915
+   }
+  },
+  "FORTRAN (early)": {
+   "ours": {
+    "n": 4,
+    "lines": 1.029,
+    "chars": 1.117
+   },
+   "theirs": {
+    "n": 37,
+    "lines": 1.302,
+    "chars": 1.396
+   },
+   "theirs_same_four": {
+    "n": 2,
+    "lines": 1.007,
+    "chars": 1.077
+   }
+  },
+  "COBOL-60": {
+   "ours": {
+    "n": 4,
+    "lines": 2.95,
+    "chars": 5.636
+   },
+   "theirs": {
+    "n": 98,
+    "lines": 2.621,
+    "chars": 4.337
+   },
+   "theirs_same_four": {
+    "n": 4,
+    "lines": 2.933,
+    "chars": 4.577
+   }
+  },
+  "LISP 1.5": {
+   "ours": {
+    "n": 4,
+    "lines": 0.983,
+    "chars": 1.834
+   },
+   "theirs": {
+    "n": 98,
+    "lines": 1.066,
+    "chars": 1.7
+   },
+   "theirs_same_four": {
+    "n": 4,
+    "lines": 1.481,
+    "chars": 2.095
+   }
+  },
+  "C": {
+   "ours": {
+    "n": 4,
+    "lines": 1.0,
+    "chars": 1.0
+   },
+   "theirs": {
+    "n": 100,
+    "lines": 1.0,
+    "chars": 1.0
+   },
+   "theirs_same_four": {
+    "n": 4,
+    "lines": 1.0,
+    "chars": 1.0
+   }
+  },
+  "Haskell": {
+   "ours": {
+    "n": 4,
+    "lines": 0.464,
+    "chars": 1.01
+   },
+   "theirs": {
+    "n": 100,
+    "lines": 0.427,
+    "chars": 0.923
+   },
+   "theirs_same_four": {
+    "n": 4,
+    "lines": 0.709,
+    "chars": 1.316
+   }
+  },
+  "Python (early)": {
+   "ours": {
+    "n": 4,
+    "lines": 0.501,
+    "chars": 0.969
+   },
+   "theirs": {
+    "n": 100,
+    "lines": 0.548,
+    "chars": 0.748
+   },
+   "theirs_same_four": {
+    "n": 4,
+    "lines": 0.667,
+    "chars": 0.818
+   }
+  },
+  "JavaScript (early)": {
+   "ours": {
+    "n": 4,
+    "lines": 1.788,
+    "chars": 2.675
+   },
+   "theirs": {
+    "n": 100,
+    "lines": 0.713,
+    "chars": 0.879
+   },
+   "theirs_same_four": {
+    "n": 4,
+    "lines": 0.917,
+    "chars": 0.99
+   }
+  },
+  "Java 1.0": {
+   "ours": {
+    "n": 4,
+    "lines": 1.118,
+    "chars": 1.94
+   },
+   "theirs": {
+    "n": 100,
+    "lines": 0.955,
+    "chars": 1.432
+   },
+   "theirs_same_four": {
+    "n": 4,
+    "lines": 1.069,
+    "chars": 1.481
+   }
+  },
+  "Prompt (theirs shortened)": {
+   "ours": {
+    "n": 4,
+    "lines": 0.105,
+    "chars": 0.482
+   },
+   "theirs": {
+    "n": 100,
+    "lines": 0.052,
+    "chars": 0.185
+   },
+   "theirs_same_four": {
+    "n": 4,
+    "lines": 0.072,
+    "chars": 0.284
+   }
+  },
+  "Prompt (theirs before shortening)": {
+   "ours": {
+    "n": 4,
+    "lines": 0.105,
+    "chars": 0.482
+   },
+   "theirs": {
+    "n": 100,
+    "lines": 0.148,
+    "chars": 0.603
+   },
+   "theirs_same_four": {
+    "n": 4,
+    "lines": 0.18,
+    "chars": 0.644
+   }
+  }
+ },
+ "pairs": {
+  "Assembly / FORTRAN": {
+   "ours": {
+    "n": 4,
+    "lines": 4.538,
+    "chars": 3.261
+   },
+   "theirs": {
+    "n": 37,
+    "lines": 8.85,
+    "chars": 4.83
+   },
+   "theirs_same_four": {
+    "n": 2,
+    "lines": 14.774,
+    "chars": 7.808
+   }
+  },
+  "FORTRAN / early Python": {
+   "ours": {
+    "n": 4,
+    "lines": 2.054,
+    "chars": 1.153
+   },
+   "theirs": {
+    "n": 37,
+    "lines": 2.211,
+    "chars": 1.526
+   },
+   "theirs_same_four": {
+    "n": 2,
+    "lines": 1.516,
+    "chars": 1.26
+   }
+  },
+  "Early Python / prompt, shortened": {
+   "ours": {
+    "n": 4,
+    "lines": 4.787,
+    "chars": 2.011
+   },
+   "theirs": {
+    "n": 100,
+    "lines": 10.566,
+    "chars": 4.039
+   },
+   "theirs_same_four": {
+    "n": 4,
+    "lines": 9.242,
+    "chars": 2.886
+   }
+  },
+  "Early Python / prompt, before shortening": {
+   "ours": {
+    "n": 4,
+    "lines": 4.787,
+    "chars": 2.011
+   },
+   "theirs": {
+    "n": 100,
+    "lines": 3.714,
+    "chars": 1.241
+   },
+   "theirs_same_four": {
+    "n": 4,
+    "lines": 3.696,
+    "chars": 1.271
+   }
+  }
+ },
+ "prompt_text_chars": {
+  "before": 77101,
+  "after": 41405,
+  "shorter": 94
+ }
+}

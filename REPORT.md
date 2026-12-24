@@ -11,6 +11,7 @@ An experiment: the same five programs in 17 language versions, from 1955 machine
 - **There is no steady decline in between.** FORTRAN II, LISP 1.5 and C all come out at 34 or 35 lines. COBOL and early JavaScript are much longer, and Java 1.0 (1996) is longer than FORTRAN. After FORTRAN, what a language was designed for matters more than its date.
 - **A Claude prompt is shorter again: about 5 lines**, or 0.43 times the Python. The advantage shrinks to 0.53 times in tokens and 0.75 times in characters. If the hidden instructions sent with every prompt are counted in full, the token advantage nearly disappears (110 against 115).
 - **The prompt doesn't remove the code.** The Python that Claude wrote from those prompts is about 30 lines for a typical program, 2.7 times my polished Python and close to FORTRAN's length.
+- **A larger published project finds the same shape**, but much shorter prompts, because its prompts were deliberately cut down. See [the comparison](#compared-with-a-larger-project).
 
 "Typical" is the geometric mean of the four programs larger than hello.
 
@@ -40,6 +41,45 @@ An experiment: the same five programs in 17 language versions, from 1955 machine
 The range shows how the ratio moves when any one program is left out. It is the spread across these programs, not a confidence interval. "Nine programs" adds five more that were written for every column except the two 704 ones (word count, eight queens, linear equations, calculator, small Lisp interpreter).
 
 ![Tokens by year](charts/tokens.png)
+
+## Compared with a larger project
+
+On December 21, 2026 Boris Cherny, who created Claude Code, published [an essay](https://borischerny.com/ai/2026/12/21/software-singularity.html) with a chart from [an experiment on the same question](https://github.com/bcherny/universe-of-programs-over-time): 100 programs in 28 languages and as prompts. I compared each language with the same project's own C. Code lines are as each project counted them (neither counts blank lines or comments). Characters and prompts are counted by one rule for both.
+
+![Size relative to C in both projects](charts/comparison.png)
+
+| Size compared with C | Lines, ours | Lines, theirs | Characters, ours | Characters, theirs |
+|---|---|---|---|---|
+| Assembly (704 / PDP-8) | 4.67x | 6.54x | 3.64x | 3.68x |
+| FORTRAN (II / I) | 1.03x | 1.30x | 1.12x | 1.40x |
+| COBOL-60 | 2.95x | 2.62x | 5.64x | 4.34x |
+| LISP 1.5 | 0.98x | 1.07x | 1.83x | 1.70x |
+| Haskell 98 | 0.46x | 0.43x | 1.01x | 0.92x |
+| Python (0.9 / 1.0) | 0.50x | 0.55x | 0.97x | 0.75x |
+| JavaScript (1996 / 1999) | 1.79x | 0.71x | 2.67x | 0.88x |
+| Java 1.0 | 1.12x | 0.95x | 1.94x | 1.43x |
+| Prompt, not shortened | 0.10x | 0.15x | 0.48x | 0.60x |
+| Prompt, shortened | not done | 0.05x | not done | 0.18x |
+
+Ours covers four programs (all but hello). Theirs covers 98 to 100, except FORTRAN I with 37. Prompts are wrapped at 80 columns in both, so ours count slightly fewer lines here than in the table above.
+
+**What holds up**
+
+- **The shape is the same.** Assembly is far above everything else, COBOL-60 is the longest of the high-level languages compared here, FORTRAN and LISP 1.5 are close to C in lines, and Python and Haskell take about half as many lines.
+- **No steady decline.** Their analysis also finds that a language's family explains size much better than its year, with no trend in lines among languages from 1975 on.
+
+**What differs**
+
+- **Prompts, because theirs were shortened.** Their first prompts were written for clarity. They then cut each one to the shortest wording that still passed, and 94 of the 100 ended up shorter. That moved the result from 3.7 lines of early Python per prompt line to 10.6. Ours, never shortened on purpose, gives 4.8. So the length of a prompt depends heavily on how hard someone tries to shorten it, and a single number for "a prompt" is misleading.
+- **Short prompts rely on shared knowledge.** Their notes give the example of the echo program, whose prompt became "cat clone". They also report that 10 of the shortened prompts turned out to leave out needed rules and had to be repaired, and 6 went back to the original.
+- **Assembly.** Theirs is for a PDP-8, a smaller machine that their notes say needs more instructions than a 704, and each program carries its own number routines. They report 3.7 times C once those routines are left out.
+- **JavaScript.** Not a like-for-like pair. Ours is the 1996 version, without array literals and with its web page included. Theirs is the 1999 version run without a page.
+
+**How much this proves**
+
+- **It isn't an independent check on style.** Claude wrote the programs in both projects, so both could share the same habits.
+- **The agreement is on averages.** On the four programs that roughly match, the gaps are wider: in lines compared with C, assembly is 9.6 times in theirs and 4.7 in ours, LISP 1.5 is 1.5 against 1.0, and Haskell is 0.7 against 0.5. The specifications differ (their editor is a much fuller `ed` clone, and their sort must be a bubble sort), so this is a loose match.
+- **I used their published counts** and didn't rerun their programs. `harness/compare.py` does the comparison and `results/comparison.json` has every figure.
 
 ## How it was done
 
@@ -100,7 +140,7 @@ Seven AI reviewers took part: three for the code and four for the method (a Hack
 6. **Library help varies.** Python sorts in 3 lines because its library does the work. Leave out sort and assembly falls from 14 to about 11 times Python. The assembly also spells out number conversion that a 1956 shop would have taken from a shared library.
 7. **Machine code wasn't hand-coded.** It is the assembler's output, so it matches the assembly by construction. It looks slightly shorter only because storage reservations load no words.
 8. **JavaScript 1.0 carries its web page.** Without the HTML a typical program is about 45 lines instead of 62.
-9. **Missing languages.** APL would probably have been very short in the 1960s. Perl, BASIC and Smalltalk are also missing.
+9. **Missing languages.** APL, Perl, BASIC and Smalltalk aren't here. The larger project has them: its 1960s APL takes 0.68 times the lines of C and Perl 0.49.
 10. **Equal on tests, not equal in robustness.** The versions handle malformed input differently, and the specification doesn't ask them to.
 11. **The editor is a line editor**, like Unix `ed`, not a full-screen one, so that every machine here could run it.
 12. **History partly from memory.** The historian checked the main dates against web sources but could open few original manuals. Items it could not source are marked "recall" in its report.
