@@ -15,7 +15,7 @@ All programs, prompts and reviews here were written by an AI (Claude).
 ## What is here
 
 - `REPORT.md`: the findings, method and open objections
-- `page/index.html`: interactive chart and source viewer (open in a browser)
+- `docs/`: the [interactive chart and source viewer](https://chalam.github.io/universe-of-programs-over-time/), served by GitHub Pages. You can also open `docs/index.html` from a download
 - `charts/`: the charts as PNG and SVG
 - `programs/<language>/`: every program. The main comparison uses hello, primes, sort, payroll and editor; the other five are extras
 - `all-programs.txt`: the 90 main programs and prompts in one plain file

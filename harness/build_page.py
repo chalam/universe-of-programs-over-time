@@ -1,4 +1,4 @@
-"""Build page/index.html and page/programs.js from the results. Run after count.py, stats.py, robust.py and compare_chart.py."""
+"""Build docs/index.html and docs/programs.js (served by GitHub Pages) from the results. Run after count.py, stats.py, robust.py and compare_chart.py."""
 import json,os
 from html import escape
 from chart import svg,load,CSS,R,PROG
@@ -24,8 +24,8 @@ srcs=[]
 for k in K:
     for p in ORDER: srcs.append(dict(k=k,p=p,s=open(f'{R}/programs/{k}/{p}.{dict(EXT,claude="txt")[k]}').read().expandtabs(8).rstrip()))
 for p in ORDER: srcs.append(dict(k='claudepy',p=p,s=open(f'{R}/results/claude/{p}.1.py').read().rstrip()))
-os.makedirs(f'{R}/page',exist_ok=True)
-open(f'{R}/page/programs.js','w').write('const PROGRAMS=[\n'+',\n'.join(json.dumps(x) for x in srcs).replace('</','<\\/')+'\n];\n')
+os.makedirs(f'{R}/docs',exist_ok=True)
+open(f'{R}/docs/programs.js','w').write('const PROGRAMS=[\n'+',\n'.join(json.dumps(x) for x in srcs).replace('</','<\\/')+'\n];\n')
 info={k:dict(n=D[k]['name'],y=D[k]['year'],l=D[k]['lines'],t=D[k]['tokens'] if k!='mc704' else None,lg=f(D[k]['lines_gm4']),tg=f(D[k]['tokens_gm4']),r=RAN[k][1]) for k in K}
 opts=''.join(f'<option value="{k}">{escape(D[k]["name"])}, {D[k]["year"]}</option>' for k in K)+'<option value="claudepy">Python that Claude wrote, 2026</option>'
 rows=''.join(f'<tr><td class="name">{escape(D[k]["name"])}</td><td>{D[k]["year"]}</td>'+''.join(f'<td>{D[k]["lines"][p]}</td>' for p in ORDER)+f'<td><b>{f(D[k]["lines_gm4"])}</b></td><td>{"n/a" if k=="mc704" else f(D[k]["tokens_gm4"])}</td></tr>' for k in K)
@@ -160,4 +160,4 @@ $$('.hit').forEach(h=>['pointerenter','focus','click'].forEach(t=>h.addEventList
 const src=()=>{{const x=PROGRAMS.find(x=>x.k===$('#vk').value&&x.p===$('#vp').value);$('#src').textContent=x?x.s:'';$('pre').scrollTo(0,0)}};
 $('#vk').value='sap';$('#vp').value='editor';['#vk','#vp'].forEach(i=>$(i).addEventListener('change',src));src();draw();
 }}</script></body></html>'''
-open(f'{R}/page/index.html','w').write(H); print(len(H),os.path.getsize(f'{R}/page/programs.js'))
+open(f'{R}/docs/index.html','w').write(H); print(len(H),os.path.getsize(f'{R}/docs/programs.js'))
