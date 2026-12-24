@@ -4,6 +4,8 @@ An experiment: the same five programs in 17 language versions, from 1955 machine
 
 ![Lines by year](charts/lines.png)
 
+*Blue arrows go from the older to the newer version of the same language. The orange arrow isn't about time: for a typical program, you type a prompt of about 5 lines and Claude writes about 30 lines of Python, which someone still has to run, check and maintain.*
+
 ## Answer
 
 - **The biggest cut came first.** A typical program took 161 lines of IBM 704 assembly and 35 lines of FORTRAN II: 4.5 times shorter.

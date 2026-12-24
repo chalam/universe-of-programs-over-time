@@ -86,7 +86,7 @@ a{{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}}ul{{ma
 <main>
 <div><div class="ctl"><div role="group" aria-label="Measure">{btn("m","lines","Lines",1)}{btn("m","tokens","Tokens",0)}</div><div role="group" aria-label="Program">{btn("q","typ","Typical",1)}{"".join(btn("q",p,n,0) for p,n in PROG[::-1])}</div></div>
 <div class="scroll wrap">{svg(D,"lines")}{svg(D,"tokens").replace("<svg ","<svg hidden ",1)}</div>
-<p class="key">Each doubling is one band of the green-bar paper. Small dots are the five programs. The large dot is the one you selected, and "typical" is the geometric mean of the four larger programs. Lines join versions of the same language. The hollow dot is the Python that Claude wrote.</p>
+<p class="key">Each doubling is one band of the green-bar paper. Small dots are the five programs. The large dot is the one you selected, and "typical" is the geometric mean of the four larger programs. Blue arrows go from the older to the newer version of the same language. The orange arrow isn't about time: it shows a prompt of about {D['claude']['lines_gm4']:.0f} lines turning into about {X['claude_wrote']['lines_gm4']:.0f} lines of Python, which someone still has to run, check and maintain.</p>
 <div id="read" aria-live="polite"><p>Point at a language or tap it to see its five numbers and how it was tested.</p></div></div>
 
 <section><h2>What the numbers show</h2><div class="three">
