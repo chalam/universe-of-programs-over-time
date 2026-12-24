@@ -49,6 +49,11 @@ for n,(a,b),(c,d) in [('Assembly / FORTRAN',('sap','f2'),('asm','fortran1')),('F
     out['pairs'][n]=dict(ours=ratio(me[a],me[b]),theirs=ratio(pub[c],pub[d]),theirs_same_four=ratio(pub[c],pub[d],ids))
 s=lambda k:sum(v['chars'] for v in pub[k].values())
 out['prompt_text_chars']=dict(before=s('prompt_first'),after=s('prompt'),shorter=sum(pub['prompt'][i]['chars']<pub['prompt_first'][i]['chars'] for i in pub['prompt']))
+spec={d[:3]:prose(open(f'{PUB}/specs/{d}/spec.md').read())['chars'] for d in os.listdir(f'{PUB}/specs') if d[:3].isdigit()}
+py=lambda i:pub['python'][i]['chars']; pr=lambda i:pub['prompt'][i]['chars']
+out['spec_vs_python']=dict(n=len(pub['prompt']),spec_chars=sum(spec[i] for i in pub['prompt']),python_chars=sum(map(py,pub['prompt'])))
+out['spec_vs_python']['ratio']=round(out['spec_vs_python']['spec_chars']/out['spec_vs_python']['python_chars'],2)
+out['python_over_prompt']={n:dict(python=py(i),first_prompt=pub['prompt_first'][i]['chars'],final_prompt=pr(i),ratio_first=round(py(i)/pub['prompt_first'][i]['chars'],1),ratio_final=round(py(i)/pr(i),1)) for n,i in dict(chess_perft='091',screen_editor='100').items()}
 json.dump(out,open(f'{R}/results/comparison.json','w'),indent=1)
 if __name__=='__main__':
     for k in('vs_c','pairs'):

@@ -81,6 +81,32 @@ Ours covers four programs (all but hello). Theirs covers 98 to 100, except FORTR
 - **The agreement is on averages.** On the four programs that roughly match, the gaps are wider: in lines compared with C, assembly is 9.6 times in theirs and 4.7 in ours, LISP 1.5 is 1.5 against 1.0, and Haskell is 0.7 against 0.5. The specifications differ (their editor is a much fuller `ed` clone, and their sort must be a bubble sort), so this is a loose match.
 - **I used their published counts** and didn't rerun their programs. `harness/compare.py` does the comparison and `results/comparison.json` has every figure.
 
+## Six ideas the essay doesn't make
+
+[The essay](https://borischerny.com/ai/2026/12/21/software-singularity.html) argues that software is becoming faster to build than to plan. These ideas go further. They are this report's, not the essay author's, and "evidence" below says how far the data supports each one. "The larger project" is the one compared above.
+
+1. **Prompt length may measure novelty more than size.** The essay uses program length as a rough proxy for friction, the gap between what a person wants and a machine doing it. In the larger project, a program that counts chess moves takes 3,445 characters of Python and a 770-character prompt, 4.5 times shorter. A screen editor takes 10,827 characters and a 7,110-character prompt, only 1.5 times shorter. Chess rules are already known, while that editor's particular rules had to be spelled out. The chess prompt was later cut to 175 characters. The editor's stayed as it was. If this holds, friction falls most for things that already exist and least for new ones.
+   *Evidence: suggestive. Two hand-picked examples, not a test across all 100 programs.*
+
+2. **Prompts hide decisions, which compilers don't.** A compiler fills in mechanical details without changing what the program means. A prompt leaves out choices that have several reasonable answers. The larger project's written specifications total 1.78 times as many characters as its early Python programs. A prompt is short partly because the model makes the remaining choices, often without saying so.
+   *Evidence: the 1.78 is measured, though specifications also contain explanation. The conclusion is reasoning.*
+
+3. **The next limit is checking, not planning.** The essay counts checking as part of the remaining work but doesn't treat it as the ceiling. As an illustration, a team that builds 10 changes a day and can properly check 4 adds 30 unchecked changes every five-day week. Building faster only makes that worse.
+   *Evidence: reasoning. The numbers are made up to show the arithmetic.*
+
+4. **Plan only what is hard to undo.** The essay's team dropped long-term roadmaps. A sharper rule is to plan when the chance of being wrong, times the cost of undoing it, is more than the cost of planning. A screen layout usually fails that test, so just build it. Stored data, public interfaces and security usually pass it.
+   *Evidence: reasoning.*
+
+5. **The request and its tests become the asset, and the code becomes replaceable.** The larger project's reviewer found that two programs generated from the same prompt typically shared about half their lines, and far fewer for the largest programs. In this project, the Python Claude wrote was 2.7 times longer than the polished version, and all of it passed. So keep and review the request and the tests, and treat the code as something that can be made again. This only works if the tests are good, and our reviewers found bugs that the first tests missed.
+   *Evidence: the figures are measured. The conclusion is reasoning.*
+
+6. **The singularity should be measurable.** The essay gives no test for whether a team has reached it. Record the hours spent deciding, building, checking and waiting for each piece of work. The line is crossed when building takes less time than deciding, but the benefit arrives only if checking keeps up.
+   *Evidence: a proposal, not yet tried.*
+
+**Together they change the claim:** software is becoming faster to build than to plan, so the advantage goes to whoever can decide and check fastest.
+
+**What to try first:** idea 6. Log those four numbers for five pieces of work. If checking takes longest, idea 3 holds and faster building won't help much. If deciding does, the essay's version fits better.
+
 ## How it was done
 
 **Programs.** Hello, primes by sieve, sorting integers, a payroll report with department totals, and a line editor with move, substitute, find and undo. `spec/SPEC.md` defines each one. The plan was ten programs. It was cut to five to save time, and these five were chosen to run from trivial to complex with one business job.

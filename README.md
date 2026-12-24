@@ -6,7 +6,7 @@ How many lines of code does it take to write a program, and how has that changed
 
 The biggest cut came first: a typical program took 161 lines of IBM 704 assembly and 35 of FORTRAN II. Python 3 takes 11 and a prompt about 5, though the Python that Claude writes from that prompt is about 30. [REPORT.md](REPORT.md) has the full results, the method and the objections that still stand.
 
-The report also compares these results with [a larger published project](https://github.com/bcherny/universe-of-programs-over-time) on the same question.
+The report also compares these results with [a larger published project](https://github.com/bcherny/universe-of-programs-over-time) on the same question, and adds six ideas that go beyond the essay behind it.
 
 All programs, prompts and reviews here were written by an AI (Claude).
 

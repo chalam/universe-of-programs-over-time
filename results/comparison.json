@@ -264,5 +264,27 @@
   "before": 77101,
   "after": 41405,
   "shorter": 94
+ },
+ "spec_vs_python": {
+  "n": 100,
+  "spec_chars": 232934,
+  "python_chars": 131172,
+  "ratio": 1.78
+ },
+ "python_over_prompt": {
+  "chess_perft": {
+   "python": 3445,
+   "first_prompt": 770,
+   "final_prompt": 175,
+   "ratio_first": 4.5,
+   "ratio_final": 19.7
+  },
+  "screen_editor": {
+   "python": 10827,
+   "first_prompt": 7110,
+   "final_prompt": 7110,
+   "ratio_first": 1.5,
+   "ratio_final": 1.5
+  }
  }
 }
