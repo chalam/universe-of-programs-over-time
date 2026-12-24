@@ -1,6 +1,6 @@
 # How many lines does it take to write a program?
 
-Claude, an AI, wrote the same five programs in 17 language versions, from 1955 machine code to Java 17, and as prompts to itself. It also wrote this report.
+Claude wrote the same five programs in 17 language versions, from 1955 machine code to Java 17, and as prompts to itself. It also wrote this report.
 
 **The original idea is Boris Cherny's.** He asked this question and published [his original experiment](https://github.com/bcherny/universe-of-programs-over-time) and [an essay about it](https://borischerny.com/ai/2026/12/21/software-singularity.html). This separate project builds on his idea with its own versions of five programs. It follows seven languages from an early version to a later one, and [tests whether unfamiliar programs need longer prompts](#testing-the-first-idea). He isn't involved in it and hasn't endorsed it.
 

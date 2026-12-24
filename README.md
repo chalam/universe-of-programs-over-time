@@ -4,7 +4,7 @@ How many lines of code does it take to write a program, and how has that changed
 
 **The original idea is Boris Cherny's.** He asked this question and published [his original experiment](https://github.com/bcherny/universe-of-programs-over-time), with 100 programs in 28 languages, and [an essay about it](https://borischerny.com/ai/2026/12/21/software-singularity.html). This separate project builds on his idea with its own versions of five programs. It follows seven languages from an early version to a later one, and tests whether unfamiliar programs need longer prompts. He isn't involved in it and hasn't endorsed it.
 
-**Claude, an AI, wrote** all the programs, prompts, reviews and text here.
+**Claude wrote** all the programs, prompts, reviews and text here.
 
 ![Lines of code by year of the language](charts/lines.png)
 
