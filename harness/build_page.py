@@ -82,7 +82,8 @@ a{{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}}ul{{ma
 @media(max-width:600px){{table{{font-size:14px}}.b{{grid-template-columns:minmax(0,1fr) 3em}}.b span{{grid-column:1/-1;margin-bottom:-12px}}.g{{grid-template-columns:minmax(0,1fr) auto}}.g>i{{grid-column:1/-1;grid-row:2}}.scroll .name{{position:sticky;inset-inline-start:0;width:34vw;background:var(--bg)}}.stack thead{{display:none}}.stack tr{{display:grid;padding-block:10px}}.stack td{{border:0;padding:2px 0}}.stack td:first-child{{font-weight:700}}}}
 </style></head><body>
 <header><h1>The biggest cut in code came first</h1>
-<p><span>Claude, an AI, wrote the same five programs in 17 language versions, from 1955 machine code to Java 17, and as prompts to Claude. Assembly to FORTRAN made a typical program {r("sap","f2"):.1f} times shorter. The next fifty years, FORTRAN to Python, made it {r("f2","py3"):.1f} times shorter again. A prompt has less than half the lines of the Python, but it is a different kind of thing.</span></p></header>
+<p><span>Claude, an AI, wrote the same five programs in 17 language versions, from 1955 machine code to Java 17, and as prompts to Claude. Assembly to FORTRAN made a typical program {r("sap","f2"):.1f} times shorter. The next fifty years, FORTRAN to Python, made it {r("f2","py3"):.1f} times shorter again. A prompt has less than half the lines of the Python, but it is a different kind of thing.</span></p>
+<p style="font-size:18px;line-height:1.5;max-width:46em;margin-top:14px"><b>The original idea is Boris Cherny's.</b> He asked how much code a program takes and how that has changed, and published <a href="https://github.com/bcherny/universe-of-programs-over-time">his original experiment</a> and <a href="https://borischerny.com/ai/2026/12/21/software-singularity.html">an essay about it</a>. This separate project builds on his idea with its own versions of five programs. It follows seven languages from an early version to a later one, and tests whether unfamiliar programs need longer prompts. He isn't involved in it and hasn't endorsed it.</p></header>
 <main>
 <div><div class="ctl"><div role="group" aria-label="Measure">{btn("m","lines","Lines",1)}{btn("m","tokens","Tokens",0)}</div><div role="group" aria-label="Program">{btn("q","typ","Typical",1)}{"".join(btn("q",p,n,0) for p,n in PROG[::-1])}</div></div>
 <div class="scroll wrap">{svg(D,"lines")}{svg(D,"tokens").replace("<svg ","<svg hidden ",1)}</div>
@@ -105,8 +106,8 @@ a{{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}}ul{{ma
 <section><h2>Read the programs</h2><div class="ctl"><label>Program <select id="vp">{"".join(f'<option value="{p}">{n}</option>' for p,n in PROG)}</select></label><label>Language <select id="vk">{opts}</select></label></div>
 <pre tabindex="0"><code id="src"></code></pre></section>
 
-<section><h2>A larger experiment took nearly the same path</h2>
-<p>Boris Cherny, who created Claude Code, published <a href="https://github.com/bcherny/universe-of-programs-over-time">an experiment on the same question</a> with 100 programs in 28 languages and as prompts. Here each project's languages are compared with that project's own C, from oldest to newest. Left means shorter.</p>
+<section><h2>Boris Cherny's original experiment took nearly the same path</h2>
+<p>Cherny, who created Claude Code, ran <a href="https://github.com/bcherny/universe-of-programs-over-time">the original experiment</a> with 100 programs in 28 languages and as prompts. Here each project's languages are compared with that project's own C, from oldest to newest. Left means shorter.</p>
 <p class="key swipe">Swipe the chart sideways to see it all.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Comparison chart, scrolls sideways on small screens">{CMP}</div>
 <p class="key" style="max-width:none">Each point is the geometric mean over that project's own programs, on a log scale. An arrow means "next in time", by the version year used here, not that one language grew out of the other. The published project's own dates would put Haskell just before Python. The last orange arrow goes from its prompts as first written to their shortened versions.</p>
@@ -147,7 +148,7 @@ a{{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}}ul{{ma
 
 <section><h2>How each one was tested</h2><p>Every program ran and passed the same tests: up to six per program, including random ones made after the code was finished. None had to be stepped through by hand alone, but not everything ran on original software.</p>
 <table class="stack"><thead><tr><th>Language</th><th>Closeness</th><th>Ran on</th></tr></thead><tbody>{ran}</tbody></table></section>
-<section><p>Claude wrote the programs, prompts and reviews. The code, tests and full report are <a href="https://github.com/chalam/universe-of-programs-over-time">on GitHub</a>.</p></section>
+<section><p>Claude wrote the programs, prompts, reviews and this page, building on <a href="https://github.com/bcherny/universe-of-programs-over-time">Boris Cherny's original experiment</a>. The code, tests and full report are <a href="https://github.com/chalam/universe-of-programs-over-time">on GitHub</a>.</p></section>
 </main>
 <script src="programs.js"></script>
 <script>{{

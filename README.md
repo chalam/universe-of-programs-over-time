@@ -2,15 +2,15 @@
 
 How many lines of code does it take to write a program, and how has that changed? The same five programs, written in 17 language versions from 1955 machine code to Java 17, and as prompts to Claude.
 
+**The original idea is Boris Cherny's.** He asked this question and published [his original experiment](https://github.com/bcherny/universe-of-programs-over-time), with 100 programs in 28 languages, and [an essay about it](https://borischerny.com/ai/2026/12/21/software-singularity.html). This separate project builds on his idea with its own versions of five programs. It follows seven languages from an early version to a later one, and tests whether unfamiliar programs need longer prompts. He isn't involved in it and hasn't endorsed it.
+
+**Claude, an AI, wrote** all the programs, prompts, reviews and text here.
+
 ![Lines of code by year of the language](charts/lines.png)
 
 The biggest cut came first: a typical program took 161 lines of IBM 704 assembly and 35 of FORTRAN II. Python 3 takes 11 and a prompt about 5, though the Python that Claude writes from that prompt is about 30. [REPORT.md](REPORT.md) has the full results, the method and the objections that still stand.
 
-The report also compares these results with [a larger published project](https://github.com/bcherny/universe-of-programs-over-time) on the same question, and adds six ideas that go beyond the essay behind it. One of them was tested on ten pairs of programs and was not supported.
-
-This is a separate project. It is not affiliated with or endorsed by Boris Cherny, whose project has the same name.
-
-All programs, prompts and reviews here were written by an AI (Claude).
+The report also compares these results with Cherny's larger experiment, and adds six ideas that go beyond the essay behind it. One of them was tested on ten pairs of programs and was not supported.
 
 ## What is here
 

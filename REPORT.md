@@ -1,6 +1,8 @@
 # How many lines does it take to write a program?
 
-An experiment: the same five programs in 17 language versions, from 1955 machine code to Java 17, and as prompts to Claude.
+Claude, an AI, wrote the same five programs in 17 language versions, from 1955 machine code to Java 17, and as prompts to itself. It also wrote this report.
+
+**The original idea is Boris Cherny's.** He asked this question and published [his original experiment](https://github.com/bcherny/universe-of-programs-over-time) and [an essay about it](https://borischerny.com/ai/2026/12/21/software-singularity.html). This separate project builds on his idea with its own versions of five programs. It follows seven languages from an early version to a later one, and [tests whether unfamiliar programs need longer prompts](#testing-the-first-idea). He isn't involved in it and hasn't endorsed it.
 
 ![Lines by year](charts/lines.png)
 
@@ -12,7 +14,7 @@ An experiment: the same five programs in 17 language versions, from 1955 machine
 - **FORTRAN to Python took fifty years and gave another 3.2 times** (35 lines to 11).
 - **There is no steady decline in between.** FORTRAN II, LISP 1.5 and C all come out at 34 or 35 lines. COBOL and early JavaScript are much longer, and Java 1.0 (1996) is longer than FORTRAN. After FORTRAN, what a language was designed for matters more than its date.
 - **A Claude prompt is shorter again: about 5 lines**, or 0.43 times the Python. The advantage shrinks to 0.53 times in tokens and 0.75 times in characters. If the hidden instructions sent with every prompt are counted in full, the token advantage nearly disappears (110 against 115).
-- **The prompt doesn't remove the code.** The Python that Claude wrote from those prompts is about 30 lines for a typical program, 2.7 times my polished Python and close to FORTRAN's length.
+- **The prompt doesn't remove the code.** The Python that Claude wrote from those prompts is about 30 lines for a typical program, 2.7 times the polished Python and close to FORTRAN's length.
 - **A larger published project finds the same shape**, but much shorter prompts, because its prompts were deliberately cut down. See [the comparison](#compared-with-a-larger-project).
 
 "Typical" is the geometric mean of the four programs larger than hello.
@@ -46,7 +48,7 @@ The range shows how the ratio moves when any one program is left out. It is the 
 
 ## Compared with a larger project
 
-On December 21, 2026 Boris Cherny, who created Claude Code, published [an essay](https://borischerny.com/ai/2026/12/21/software-singularity.html) with a chart from [an experiment on the same question](https://github.com/bcherny/universe-of-programs-over-time): 100 programs in 28 languages and as prompts. I compared each language with the same project's own C. Code lines are as each project counted them (neither counts blank lines or comments). Characters and prompts are counted by one rule for both.
+On December 21, 2026 Boris Cherny, who created Claude Code, published [an essay](https://borischerny.com/ai/2026/12/21/software-singularity.html) with a chart from [his original experiment](https://github.com/bcherny/universe-of-programs-over-time): 100 programs in 28 languages and as prompts. Here each language is compared with the same project's own C. Code lines are as each project counted them (neither counts blank lines or comments). Characters and prompts are counted by one rule for both.
 
 ![Size relative to C in both projects, from the oldest language to the newest](charts/comparison.png)
 
@@ -83,7 +85,7 @@ Ours covers four programs (all but hello). Theirs covers 98 to 100, except FORTR
 
 - **It isn't an independent check on style.** Claude wrote the programs in both projects, so both could share the same habits.
 - **The agreement is on averages.** On the four programs that roughly match, the gaps are wider: in lines compared with C, assembly is 9.6 times in theirs and 4.7 in ours, LISP 1.5 is 1.5 against 1.0, and Haskell is 0.7 against 0.5. The specifications differ (their editor is a much fuller `ed` clone, and their sort must be a bubble sort), so this is a loose match.
-- **I used their published counts** and didn't rerun their programs. `harness/compare.py` does the comparison and `results/comparison.json` has every figure.
+- **These are their published counts.** Their programs weren't rerun. `harness/compare.py` does the comparison and `results/comparison.json` has every figure.
 
 ## Six ideas the essay doesn't make
 
@@ -113,7 +115,7 @@ Ours covers four programs (all but hello). Theirs covers 98 to 100, except FORTR
 
 ### Testing the first idea
 
-I tested idea 1 on the ten programs. **As stated, it isn't supported.** The plan, with its pass mark, was committed before any prompt was requested (`novelty/PLAN.md`).
+Idea 1 was tested on the ten programs. **As stated, it isn't supported.** The plan, with its pass mark, was committed before any prompt was requested (`novelty/PLAN.md`).
 
 Each program got an unfamiliar twin: one well-known rule was swapped for an invented one, with little change to the code. Fresh Claudes that didn't know the purpose saw one program and wrote the prompt for it. Three wrote each version, and the middle-length prompt was used. It counted only if three more fresh Claudes, seeing just the prompt, all wrote a correct program. All 20 prompts passed that on the first try. The pass mark was the prompt growing more than the program in at least 9 of 10 pairs.
 
@@ -130,13 +132,13 @@ Each program got an unfamiliar twin: one well-known rule was swapped for an inve
 | Lisp | COND takes the first NIL test | 1,765 to 1,648 | 0.93x | 1.00x | no | no |
 | Editor | moved lines are reversed | 1,418 to 1,543 | 1.09x | 1.00x | yes | no |
 
-- **The result is 6 of 10, short of 9.** Hello's "yes" is a three-character difference, which means nothing. Measured against the programs Claude wrote instead of mine, it is 7 of 10, also short.
-- **Small programs with a famous core did behave as predicted.** For primes, sort, queens and linear equations, the prompt grew more than the program, and every unfamiliar prompt was longer than every familiar one. Primes went from 132 characters to 445 while the code gained two. I noticed this pattern after seeing the results, so it needs its own test.
+- **The result is 6 of 10, short of 9.** Hello's "yes" is a three-character difference, which means nothing. Measured against the programs Claude wrote instead of the polished ones, it is 7 of 10, also short.
+- **Small programs with a famous core did behave as predicted.** For primes, sort, queens and linear equations, the prompt grew more than the program, and every unfamiliar prompt was longer than every familiar one. Primes went from 132 characters to 445 while the code gained two. This pattern was noticed only after seeing the results, so it needs its own test.
 - **For payroll, the calculator and Lisp, the unfamiliar prompt was shorter.** Those prompts are mostly input format, output format and edge cases, which have to be spelled out either way. The longest and shortest of three prompts for the same program typically differed by 14%, enough to hide a one-rule change.
 
 **A possible better version, not yet tested:** being well known saves words on a program's central rule, but not on its format and special cases. As programs grow, the second part takes over.
 
-**Limits.** One changed rule per program is a small dose for the larger ones. The writers were asked to leave out nothing that changes the output, which discourages leaning on shared knowledge. I chose the rules, and one AI did all the writing. The pairs, prompts, answers and tests are in `novelty/`.
+**Limits.** One changed rule per program is a small dose for the larger ones. The writers were asked to leave out nothing that changes the output, which discourages leaning on shared knowledge. One AI, Claude, chose the rules and did all the writing. The pairs, prompts, answers and tests are in `novelty/`.
 
 **What to do next.** The more useful next step is still logging your own hours spent deciding, building, checking and waiting, because it tests the essay's main claim on real work.
 
@@ -171,7 +173,7 @@ Each program got an unfamiliar twin: one well-known rule was swapped for an inve
 | Java 17 | Java 21, limited to the features of Java 17. |
 | Claude prompt | A fresh Claude with no tools, three tries per prompt. All 15 answers passed. |
 
-So C, Python 0.9.1 and four of the five FORTRAN programs ran on original compilers or interpreters. LISP 1.5 is the weakest: it ran only on an interpreter I wrote from what I know of the manual. The first program ever run on a stored-program computer (Manchester Baby, 1948, in a commonly reproduced 19-instruction version) is in `programs/ssem` as a curiosity. That machine had 32 words of memory and could not hold these programs.
+So C, Python 0.9.1 and four of the five FORTRAN programs ran on original compilers or interpreters. LISP 1.5 is the weakest: it ran only on an interpreter Claude wrote from what it knows of the manual. The first program ever run on a stored-program computer (Manchester Baby, 1948, in a commonly reproduced 19-instruction version) is in `programs/ssem` as a curiosity. That machine had 32 words of memory and could not hold these programs.
 
 **Prompts.** Each prompt went to a fresh Claude with no tools, three times. All 15 answers passed, including on the later random tests for payroll and the editor.
 
@@ -179,7 +181,7 @@ So C, Python 0.9.1 and four of the five FORTRAN programs ran on original compile
 
 Seven AI reviewers took part: three for the code and four for the method (a Hacker News commenter, a working engineer, a computing historian and a statistician). Two more code reviews were done on the first programs. Their reports are in `critics/`.
 
-| Criticism | What I did |
+| Criticism | What was done |
 |---|---|
 | Real bugs that the tests missed: COBOL fields too narrow, a wrong last cent in Common Lisp, a crash in Python 0.9, touching columns in 704 assembly | Fixed, and added random tests that catch most of them |
 | FORTRAN kept dollars in floating point; a real 704 would have lost a cent in the grand total | Rewritten to keep whole cents (4 more lines) |
