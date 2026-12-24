@@ -1,0 +1,1 @@
+Write a Python program that takes no input and prints exactly this line, in all capitals with the comma and no other punctuation: HELLO, WORLD

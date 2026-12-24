@@ -1,0 +1,7 @@
+Write a Python program for an integer calculator with variables. The first input line is a count N, followed by N lines, each holding one statement. Handle them in order.
+
+A statement is either an expression, whose value is printed on its own line, or `letter = expression`, which stores the value and prints nothing. Variables are single, case-sensitive letters that persist between lines, and unset ones count as 0.
+
+Expressions have non-negative integer literals, variables, parentheses, + - * / with the usual precedence and left associativity, and unary minus, which can be repeated and can follow another operator (`2*--3`). There is no unary plus. Division is done as ordinary floating-point division (Python's `/`), then truncated toward zero to an integer at each step. Whitespace is ignored, except that it separates numbers, so `1 2` is invalid.
+
+If a line has any syntax error or divides by zero, print just `ERROR` for that line, leave the variables unchanged, and carry on. Syntax errors include an empty line, leftover tokens, unknown characters, multi-letter names, implicit multiplication like `2a`, chained assignment, and assigning to anything other than a single letter.

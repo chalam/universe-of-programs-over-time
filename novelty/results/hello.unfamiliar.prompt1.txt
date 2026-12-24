@@ -1,0 +1,1 @@
+Write a Python program that ignores any input and prints exactly this line, in capitals: VOTLE, KRAMB

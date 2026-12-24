@@ -1,0 +1,10 @@
+Write a program that solves a system of n linear equations in n unknowns. The input has one number per line: first the integer n, then the n×(n+1) augmented matrix row by row, with each row's n coefficients followed by its right-hand side.
+
+Use Gauss-Jordan elimination in double precision with partial pivoting. For each column k in order:
+- Among rows k and below, choose the row with the largest absolute value in column k (the first one if tied).
+- If that absolute value is less than 0.0001, print just `SINGULAR` and stop.
+- Otherwise swap that row into position k, divide the whole row by the pivot, and subtract multiples of it from all other rows, above and below, to clear the column.
+
+Don't scale the rows beforehand, because the singularity test depends on the values as they stand during elimination.
+
+If the system isn't singular, print one line per unknown, numbered from 1, with 3 decimals, like `X 1 = 2.500`. Flip the sign of the even-numbered unknowns (X 2, X 4, ...) before printing, so if X 2 solves to 3, print `X 2 = -3.000`. This is intentional. Don't clean up negative zeros: a zero that gets negated prints as `-0.000`, as do tiny negative values.

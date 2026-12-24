@@ -1,0 +1,7 @@
+Write a payroll report program that reads from standard input. The first line is the number of employees (may be 0). Each following line has a department, name, whole hours worked and hourly rate in whole cents, separated by spaces.
+
+For each employee, in input order, print the department, name, hours and gross pay in dollars, separated by spaces. Only hours 31 through 40 are paid at time and a half. The first 30 hours, and any hours beyond 40, are paid at the plain rate (yes, hours over 40 go back to the normal rate).
+
+Whenever the department changes from one line to the next, and after the last employee, print "DEPT <department> TOTAL <amount>" for the group just finished. Don't sort or merge: if a department shows up again later, it's a new group with its own total. At the very end, always print "GRAND TOTAL <amount>", even with no employees (0.00).
+
+Show all money with 2 decimals, with no dollar signs or commas. Use ordinary double-precision floating point, and round only when printing: department totals add up the unrounded gross pays, and the grand total adds up the unrounded department totals. Print no headings, prompts or anything else.

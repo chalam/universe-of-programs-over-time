@@ -1,0 +1,1 @@
+Write a program that takes no input and prints exactly this line, in all capitals: HELLO, WORLD

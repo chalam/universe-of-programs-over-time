@@ -1,0 +1,16 @@
+Write a small Lisp interpreter. The first input line is a count N, followed by N lines with one expression each. Evaluate each and print its result on its own line. Definitions persist across lines.
+
+**Syntax:** Parentheses and dots are always separate tokens. Everything else is split on whitespace. Optional minus plus digits is an integer (arbitrary size), and anything else is a case-sensitive symbol. `()` is the symbol NIL, and lists are pairs ending in NIL. Dotted pairs like `(A . B)` can be read. There is no quote shorthand.
+
+**Printing:** Use normal list notation with single spaces, e.g. `(A B C)`, or `(A B . C)` if the tail isn't NIL. The empty list prints as `NIL`.
+
+**Evaluation:**
+- Integers evaluate to themselves. Symbols give their local binding, else their global definition, else themselves (so T, NIL and any unbound symbol return themselves).
+- `(QUOTE x)` returns x unevaluated.
+- `(LAMBDA (params) body)` evaluates to itself, as the plain list, and prints that way.
+- `(DEFINE name expr)` evaluates expr, stores it globally under name, and returns name.
+- `(COND (test result) ...)` is deliberately the reverse of normal: it evaluates tests in order and returns the evaluated result of the first clause whose test IS NIL, skipping clauses whose test is not NIL. If there is none, it returns NIL.
+- For anything else, evaluate the head once by the same rules, then all the arguments left to right, and apply. The head can therefore be a lambda expression, or a variable holding a lambda or a built-in's name. The four special forms above are recognised by literal name before any lookup.
+- Scoping is dynamic: a lambda body runs with the caller's local bindings plus its parameters, which override them. There are no closures.
+
+**Built-ins:** CAR, CDR, CONS, ATOM (T if not a pair), EQ (deep structural equality, works on lists too), PLUS, DIFFERENCE, TIMES, LESSP (first less than second). All arithmetic and LESSP take two integers. Predicates return T or NIL.

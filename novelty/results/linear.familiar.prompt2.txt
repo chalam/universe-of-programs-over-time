@@ -1,0 +1,9 @@
+Write a program that solves a system of n linear equations in n unknowns using Gauss-Jordan elimination with partial pivoting, in ordinary double precision.
+
+Input, one number per line: first the integer n, then the n × (n+1) augmented matrix row by row (each row is an equation's n coefficients followed by its right-hand side).
+
+For each column k in order, choose as pivot the row, from row k down, with the largest absolute value in column k (the first such row on ties). If that absolute value is less than 0.0001, print only `SINGULAR` and stop. Otherwise swap it into row k, divide that row by the pivot, and subtract multiples of it from all other rows, above and below, to zero out column k. Don't scale the rows in any other way, since the singular test depends on these exact values.
+
+If it finishes, print one line per unknown, in order and numbered from 1, with the value to 3 decimal places (keep the minus sign on negative zero, i.e. `-0.000`), like this:
+
+X 1 = 2.500

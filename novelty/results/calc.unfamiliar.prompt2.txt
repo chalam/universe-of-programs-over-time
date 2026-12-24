@@ -1,0 +1,11 @@
+Write a Python calculator program. The first input line is a number n, followed by n lines, each containing one statement. Process them in order, with variables persisting between lines.
+
+A statement is either an expression, whose value is printed on its own line, or `letter = expression`, which stores the value and prints nothing. Chained assignment isn't allowed.
+
+Expressions contain non-negative integer literals, single-letter case-sensitive variables (0 if never set), parentheses, binary + - * /, and unary minus, which can be repeated and binds tightest. There is no unary plus or implicit multiplication. Whitespace between tokens is ignored, but it does separate numbers, so "1 2" is an error.
+
+Precedence is unusual: + and - bind tighter than * and /, so 2*3+4 is 14. + and - share one level, * and / share the other, and both levels are left-associative.
+
+All values are integers. Division is ordinary floating-point division with the result truncated toward zero, so -7/2 is -3.
+
+If a line is malformed in any way (including blank, or with leftover tokens or multi-letter names) or divides by zero, print just ERROR for that line and carry on. A failed assignment also prints ERROR and leaves the variable unchanged.

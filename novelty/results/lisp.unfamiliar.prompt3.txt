@@ -1,0 +1,16 @@
+Write a small Lisp interpreter in Python. The first input line is a count N, followed by N lines with one expression each. Evaluate each and print its result on its own line. Definitions persist across lines.
+
+**Syntax:** Tokens are parentheses, dots (always a separate token, used for dotted pairs like `(A . B)`), and atoms separated by whitespace. An atom that is an optional minus sign followed by digits is an integer (arbitrary size); anything else is a case-sensitive symbol. `()` is the symbol NIL. There is no `'` shorthand.
+
+**Evaluation:**
+- Integers evaluate to themselves.
+- A symbol evaluates to its local binding, else its global definition, else itself (so T, NIL and unbound symbols give themselves).
+- `(QUOTE x)` returns x unevaluated.
+- `(LAMBDA (params) body)` evaluates to itself, as the plain list.
+- `(DEFINE name expr)` evaluates expr, stores it globally under name, and returns name.
+- `(COND (test result) ...)` is deliberately reversed from normal Lisp: it returns the evaluated result of the first clause whose test evaluates to NIL, skipping clauses whose test is anything else. If no clause qualifies, it returns NIL.
+- For anything else, evaluate the head, then the arguments left to right, and apply. The head may evaluate to a lambda list or a built-in's name, so functions can be passed as arguments and built-in names can be rebound. Scoping is dynamic: a lambda body sees the caller's local bindings plus its own parameters, with no closures.
+
+**Built-ins:** CAR, CDR, CONS, ATOM (T for anything that isn't a pair, including NIL), EQ (deep structural equality, works on lists too), and two-argument PLUS, DIFFERENCE, TIMES and LESSP (strictly less than). Predicates return T or NIL.
+
+**Printing:** Atoms print as they are, with integers in normal decimal form. Lists print as `(A B C)` with single spaces, and a non-NIL tail prints as `(A B . C)`. The empty list prints as `NIL`, including inside lists.

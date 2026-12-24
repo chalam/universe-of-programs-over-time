@@ -1,0 +1,10 @@
+Write a program that reads a number n, then n lines, treating each line as a statement in a small integer calculator.
+
+- A statement is either an expression, whose value is printed on its own line, or `variable = expression`, which stores the value and prints nothing.
+- Variables are single letters, case-sensitive, and keep their values across lines. Unset ones count as 0.
+- Expressions contain non-negative integer literals, variables, parentheses, + - * / and unary minus. Unary minus can be repeated and binds tightest. There is no unary plus.
+- Precedence is unusual: binary + and - bind tighter than * and /, so 2*3+4 is 14. Operators of the same level go left to right.
+- Division is done as ordinary floating-point division, then truncated toward zero to an integer.
+- Spaces are ignored, except that they separate numbers (`1 2` is an error, not 12).
+
+If a line is invalid in any way (including empty lines, leftover text after the expression, multi-letter names, chained assignment, or no implicit multiplication like `2a`) or divides by zero, print `ERROR` for that line, leave all variables unchanged, and carry on with the next line. This applies to assignments too.

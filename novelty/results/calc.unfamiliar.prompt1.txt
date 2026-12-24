@@ -1,0 +1,9 @@
+Write a Python calculator program. The first input line is a number N, followed by N lines, each holding one statement to process in order.
+
+A statement is either an expression, whose value you print on its own line, or a variable, "=", and an expression, which stores the value and prints nothing. Variables are single letters, case-sensitive, keep their values between lines, and count as 0 if never assigned.
+
+Expressions use non-negative whole numbers, variables, parentheses, + - * / and unary minus. Spaces are ignored, except that they separate numbers (so "1 2" is an error).
+
+Precedence is unusual: + and - bind tighter than * and /, so 2*3+4 is 14. Operators of the same level go left to right. Unary minus binds tightest of all and can be repeated (2--3 is 5); there is no unary plus. Division is done as ordinary floating-point division, then truncated toward zero to an integer.
+
+If a line is malformed in any way (including blank lines, leftover text, multi-letter names, chained assignments, or an assignment inside an expression) or divides by zero, print ERROR for that line, leave variables unchanged, and carry on with the next line.

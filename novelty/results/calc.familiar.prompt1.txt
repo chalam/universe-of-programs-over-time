@@ -1,0 +1,7 @@
+Write a Python program that works as a line-by-line integer calculator. The first input line is a count N, followed by N lines, each holding one statement (possibly blank).
+
+A statement is either an expression, whose value is printed on its own line, or an assignment `letter = expression`, which stores the value for later lines and prints nothing. Variables are single letters, case-sensitive, and unset ones count as 0.
+
+Expressions contain non-negative integer literals, variables, parentheses, binary + - * / with the usual precedence and left associativity, and unary minus. Unary minus binds tighter than * and /, can be repeated, and can follow another operator (`2*--3` is fine). There is no unary plus. Division is ordinary floating-point division with the result truncated toward zero to an integer (so large values can lose precision). Whitespace between tokens is ignored, but it does separate numbers, so `1 2` is not 12.
+
+If a line is invalid in any way or divides by zero, print `ERROR` for that line, leave the variables unchanged and carry on. Invalid lines include blank lines, unknown characters, unbalanced parentheses, leftover tokens, multi-letter names, implicit multiplication like `2x`, chained assignment like `a=b=3`, and a missing expression after `=`.

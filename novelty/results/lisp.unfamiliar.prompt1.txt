@@ -1,0 +1,16 @@
+Write a small Lisp interpreter. The first input line is a count N. Each of the next N lines holds one expression; evaluate it and print the result on its own line. Definitions persist from line to line.
+
+**Reading:** Parentheses and dots are always separate tokens, even without spaces around them. Any other run of non-space characters is an atom: an integer (optional minus sign, then digits) or otherwise a case-sensitive symbol. Dotted pairs like (A . B) are supported. () is the symbol NIL, which also ends lists.
+
+**Printing:** Use normal list notation with single spaces, e.g. (A B C), or (A B . C) when the final tail isn't NIL. The empty list prints as NIL.
+
+**Evaluation:**
+- Integers evaluate to themselves.
+- A symbol gives its local (parameter) value if it has one, otherwise its global definition, otherwise itself.
+- (QUOTE x) returns x unevaluated.
+- (LAMBDA (params) body) evaluates to itself, that same list, with no closure captured.
+- (DEFINE name expr) evaluates expr, stores it globally under name (which isn't evaluated), and returns name.
+- (COND (test result) ...) works the opposite way from usual: go through the clauses in order and, at the first one whose test evaluates to NIL, evaluate and return its result. Skip clauses whose test is anything other than NIL. If no test gives NIL, return NIL.
+- For anything else, evaluate the head by the same rules, then the arguments left to right, and apply. If the head's value is a symbol, it names a built-in (so definitions and parameters can shadow or alias built-ins). If it is a LAMBDA list, evaluate its body with the parameters bound to the arguments on top of the caller's local bindings, i.e. dynamic scoping.
+
+**Built-ins:** CAR, CDR, CONS, ATOM (T for anything that isn't a pair, including NIL), EQ (full structural equality, so it works on whole lists too), PLUS, DIFFERENCE, TIMES and LESSP (strictly less than). The arithmetic ones take two arguments and use arbitrary-size integers. Predicates return T or NIL.

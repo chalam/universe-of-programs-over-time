@@ -1,0 +1,13 @@
+Write a line editor that starts with an empty list of lines, numbered from 1, and reads commands from standard input until a line that is exactly `Q`. There are no prompts, and successful commands print nothing except as noted. The command is the line's first character (uppercase), and its arguments start at the third character.
+
+- `A n`: the following input lines, up to a line that is just `.`, are text to insert after line n (0 to the line count, 0 meaning the start). Always consume the text, even if n turns out to be invalid.
+- `D a b`: delete lines a to b.
+- `M a b t`: move lines a to b to just after line t, in the numbering before the move. t must be from 0 to a-1, or from b to the line count.
+- `S n /old/new/`: replace only the first occurrence of old in line n with new. It's an error if n doesn't exist, old isn't in the line, or there aren't exactly three slashes. Either part may be empty; an empty old inserts new at the start of the line.
+- `P a b`: print lines a to b, each as its number, a space, then the text.
+- `F /text/`: print every line containing text, in the same format. Strip all slashes from both ends of the argument to get the text. Print nothing if there's no match; empty text matches every line.
+- `U`: undo the last change by swapping the current lines with those before the last successful A, D, M, S or U, so a second U redoes it. It's an error if nothing has been changed yet. A, D, M and S count as changes even if the lines end up the same (e.g. appending no text).
+
+Ranges need 1 <= a <= b <= line count. Matching is case-sensitive.
+
+For any error, including an unknown command, a blank command line, or missing or non-numeric numbers, print `?`, leave the lines and undo state untouched, and carry on.

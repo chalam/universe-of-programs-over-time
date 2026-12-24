@@ -1,0 +1,13 @@
+Write a line editor that reads commands from standard input until a line that is exactly `Q`. It holds a list of text lines, initially empty and numbered from 1. Commands are a capital letter, a space, then any arguments:
+
+- `A n`: the following input lines, up to a line that is just `.`, are text to insert after line n (0 means at the start). Always consume the text through the `.`, even if n turns out to be invalid.
+- `D a b`: delete lines a to b.
+- `M a b t`: move lines a to b to just after line t (0 means the start), reversing the order of the moved lines. t uses the numbering before the move and must be from 0 to a-1, or from b to the last line. t = a-1 or t = b is allowed and just reverses the block in place.
+- `S n /old/new/`: in line n, replace only the first occurrence of old with new. Both may contain spaces, and either may be empty (an empty old puts new at the start of the line). It's an error if old isn't in the line or there aren't exactly three slashes.
+- `P a b`: print lines a to b.
+- `F /text/`: print every line containing text, ignoring all slashes at either end of the argument. Print nothing if none match.
+- `U`: undo the last successful change (A, D, M or S, even if it left the text the same). Only one level is kept, and undo itself counts as a change, so a second U redoes it. It's an error if nothing has been changed yet.
+
+Matching is plain text and case-sensitive. Printed lines appear as the current line number, a space, then the text. Successful A, D, M, S and U print nothing.
+
+Ranges need 1 <= a <= b <= number of lines, and all other line numbers must exist too (apart from the 0 allowed above). For any error, including unknown commands, blank command lines and missing or non-numeric numbers, print just `?`, leave the text and undo state unchanged, and carry on.

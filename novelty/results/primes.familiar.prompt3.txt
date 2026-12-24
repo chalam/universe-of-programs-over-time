@@ -1,0 +1,1 @@
+Write a Python program that reads an integer n from standard input and prints every prime number up to and including n, in ascending order, one per line. If there are none, print nothing. Don't print any prompts or other text.

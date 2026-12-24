@@ -1,0 +1,19 @@
+Write a payroll report program in Python. It reads from standard input: the first line is the number of employees, then there is one line per employee with department, name, hours worked and hourly rate, separated by blanks. Hours and rate are whole numbers, and the rate is in cents.
+
+Gross pay is in dollars, with hours over 40 paid at time and a half. Use ordinary floating point, not decimals or integer cents: add half the overtime hours to the total hours, multiply by the rate, then divide by 100. Don't round pay before adding it to totals; just format to 2 decimals when printing (normal Python formatting).
+
+For each employee, in input order, print a line with department, name, hours and gross pay, like:
+
+D1 SMITH 45 475.00
+
+Whenever the department changes from one line to the next, and after the last employee, print the total for the department just finished:
+
+DEPT D1 TOTAL 475.00
+
+Don't sort or merge departments: if one shows up again later, non-consecutively, treat it as a new group with its own total. Sum each department from zero, then add each department total to the grand total.
+
+At the end print:
+
+GRAND TOTAL 475.00
+
+If there are no employees, print only the grand total line, with 0.00. No headings, dollar signs or thousands commas. Column spacing doesn't matter.

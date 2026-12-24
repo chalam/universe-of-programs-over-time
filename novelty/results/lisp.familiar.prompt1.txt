@@ -1,0 +1,28 @@
+Write a small Lisp interpreter. The first input line is a count N, followed by N lines with one expression each. Evaluate each one and print its value on its own line. Definitions persist between lines.
+
+**Syntax:**
+- Tokens are parentheses, dots (always a separate token, even inside a word), and runs of any other non-space characters.
+- Optional minus plus digits is an integer (arbitrary size, printed normalised, so 007 prints as 7). Anything else is a case-sensitive symbol. There is no ' shorthand.
+- Dotted pairs such as (A . B) can be read. () is the same as the symbol NIL, which ends lists.
+
+**Printing:** use normal list notation with single spaces, e.g. (A B C), or (A B . C) if the final tail isn't NIL. So (A . (B C)) prints as (A B C), and the empty list prints as NIL.
+
+**Evaluation:**
+- Integers evaluate to themselves.
+- A symbol evaluates to its local binding, else its global definition, else itself (so T, NIL, unknown names and built-in names give themselves). The value found is not evaluated again.
+- Special forms, recognised by the literal head symbol before any lookup:
+  - (QUOTE x) returns x unevaluated.
+  - (LAMBDA (params) body) returns the whole LAMBDA expression itself as an ordinary list, with no closure, so it prints as written.
+  - (DEFINE name expr) evaluates expr in the current environment, stores it globally (even when nested), and returns name.
+  - (COND (test result) ...) returns the evaluated result of the first clause whose test isn't NIL, or NIL if there is none. Later clauses aren't evaluated.
+- Otherwise it is a function call: evaluate the head by the same rules, then the arguments left to right, and apply. The head may therefore be a variable holding a function, a LAMBDA expression, or an expression returning either a built-in's name or a LAMBDA list.
+- Scoping is dynamic: a LAMBDA body runs in the caller's local bindings plus its parameters, which shadow existing ones.
+
+**Built-ins:**
+- CAR, CDR, CONS.
+- ATOM: T for anything that isn't a pair, including NIL.
+- EQ: T if equal, comparing lists deeply by structure.
+- PLUS, DIFFERENCE, TIMES: two integers each.
+- LESSP: T if first < second.
+
+Predicates return T or NIL.

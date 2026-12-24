@@ -1,0 +1,9 @@
+Write a program that solves a system of n linear equations in n unknowns. The input has one number per line: first the integer n, then the n×(n+1) augmented matrix row by row, each row being its n coefficients followed by its right-hand side, all real numbers.
+
+Use Gauss-Jordan elimination in double precision with partial pivoting: for each column in turn, choose the row at or below the diagonal with the largest absolute value in that column (the first such row on ties), swap it into place, divide it by the pivot, and eliminate that column from all other rows. Don't scale the rows beforehand. If at any step the chosen pivot's absolute value is less than 0.0001, print only SINGULAR and stop.
+
+Otherwise print one line per unknown, in order and numbered from 1, with the value to 3 decimal places, like this:
+
+X 1 = 2.500
+
+If a value is a negative that rounds to zero, or negative zero, leave it as -0.000.

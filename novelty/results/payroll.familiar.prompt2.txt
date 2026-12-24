@@ -1,0 +1,9 @@
+Write a payroll report program that reads from standard input. The first line is the number of employees, followed by one line per employee with four space-separated fields: department, name, whole hours worked, and hourly rate as a whole number of cents.
+
+Gross pay is hours times rate, with hours over 40 paid at time and a half, shown in dollars.
+
+Keep employees in input order. For each one, print a line with department, name, hours (as given, without the overtime adjustment) and gross pay, separated by spaces. Whenever the department changes from one line to the next, and after the last employee, print a line like "DEPT X TOTAL 1234.50" with the total for that consecutive run of employees. Don't sort or merge: if a department shows up again later, it's a new group with its own total.
+
+Finish with a line like "GRAND TOTAL 1234.50" covering everyone; with zero employees, print just that line with 0.00.
+
+All money amounts have exactly two decimals, with no dollar sign or thousands separators. Calculate in ordinary double-precision floating point, computing each gross as (hours + overtime hours / 2) * rate / 100, and don't round until printing. Add the unrounded gross amounts into the department total, then add the department totals into the grand total.

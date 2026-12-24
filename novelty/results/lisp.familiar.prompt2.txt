@@ -1,0 +1,19 @@
+Write a small Lisp interpreter. The first input line is a count n, followed by n lines with one expression each. Evaluate each and print its result on its own line. Definitions persist across lines.
+
+**Reading:** Tokens are "(", ")", "." (always its own token, even without spaces around it), and runs of any other non-space characters. Optional minus plus digits is an integer (arbitrary size, printed normalised, so 007 gives 7). Anything else is a case-sensitive symbol. Dotted pairs like (A . B) are supported, and () is the symbol NIL, which also ends lists.
+
+**Printing:** Use standard list notation with single spaces, e.g. (A B C), or (A B . C) if the tail isn't NIL. The empty list prints as NIL. Nothing is abbreviated: QUOTE and LAMBDA forms print as ordinary lists.
+
+**Evaluation:**
+- Integers evaluate to themselves. A symbol gives its local binding, else its global definition, else itself (so T, NIL and built-in names evaluate to themselves).
+- Special forms, recognised by the literal head symbol before any lookup:
+  - (QUOTE x) returns x unevaluated.
+  - (LAMBDA (params) body) returns itself, as plain list data, with no closure.
+  - (DEFINE name expr) evaluates expr, stores it globally under name, and returns name.
+  - (COND (test result) ...) returns the evaluated result of the first clause whose test isn't NIL (0 counts as true), or NIL if none match.
+- Anything else is a call: evaluate the head once as an ordinary expression, then the arguments left to right, and apply. The head's value is either a built-in's name or a LAMBDA list, so functions can be passed as arguments, returned, or quoted, and built-in names can be rebound or redefined.
+- Scoping is dynamic: a lambda body runs in the caller's local bindings plus its parameters, which shadow existing ones.
+
+**Built-ins:** CAR, CDR, CONS, ATOM (T for anything that isn't a pair, including NIL and numbers), EQ (deep structural equality, works on lists), and the two-argument integer functions PLUS, DIFFERENCE, TIMES and LESSP (strictly less than). Predicates return T or NIL.
+
+No error handling is needed.

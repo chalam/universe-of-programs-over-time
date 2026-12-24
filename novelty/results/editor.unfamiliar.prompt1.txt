@@ -1,0 +1,13 @@
+Write a line editor in Python that holds a list of text lines, initially empty and numbered from 1. It reads commands from standard input until a line that is exactly `Q`. Print no prompts or confirmations. The first character of a command (uppercase only) selects it, and its arguments start at the third character.
+
+- `A n`: read the following input lines as text, up to a line that is just `.` (not included), and insert them after line n (0 means at the top). The text is always consumed, even if n turns out to be invalid.
+- `D a b`: delete lines a to b.
+- `M a b t`: move lines a to b to just after line t, **reversing the order of the moved lines**. t uses the numbering before the move and must be from 0 to a-1 or from b to the last line number. If t is a-1 or b, the block is just reversed in place.
+- `S n /old/new/`: replace only the first occurrence of old in line n with new. It is an error if old isn't in the line or if there aren't exactly three slashes. Old and new are plain text, may contain spaces, and may be empty (an empty old inserts new at the start of the line).
+- `P a b`: print lines a to b.
+- `F /text/`: print every line containing the text (plain, case-sensitive), after stripping all slashes from both ends of the argument. Print nothing if there are no matches; empty text matches every line.
+- `U`: undo the last successful A, D, M or S. There is only one level, and undo is itself undoable, so a second U in a row redoes the change. It is an error if nothing has been changed yet. Any successful A, D, M or S counts as a change, even if it leaves the text the same (such as appending no lines).
+
+P and F print each line as its number, a space, then the text.
+
+Ranges need 1 <= a <= b <= number of lines, and n must be an existing line (or 0 for A). For any error, including invalid numbers, unknown commands and blank command lines, print `?`, leave the text and undo state unchanged, and carry on.

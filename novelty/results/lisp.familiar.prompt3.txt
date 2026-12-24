@@ -1,0 +1,30 @@
+Write an interpreter for a small Lisp. The first input line is a count N, and each of the next N lines holds one expression. Evaluate each and print its value on its own line. Definitions persist across lines.
+
+**Syntax**
+- Tokens are parentheses, dots (always a separate token) and atoms.
+- An atom of digits with an optional leading minus is an integer of unlimited size. Anything else is a case-sensitive symbol.
+- Dotted pairs like (A . B) and (A B . C) can be read. () is the symbol NIL, which also ends lists.
+
+**Evaluation**
+- An integer evaluates to itself.
+- A symbol evaluates to its current local binding, else its global definition, else itself (so T, NIL, built-in names and unbound symbols give themselves).
+- For a list, first check whether its head is literally one of these special forms:
+  - (QUOTE x) returns x unevaluated.
+  - (LAMBDA (params) body) returns itself unchanged as a list, with no closure.
+  - (DEFINE name expr) takes a single name and expression, evaluates expr in the current environment, stores the result globally under name, and returns name.
+  - (COND (test result) ...) returns the evaluated result for the first test that isn't NIL (anything else, including 0, is true), or NIL if none match.
+- Otherwise evaluate the head like any other expression, evaluate the arguments left to right, and apply. The head's value is either a built-in's name or a LAMBDA list, so functions can be passed as arguments and built-ins aliased.
+- Scoping is dynamic: a lambda body is evaluated in the caller's local environment, extended with the parameters bound to the arguments.
+
+**Built-ins**
+- CAR, CDR, CONS.
+- ATOM: T for anything that isn't a pair, including NIL.
+- EQ: deep structural equality, also on lists.
+- PLUS, DIFFERENCE, TIMES, LESSP (less than): exactly two integers each.
+- Predicates return T or NIL.
+
+**Printing**
+- Print atoms plainly, with integers in normal form (007 prints as 7).
+- Print lists as (A B C) with single spaces, and as (A B . C) when the final tail isn't NIL. The empty list prints as NIL, including when nested. QUOTE and LAMBDA lists get no special treatment.
+
+No error handling is needed.

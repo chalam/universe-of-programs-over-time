@@ -1,0 +1,12 @@
+Write a Python line editor that reads commands from standard input and holds its text in memory, starting empty. Lines are numbered from 1. It prints no prompts, and nothing on success except from P and F. Commands are single, case-sensitive capital letters, followed by a space and any arguments:
+
+- `A n`: read the following input lines as text, up to a line that is just `.`, and insert them after line n (0 means at the top). The text is always consumed, even if n turns out to be invalid.
+- `D a b`: delete lines a to b inclusive.
+- `M a b t`: move lines a to b so they come after line t, using the numbering before the move (0 means the top). t can't be from a to b-1; t = b is allowed and leaves the text as it was.
+- `S n /old/new/`: replace only the first occurrence of old with new in line n. This is plain, case-sensitive text, not a regex, and may contain spaces. Either part may be empty; an empty old inserts new at the start of the line. It is an error if old isn't in the line or there aren't exactly three slashes.
+- `P a b`: print lines a to b, each as the line number, a space, then the text.
+- `F /text/`: print every line containing the text (plain, case-sensitive) in the same format. Strip all slashes from both ends of the argument to get the text; empty text matches every line. Print nothing if there is no match.
+- `U`: undo the last successful A, D, M or S, including ones that left the text the same. There is only one level, and undo itself counts as a change, so a second U redoes it. It is an error if nothing has been changed yet.
+- `Q`: quit.
+
+For any error, print just `?`, change nothing (including what U would restore), and carry on. Errors include an unknown command, a blank command line, a non-numeric line number, a line number out of range, and a range where a is greater than b.

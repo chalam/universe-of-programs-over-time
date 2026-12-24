@@ -85,8 +85,8 @@ Ours covers four programs (all but hello). Theirs covers 98 to 100, except FORTR
 
 [The essay](https://borischerny.com/ai/2026/12/21/software-singularity.html) argues that software is becoming faster to build than to plan. These ideas go further. They are this report's, not the essay author's, and "evidence" below says how far the data supports each one. "The larger project" is the one compared above.
 
-1. **Prompt length may measure novelty more than size.** The essay uses program length as a rough proxy for friction, the gap between what a person wants and a machine doing it. In the larger project, a program that counts chess moves takes 3,445 characters of Python and a 770-character prompt, 4.5 times shorter. A screen editor takes 10,827 characters and a 7,110-character prompt, only 1.5 times shorter. Chess rules are already known, while that editor's particular rules had to be spelled out. The chess prompt was later cut to 175 characters. The editor's stayed as it was. If this holds, friction falls most for things that already exist and least for new ones.
-   *Evidence: suggestive. Two hand-picked examples, not a test across all 100 programs.*
+1. **Prompt length may measure novelty more than size.** *(Tested below, and not supported as stated.)* The essay uses program length as a rough proxy for friction, the gap between what a person wants and a machine doing it. In the larger project, a program that counts chess moves takes 3,445 characters of Python and a 770-character prompt, 4.5 times shorter. A screen editor takes 10,827 characters and a 7,110-character prompt, only 1.5 times shorter. Chess rules are already known, while that editor's particular rules had to be spelled out. The chess prompt was later cut to 175 characters. The editor's stayed as it was. If this holds, friction falls most for things that already exist and least for new ones.
+   *Evidence: two hand-picked examples. A test on ten pairs of programs [did not support it](#testing-the-first-idea) except for small programs with a famous core.*
 
 2. **Prompts hide decisions, which compilers don't.** A compiler fills in mechanical details without changing what the program means. A prompt leaves out choices that have several reasonable answers. The larger project's written specifications total 1.78 times as many characters as its early Python programs. A prompt is short partly because the model makes the remaining choices, often without saying so.
    *Evidence: the 1.78 is measured, though specifications also contain explanation. The conclusion is reasoning.*
@@ -106,6 +106,33 @@ Ours covers four programs (all but hello). Theirs covers 98 to 100, except FORTR
 **Together they change the claim:** software is becoming faster to build than to plan, so the advantage goes to whoever can decide and check fastest.
 
 **What to try first:** idea 6. Log those four numbers for five pieces of work. If checking takes longest, idea 3 holds and faster building won't help much. If deciding does, the essay's version fits better.
+
+### Testing the first idea
+
+I tested idea 1 on the ten programs. **As stated, it isn't supported.** The plan, with its pass mark, was committed before any prompt was requested (`novelty/PLAN.md`).
+
+Each program got an unfamiliar twin: one well-known rule was swapped for an invented one, with little change to the code. Fresh Claudes that didn't know the purpose saw one program and wrote the prompt for it. Three wrote each version, and the middle-length prompt was used. It counted only if three more fresh Claudes, seeing just the prompt, all wrote a correct program. All 20 prompts passed that on the first try. The pass mark was the prompt growing more than the program in at least 9 of 10 pairs.
+
+| Program | Invented rule | Prompt, characters | Prompt growth | Python growth | Prompt grew more? | All three unfamiliar prompts longer than all three familiar? |
+|---|---|---|---|---|---|---|
+| Hello | different text | 79 to 82 | 1.04x | 1.00x | yes | no |
+| Primes | crosses out 2i+1, 3i+1 and so on | 132 to 445 | 3.37x | 1.02x | yes | yes |
+| Sort | by last digit | 152 to 242 | 1.59x | 1.29x | yes | yes |
+| Payroll | only hours 31 to 40 get overtime | 1,054 to 898 | 0.85x | 1.02x | no | no |
+| Words | count adds position on the line | 406 to 468 | 1.15x | 1.18x | no | yes |
+| Queens | diagonals reach three squares | 377 to 516 | 1.37x | 0.92x | yes | yes |
+| Linear | terms alternately added and subtracted | 745 to 968 | 1.30x | 1.03x | yes | yes |
+| Calc | `+ -` before `* /` | 1,059 to 978 | 0.92x | 1.00x | no | no |
+| Lisp | COND takes the first NIL test | 1,765 to 1,648 | 0.93x | 1.00x | no | no |
+| Editor | moved lines are reversed | 1,418 to 1,543 | 1.09x | 1.00x | yes | no |
+
+- **The result is 6 of 10, short of 9.** Hello's "yes" is a three-character difference, which means nothing. Measured against the programs Claude wrote instead of mine, it is 7 of 10, also short.
+- **Small programs with a famous core did behave as predicted.** For primes, sort, queens and linear equations, the prompt grew more than the program, and every unfamiliar prompt was longer than every familiar one. Primes went from 132 characters to 445 while the code gained two. I noticed this pattern after seeing the results, so it needs its own test.
+- **For payroll, the calculator and Lisp, the unfamiliar prompt was shorter.** Those prompts are mostly input format, output format and edge cases, which have to be spelled out either way. The longest and shortest of three prompts for the same program typically differed by 14%, enough to hide a one-rule change.
+
+**A possible better version, not yet tested:** being well known saves words on a program's central rule, but not on its format and special cases. As programs grow, the second part takes over.
+
+**Limits.** One changed rule per program is a small dose for the larger ones. The writers were asked to leave out nothing that changes the output, which discourages leaning on shared knowledge. I chose the rules, and one AI did all the writing. The pairs, prompts, answers and tests are in `novelty/`.
 
 ## How it was done
 

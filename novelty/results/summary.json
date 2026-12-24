@@ -1,0 +1,332 @@
+{
+ "pairs": {
+  "hello": {
+   "python": [
+    20,
+    20
+   ],
+   "prompt": [
+    79,
+    82
+   ],
+   "claude_python": [
+    20,
+    20
+   ],
+   "three_prompts": [
+    [
+     75,
+     79,
+     118
+    ],
+    [
+     76,
+     82,
+     85
+    ]
+   ],
+   "python_growth": 1.0,
+   "prompt_growth": 1.038,
+   "claude_growth": 1.0,
+   "prompt_grew_more": true,
+   "grew_more_than_claudes": true,
+   "every_unfamiliar_prompt_longer": false
+  },
+  "primes": {
+   "python": [
+    122,
+    124
+   ],
+   "prompt": [
+    132,
+    445
+   ],
+   "claude_python": [
+    403,
+    287
+   ],
+   "three_prompts": [
+    [
+     132,
+     132,
+     186
+    ],
+    [
+     376,
+     445,
+     453
+    ]
+   ],
+   "python_growth": 1.016,
+   "prompt_growth": 3.371,
+   "claude_growth": 0.712,
+   "prompt_grew_more": true,
+   "grew_more_than_claudes": true,
+   "every_unfamiliar_prompt_longer": true
+  },
+  "sort": {
+   "python": [
+    90,
+    116
+   ],
+   "prompt": [
+    152,
+    242
+   ],
+   "claude_python": [
+    201,
+    188
+   ],
+   "three_prompts": [
+    [
+     145,
+     152,
+     202
+    ],
+    [
+     241,
+     242,
+     250
+    ]
+   ],
+   "python_growth": 1.289,
+   "prompt_growth": 1.592,
+   "claude_growth": 0.935,
+   "prompt_grew_more": true,
+   "grew_more_than_claudes": true,
+   "every_unfamiliar_prompt_longer": true
+  },
+  "payroll": {
+   "python": [
+    457,
+    465
+   ],
+   "prompt": [
+    1054,
+    898
+   ],
+   "claude_python": [
+    625,
+    616
+   ],
+   "three_prompts": [
+    [
+     956,
+     1054,
+     1061
+    ],
+    [
+     775,
+     898,
+     959
+    ]
+   ],
+   "python_growth": 1.018,
+   "prompt_growth": 0.852,
+   "claude_growth": 0.986,
+   "prompt_grew_more": false,
+   "grew_more_than_claudes": false,
+   "every_unfamiliar_prompt_longer": false
+  },
+  "words": {
+   "python": [
+    181,
+    214
+   ],
+   "prompt": [
+    406,
+    468
+   ],
+   "claude_python": [
+    447,
+    499
+   ],
+   "three_prompts": [
+    [
+     394,
+     406,
+     453
+    ],
+    [
+     463,
+     468,
+     523
+    ]
+   ],
+   "python_growth": 1.182,
+   "prompt_growth": 1.153,
+   "claude_growth": 1.116,
+   "prompt_grew_more": false,
+   "grew_more_than_claudes": true,
+   "every_unfamiliar_prompt_longer": true
+  },
+  "queens": {
+   "python": [
+    198,
+    182
+   ],
+   "prompt": [
+    377,
+    516
+   ],
+   "claude_python": [
+    323,
+    390
+   ],
+   "three_prompts": [
+    [
+     358,
+     377,
+     407
+    ],
+    [
+     512,
+     516,
+     525
+    ]
+   ],
+   "python_growth": 0.919,
+   "prompt_growth": 1.369,
+   "claude_growth": 1.207,
+   "prompt_grew_more": true,
+   "grew_more_than_claudes": true,
+   "every_unfamiliar_prompt_longer": true
+  },
+  "linear": {
+   "python": [
+    459,
+    473
+   ],
+   "prompt": [
+    745,
+    968
+   ],
+   "claude_python": [
+    543,
+    536
+   ],
+   "three_prompts": [
+    [
+     736,
+     745,
+     800
+    ],
+    [
+     960,
+     968,
+     970
+    ]
+   ],
+   "python_growth": 1.031,
+   "prompt_growth": 1.299,
+   "claude_growth": 0.987,
+   "prompt_grew_more": true,
+   "grew_more_than_claudes": true,
+   "every_unfamiliar_prompt_longer": true
+  },
+  "calc": {
+   "python": [
+    1028,
+    1028
+   ],
+   "prompt": [
+    1059,
+    978
+   ],
+   "claude_python": [
+    1637,
+    1831
+   ],
+   "three_prompts": [
+    [
+     999,
+     1059,
+     1076
+    ],
+    [
+     952,
+     978,
+     1023
+    ]
+   ],
+   "python_growth": 1.0,
+   "prompt_growth": 0.924,
+   "claude_growth": 1.119,
+   "prompt_grew_more": false,
+   "grew_more_than_claudes": false,
+   "every_unfamiliar_prompt_longer": false
+  },
+  "lisp": {
+   "python": [
+    1536,
+    1536
+   ],
+   "prompt": [
+    1765,
+    1648
+   ],
+   "claude_python": [
+    2605,
+    2867
+   ],
+   "three_prompts": [
+    [
+     1731,
+     1765,
+     1790
+    ],
+    [
+     1613,
+     1648,
+     1654
+    ]
+   ],
+   "python_growth": 1.0,
+   "prompt_growth": 0.934,
+   "claude_growth": 1.101,
+   "prompt_grew_more": false,
+   "grew_more_than_claudes": false,
+   "every_unfamiliar_prompt_longer": false
+  },
+  "editor": {
+   "python": [
+    1460,
+    1466
+   ],
+   "prompt": [
+    1418,
+    1543
+   ],
+   "claude_python": [
+    1818,
+    1618
+   ],
+   "three_prompts": [
+    [
+     1401,
+     1418,
+     1461
+    ],
+    [
+     1450,
+     1543,
+     1553
+    ]
+   ],
+   "python_growth": 1.004,
+   "prompt_growth": 1.088,
+   "claude_growth": 0.89,
+   "prompt_grew_more": true,
+   "grew_more_than_claudes": true,
+   "every_unfamiliar_prompt_longer": false
+  }
+ },
+ "total": {
+  "prompt_grew_more": 6,
+  "grew_more_than_claudes": 7,
+  "typical_prompt_growth": 1.248,
+  "typical_python_growth": 1.041,
+  "typical_claude_growth": 0.996,
+  "same_program_spread": 1.14
+ }
+}

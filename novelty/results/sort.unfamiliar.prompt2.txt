@@ -1,0 +1,1 @@
+Write a program that reads a count from the first line, then that many integers, one per line. Print the integers one per line, sorted ascending by last digit (ignoring any minus sign, so -13 has last digit 3), with ties broken by the numbers' actual signed value, ascending. Keep duplicates.

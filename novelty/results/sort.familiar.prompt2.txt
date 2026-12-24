@@ -1,0 +1,1 @@
+Write a program that reads a count from the first line of input, then that many integers, one per line, and prints those integers in ascending order, one per line, keeping duplicates.

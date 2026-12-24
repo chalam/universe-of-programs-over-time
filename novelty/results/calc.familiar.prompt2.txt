@@ -1,0 +1,9 @@
+Write a line-by-line integer calculator. The first line of input is a number N, followed by N lines, each holding one statement. Handle them in order, with variables persisting between lines.
+
+A statement is either an expression, in which case print its value on its own line, or `variable = expression`, which stores the value and prints nothing. Variables are single letters, case-sensitive, and count as 0 if never set.
+
+Expressions use non-negative integer literals (digit runs), variables, parentheses, binary + - * / with the usual precedence and left associativity, and unary minus, which binds tighter than the binary operators and can be repeated (`--3`, `2*-3`). There is no unary plus. Integers are arbitrary size. Division is done as floating-point division and then truncated toward zero, so -7/2 is -3 (very large values lose precision accordingly).
+
+Spaces are ignored except that they separate numbers, so `1 2` is an error.
+
+If a line has any syntax error (including an empty line, leftover text after the expression, multi-letter names, implicit multiplication like `2a`, chained assignment like `a=b=3`, or unknown characters) or divides by zero, print just `ERROR` for that line, leave all variables unchanged, and carry on with the next line.

@@ -1,0 +1,5 @@
+Write a program that solves a system of n linear equations in n unknowns. The input has one number per line: first the integer n, then the augmented matrix row by row, with each row giving its n coefficients followed by its right-hand side (all real numbers).
+
+Use Gauss-Jordan elimination in double precision with partial pivoting. For each column in turn, choose the row, from the current one down, with the largest absolute value in that column (the topmost on ties). If that value is below 0.0001 in absolute terms, print only `SINGULAR` and stop. Otherwise swap that row into place, divide it by the pivot, and eliminate the column from all other rows. The pivot test applies to the values as they stand at that point, after the earlier normalising and elimination, with no other scaling.
+
+If it succeeds, print one line per unknown, in order and numbered from 1, in the form `X 1 = 2.500`, with 3 decimals. Deliberately flip the sign of the even-numbered unknowns (X 2, X 4, ...) before printing, and leave the odd ones as they are. Keep the minus sign on negative zero and on negatives that round to zero, so an even-numbered unknown that is exactly 0 prints as `-0.000`.

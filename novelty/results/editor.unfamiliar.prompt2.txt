@@ -1,0 +1,11 @@
+Write a line editor program that reads commands from standard input, starting with an empty list of lines (numbered from 1), until a line that is exactly `Q`. The command is the line's first character (uppercase), and its arguments start at the third character. Successful edits print nothing.
+
+- `A n`: read the following input lines as text up to a line that is just `.`, and insert them after line n (0 = at the start). The text is always consumed, even if n turns out to be invalid.
+- `D a b`: delete lines a to b.
+- `M a b t`: move lines a to b to after line t (0 = at the start), with the block's line order reversed. t uses the numbering before the move, and must be less than a or at least b, and from 0 to the line count. If t is a-1 or b, the block is just reversed in place.
+- `S n /old/new/`: replace only the first occurrence of old in line n with new. This is plain, case-sensitive text that may contain spaces, and either part may be empty (an empty old inserts new at the start of the line). There must be exactly three slashes; ignore anything before the first or after the last. It's an error if old isn't in the line.
+- `P a b`: print lines a to b, each as its number, a space, then the text.
+- `F /text/`: print, in the same format, every line containing text (plain, case-sensitive). Strip all slashes from both ends of the argument, but keep inner ones. Empty text matches every line; print nothing if there are no matches.
+- `U`: undo the last successful change (A, D, M, S or U). There is only one level, so a second U redoes it. An A with no text or a move that changes nothing still counts as a change. It's an error if nothing has been changed yet.
+
+Ranges need 1 <= a <= b <= line count, and other line numbers must exist (except where 0 is allowed). For any error, including an unknown or empty command, or missing or non-numeric numbers, print `?`, leave the lines and undo state unchanged, and carry on.
