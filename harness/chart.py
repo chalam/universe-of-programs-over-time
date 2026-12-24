@@ -53,7 +53,7 @@ def svg(D,m,show='typ'):
         o.append(f'<path class="lead" d="M{p:.1f} {T-34}V{T-26}L{xs[k]:.1f} {T-4}V{H-B}"/><text class="lang{cl}" transform="translate({p+4:.1f} {T-40}) rotate(-62)">{escape(D[k]["name"])}</text>')
     val=lambda k,q: None if (m=='tokens' and k=='mc704') else (D[k][m+'_gm4'] if q=='typ' else D[k][m][q])
     for q,_ in PROG+[('typ','')]:      # one layer per measure; the page shows one at a time over the small dots
-        o.append(f'<g class="layer" data-q="{q}"{"" if q==show else " hidden"}>')
+        off='' if q==show else ' hidden=""'; o.append(f'<g class="layer" data-q="{q}"{off}>')
         dots=[(xs[k],Y(val(k,q))) for k in ks if val(k,q)]
         for f in FAM:                  # join versions of the same language only
             pts=[(xs[k],Y(val(k,q))) for k in f if val(k,q)]
