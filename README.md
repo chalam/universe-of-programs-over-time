@@ -8,6 +8,8 @@ The biggest cut came first: a typical program took 161 lines of IBM 704 assembly
 
 The report also compares these results with [a larger published project](https://github.com/bcherny/universe-of-programs-over-time) on the same question, and adds six ideas that go beyond the essay behind it. One of them was tested on ten pairs of programs and was not supported.
 
+This is a separate project. It is not affiliated with or endorsed by Boris Cherny, whose project has the same name.
+
 All programs, prompts and reviews here were written by an AI (Claude).
 
 ## What is here
@@ -38,3 +40,7 @@ Counting and drawing need only Python (the PNGs also need Node with Playwright).
 - `tc/v7a/rp06-0.disk`: a Unix V7 disk image for open-simh's PDP-11
 - `probe/py091`: Python 0.9.1 built from source
 - `tc/jdk10/lib/classes.zip`: the class library from JDK 1.0.2
+
+## License
+
+[MIT](LICENSE). `harness/i704-halt.patch` changes a simulator that belongs to others, and that code stays under its own license.
