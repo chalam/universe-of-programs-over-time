@@ -46,7 +46,9 @@ The range shows how the ratio moves when any one program is left out. It is the 
 
 On December 21, 2026 Boris Cherny, who created Claude Code, published [an essay](https://borischerny.com/ai/2026/12/21/software-singularity.html) with a chart from [an experiment on the same question](https://github.com/bcherny/universe-of-programs-over-time): 100 programs in 28 languages and as prompts. I compared each language with the same project's own C. Code lines are as each project counted them (neither counts blank lines or comments). Characters and prompts are counted by one rule for both.
 
-![Size relative to C in both projects](charts/comparison.png)
+![Size relative to C in both projects, from the oldest language to the newest](charts/comparison.png)
+
+*Each point is the geometric mean over that project's own programs. Rows run from oldest to newest by the version year used here, and each arrow goes to the next newer language. An arrow means "next in time", not that one language grew out of the other. The published project dates some languages by their first appearance, which would put Haskell (1990) just before Python (1991). The last orange arrow goes from its prompts as first written to their shortened versions.*
 
 | Size compared with C | Lines, ours | Lines, theirs | Characters, ours | Characters, theirs |
 |---|---|---|---|---|
