@@ -82,7 +82,7 @@ a{{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}}ul{{ma
 @media(max-width:600px){{table{{font-size:14px}}.b{{grid-template-columns:minmax(0,1fr) 3em}}.b span{{grid-column:1/-1;margin-bottom:-12px}}.g{{grid-template-columns:minmax(0,1fr) auto}}.g>i{{grid-column:1/-1;grid-row:2}}.scroll .name{{position:sticky;inset-inline-start:0;width:34vw;background:var(--bg)}}.stack thead{{display:none}}.stack tr{{display:grid;padding-block:10px}}.stack td{{border:0;padding:2px 0}}.stack td:first-child{{font-weight:700}}}}
 </style></head><body>
 <header><h1>The biggest cut in code came first</h1>
-<p><span>I wrote the same five programs in 17 language versions, from 1955 machine code to Java 17, and as prompts to Claude. Assembly to FORTRAN made a typical program {r("sap","f2"):.1f} times shorter. The next fifty years, FORTRAN to Python, made it {r("f2","py3"):.1f} times shorter again. A prompt has less than half the lines of the Python, but it is a different kind of thing.</span></p></header>
+<p><span>Claude, an AI, wrote the same five programs in 17 language versions, from 1955 machine code to Java 17, and as prompts to Claude. Assembly to FORTRAN made a typical program {r("sap","f2"):.1f} times shorter. The next fifty years, FORTRAN to Python, made it {r("f2","py3"):.1f} times shorter again. A prompt has less than half the lines of the Python, but it is a different kind of thing.</span></p></header>
 <main>
 <div><div class="ctl"><div role="group" aria-label="Measure">{btn("m","lines","Lines",1)}{btn("m","tokens","Tokens",0)}</div><div role="group" aria-label="Program">{btn("q","typ","Typical",1)}{"".join(btn("q",p,n,0) for p,n in PROG[::-1])}</div></div>
 <div class="scroll wrap">{svg(D,"lines")}{svg(D,"tokens").replace("<svg ","<svg hidden ",1)}</div>
@@ -99,8 +99,8 @@ a{{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}}ul{{ma
 <section class="tint"><h2>Is a prompt a program?</h2>
 <p>It is what you type, so it is on the chart. But someone still has to run, check and maintain what comes back. Lines for a typical program:</p>
 {bh}
-<p style="margin-top:16px">In lines, the prompt is {r("claude","py3"):.2f} times the length of my Python. In tokens it is {r("claude","py3","tokens"):.2f} times, and in characters {r("claude","py3","chars"):.2f} times. Count the hidden instructions in full for every program and the token advantage nearly disappears: {B["claude_with_system_prompt"]["tokens"]:.0f} against {D["py3"]["tokens_gm4"]:.0f}.</p>
-<p>Claude's own Python is {X["claude_wrote"]["lines_gm4"]/D["py3"]["lines_gm4"]:.1f} times as long as the polished version I compared it with. Style can move these numbers about as much as fifty years of language design.</p></section>
+<p style="margin-top:16px">In lines, the prompt is {r("claude","py3"):.2f} times the length of the polished Python. In tokens it is {r("claude","py3","tokens"):.2f} times, and in characters {r("claude","py3","chars"):.2f} times. Count the hidden instructions in full for every program and the token advantage nearly disappears: {B["claude_with_system_prompt"]["tokens"]:.0f} against {D["py3"]["tokens_gm4"]:.0f}.</p>
+<p>Claude's own Python is {X["claude_wrote"]["lines_gm4"]/D["py3"]["lines_gm4"]:.1f} times as long as the polished version it is compared with. Style can move these numbers about as much as fifty years of language design.</p></section>
 
 <section><h2>Read the programs</h2><div class="ctl"><label>Program <select id="vp">{"".join(f'<option value="{p}">{n}</option>' for p,n in PROG)}</select></label><label>Language <select id="vk">{opts}</select></label></div>
 <pre tabindex="0"><code id="src"></code></pre></section>
@@ -111,15 +111,15 @@ a{{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}}ul{{ma
 <div class="scroll" tabindex="0" role="region" aria-label="Comparison chart, scrolls sideways on small screens">{CMP}</div>
 <p class="key" style="max-width:none">Each point is the geometric mean over that project's own programs, on a log scale. An arrow means "next in time", by the version year used here, not that one language grew out of the other. The published project's own dates would put Haskell just before Python. The last orange arrow goes from its prompts as first written to their shortened versions.</p>
 <div class="two" style="margin-top:20px"><p><b>Where they agree.</b> Size drops sharply from assembly to FORTRAN, then goes back and forth for decades, then drops again with prompts. Early Python takes about half the lines of C in both: {vs("Python (early)","ours"):.2f} times here and {vs("Python (early)","theirs"):.2f} times there.</p>
-<p><b>Where they don't.</b> JavaScript isn't a like-for-like pair: mine is the 1996 version with its web page, theirs the 1999 version without one. And their prompts fell from {vs("Prompt (theirs before shortening)","theirs"):.2f} to {vs("Prompt (theirs shortened)","theirs"):.2f} times C once they were cut to the shortest wording that still passed, so a prompt's length depends on how hard someone tries to shorten it.</p></div>
-<p>Claude wrote the programs in both projects, so they could share the same habits. I used the published counts and didn't rerun those programs.</p></section>
+<p><b>Where they don't.</b> JavaScript isn't a like-for-like pair: this project uses the 1996 version with its web page, theirs the 1999 version without one. And their prompts fell from {vs("Prompt (theirs before shortening)","theirs"):.2f} to {vs("Prompt (theirs shortened)","theirs"):.2f} times C once they were cut to the shortest wording that still passed, so a prompt's length depends on how hard someone tries to shorten it.</p></div>
+<p>Claude wrote the programs in both projects, so they could share the same habits. This page uses the published counts; those programs weren't rerun.</p></section>
 
 <section><h2>A follow-up idea that failed its test</h2>
-<p>I suspected that prompts are short because the programs are well known, so an unfamiliar program should need a longer one. To test it, I gave ten programs an unfamiliar twin: one well-known rule swapped for an invented one, with little change to the code. Fresh Claudes that didn't know the purpose wrote the prompts.</p>
+<p>The idea was that prompts are short because the programs are well known, so an unfamiliar program should need a longer one. To test it, ten programs were given an unfamiliar twin: one well-known rule swapped for an invented one, with little change to the code. Fresh Claudes that didn't know the purpose wrote the prompts.</p>
 <p><b>The prompt grew more than the program in {N["total"]["prompt_grew_more"]} of 10 pairs. The pass mark, fixed beforehand, was 9.</b></p>
 <p class="key" style="margin-top:18px;max-width:none"><span class="dot me"></span>Prompt growth &nbsp; <span class="dot"></span>Python growth. The upright line means no change in size. Smallest program at the top, with its invented rule underneath.</p>
 {pairs}
-<div class="two" style="margin-top:24px"><p><b>Where it held.</b> For primes, sort, eight queens and linear equations, the prompt grew more than the program, and every unfamiliar prompt was longer than every familiar one. The primes prompt went from {N["pairs"]["primes"]["prompt"][0]} characters to {N["pairs"]["primes"]["prompt"][1]}, while the code gained two. I noticed this group only afterwards, so it needs its own test.</p>
+<div class="two" style="margin-top:24px"><p><b>Where it held.</b> For primes, sort, eight queens and linear equations, the prompt grew more than the program, and every unfamiliar prompt was longer than every familiar one. The primes prompt went from {N["pairs"]["primes"]["prompt"][0]} characters to {N["pairs"]["primes"]["prompt"][1]}, while the code gained two. This group was noticed only afterwards, so it needs its own test.</p>
 <p><b>Where it didn't.</b> Payroll, the calculator and the Lisp interpreter got shorter prompts. Theirs are mostly formats and special cases, which have to be spelled out either way. The writers were also told to leave nothing out, which discourages relying on shared knowledge.</p></div></section>
 
 <section class="tint"><h2>The more useful next step: log your own hours</h2>
@@ -128,17 +128,17 @@ a{{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}}ul{{ma
 <p>If building takes less time than deciding, the essay's claim holds for you. If checking takes longest, building faster won't help much until checking speeds up.</p></section>
 
 <section><h2>What the critics said</h2><div class="two"><div><h3>Fixed after review</h3><ul>
-<li><b>Bugs.</b> Three code reviewers found faults that my tests had missed in six languages, and weak spots in four more. One was dollars held in floating point, which would have lost a cent on a real IBM 704. I fixed them, wrote fresh random tests, and every version passed.</li>
+<li><b>Bugs.</b> Three code reviewers found faults that the tests had missed in six languages, and weak spots in four more. One was dollars held in floating point, which would have lost a cent on a real IBM 704. They were fixed, and every version passed fresh random tests.</li>
 <li><b>A trend line.</b> The first chart drew one line through every language, which suggested a steady decline. The statistician showed there isn't one, so lines now join only versions of the same language.</li>
-<li><b>Wrong years.</b> Five languages moved to the year of the version I actually used, such as LISP 1.5 to 1962 and C to 1979.</li>
-<li><b>Later features.</b> The Python 3 and JavaScript ES6 programs used newer syntax. I rewrote them to fit 2008 and 2015.</li>
+<li><b>Wrong years.</b> Five languages moved to the year of the version actually used, such as LISP 1.5 to 1962 and C to 1979.</li>
+<li><b>Later features.</b> The Python 3 and JavaScript ES6 programs used newer syntax. They were rewritten to fit 2008 and 2015.</li>
 <li><b>Machine code tokens.</b> They were counted by a different rule from the rest, so they are gone.</li></ul></div>
 <div><h3>Objections that still stand</h3><ul>
 <li><b>One author.</b> A single AI wrote every program and every prompt, and AI reviewers checked them. Another author's numbers would differ.</li>
 <li><b>Five small programs.</b> Nothing here uses files, databases, networks or several modules. Assembly is roughly {B["sap"]["lines_range"][0]:.0f} to {B["sap"]["lines_range"][1]:.0f} times Python, depending on which program you leave out.</li>
-<li><b>Lines are not effort.</b> I didn't measure time, debugging, testing or upkeep.</li>
-<li><b>Prompts got a second draft.</b> I reworded three of the five. The first editor prompt failed all three tries because one rule was unclear.</li>
-<li><b>Libraries count for a lot.</b> Python sorts in 3 lines because the library does it. A 1956 shop would also have borrowed its number conversion routines, which my assembly spells out.</li>
+<li><b>Lines are not effort.</b> Nobody measured time, debugging, testing or upkeep.</li>
+<li><b>Prompts got a second draft.</b> Three of the five were reworded. The first editor prompt failed all three tries because one rule was unclear.</li>
+<li><b>Libraries count for a lot.</b> Python sorts in 3 lines because the library does it. A 1956 shop would also have borrowed its number conversion routines, which the assembly here spells out.</li>
 <li><b>Missing languages.</b> APL would probably have been very short in the 1960s. Perl, BASIC and Smalltalk are missing too.</li>
 <li><b>Not a full-screen editor.</b> It edits by typed commands, like the Unix editor ed, so that a 1956 machine could run it.</li></ul></div></div></section>
 
@@ -147,6 +147,7 @@ a{{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}}ul{{ma
 
 <section><h2>How each one was tested</h2><p>Every program ran and passed the same tests: up to six per program, including random ones made after the code was finished. None had to be stepped through by hand alone, but not everything ran on original software.</p>
 <table class="stack"><thead><tr><th>Language</th><th>Closeness</th><th>Ran on</th></tr></thead><tbody>{ran}</tbody></table></section>
+<section><p>Claude wrote the programs, prompts and reviews. The code, tests and full report are <a href="https://github.com/chalam/universe-of-programs-over-time">on GitHub</a>.</p></section>
 </main>
 <script src="programs.js"></script>
 <script>{{
