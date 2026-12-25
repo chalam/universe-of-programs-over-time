@@ -66,8 +66,8 @@ button,select{{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border
 button[aria-pressed=true]{{background:var(--ink);color:var(--on);border-color:var(--ink)}}:focus-visible{{outline:3px solid var(--typ);outline-offset:2px}}
 .scroll{{overflow-x:auto}}{CSS}.wrap svg{{min-width:860px}}.wrap svg[hidden]{{display:none}}.hit{{cursor:pointer;outline:none}}.hit.on,.hit:focus{{fill:var(--typ);fill-opacity:.12}}
 #read{{min-height:5.2em;border-top:2px solid var(--ink);padding-top:10px;margin-top:4px}}#read p{{max-width:none;margin:0}}#read b{{font-size:19px}}
-.key{{color:var(--mute);font-size:15px}}
-section{{padding-block:clamp(34px,5vw,56px)}}.band{{}}section.tint{{background:var(--bar);max-width:none}}section.tint>*{{max-width:1176px;margin-inline:auto}}
+.key{{color:var(--mute);font-size:15px;max-width:47.6em}}
+section{{padding-block:clamp(24px,3vw,36px)}}
 .three{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px 40px}}.three strong{{display:block;font-size:44px;line-height:1.1}}.three p{{margin:4px 0 0}}
 .b{{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3em;gap:14px;align-items:center;margin:8px 0}}.b i{{height:24px;background:var(--typ);border-radius:0 4px 4px 0}}.b i.me{{background:var(--me)}}
 .g{{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr) 8.6em;gap:4px 18px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}}.g small{{display:block;font-size:14px;line-height:1.35;color:var(--mute)}}.g>i{{position:relative;height:26px;background:linear-gradient(var(--faint),var(--faint)) var(--one) 0/2px 100% no-repeat}}
@@ -77,7 +77,7 @@ section{{padding-block:clamp(34px,5vw,56px)}}.band{{}}section.tint{{background:v
 @media(min-width:1104px){{.swipe{{display:none}}}}.c-tr{{stroke-width:2;opacity:.75}}.c-ab{{stroke:var(--typ)}}.c-ao{{stroke:var(--me);stroke-dasharray:5 4}}.c-us{{fill:var(--typ);stroke:var(--bg);stroke-width:2}}.c-them{{fill:none;stroke:var(--me);stroke-width:3}}
 .two{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:26px 56px}}
 pre{{font:14px/1.5 "IBM Plex Mono",Menlo,monospace;margin:12px 0 0;max-height:560px;overflow:auto;padding:0;border:1px solid var(--line);background:repeating-linear-gradient(var(--bg) 0 42px,var(--bar) 42px 84px) local}}pre code{{display:block;padding:0 16px;width:max-content;min-width:100%;overflow-wrap:normal}}
-table{{border-collapse:collapse;width:100%;font-size:16px}}th,td{{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}}th:first-child,td:first-child,.stack td,.stack th{{text-align:left}}th{{font-weight:600;color:var(--mute)}}
+table{{border-collapse:collapse;width:100%;font-size:16px}}th,td{{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}}th:first-child,td:first-child,.stack td,.stack th{{text-align:left}}th{{font-weight:600;color:var(--mute)}}th:first-child,td:first-child{{padding-left:0}}th:last-child,td:last-child{{padding-right:0}}@media(min-width:900px){{.stack td:not(:last-child){{white-space:nowrap;padding-right:28px}}}}
 a{{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}}ul{{margin:0;padding-left:1.1em}}li{{margin-bottom:10px;max-width:44em}}
 @media(max-width:600px){{table{{font-size:14px}}.b{{grid-template-columns:minmax(0,1fr) 3em}}.b span{{grid-column:1/-1;margin-bottom:-12px}}.g{{grid-template-columns:minmax(0,1fr) auto}}.g>i{{grid-column:1/-1;grid-row:2}}.scroll .name{{position:sticky;inset-inline-start:0;width:34vw;background:var(--bg)}}.stack thead{{display:none}}.stack tr{{display:grid;padding-block:10px}}.stack td{{border:0;padding:2px 0}}.stack td:first-child{{font-weight:700}}}}
 </style></head><body>
@@ -97,7 +97,7 @@ a{{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}}ul{{ma
 <div><strong>{D["sap"]["lines"]["editor"]} → {D["claude"]["lines"]["editor"]}</strong><p>Lines for the text editor, from 1956 assembly to a prompt. COBOL needs {D["cob60"]["lines"]["editor"]}, C {D["c"]["lines"]["editor"]}, Java 17 {D["j17"]["lines"]["editor"]} and Python 3 {D["py3"]["lines"]["editor"]}.</p></div>
 </div></section>
 
-<section class="tint"><h2>Is a prompt a program?</h2>
+<section><h2>Is a prompt a program?</h2>
 <p>It is what you type, so it is on the chart. But someone still has to run, check and maintain what comes back. Lines for a typical program:</p>
 {bh}
 <p style="margin-top:16px">In lines, the prompt is {r("claude","py3"):.2f} times the length of the polished Python. In tokens it is {r("claude","py3","tokens"):.2f} times, and in characters {r("claude","py3","chars"):.2f} times. Count the hidden instructions in full for every program and the token advantage nearly disappears: {B["claude_with_system_prompt"]["tokens"]:.0f} against {D["py3"]["tokens_gm4"]:.0f}.</p>
@@ -110,7 +110,7 @@ a{{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}}ul{{ma
 <p>Cherny, who created Claude Code, ran <a href="https://github.com/bcherny/universe-of-programs-over-time">the original experiment</a> with 100 programs in 28 languages and as prompts. Here each project's languages are compared with that project's own C, from oldest to newest. Left means shorter.</p>
 <p class="key swipe">Swipe the chart sideways to see it all.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Comparison chart, scrolls sideways on small screens">{CMP}</div>
-<p class="key" style="max-width:none">Each point is the geometric mean over that project's own programs, on a log scale. An arrow means "next in time", by the version year used here, not that one language grew out of the other. The published project's own dates would put Haskell just before Python. The last orange arrow goes from its prompts as first written to their shortened versions.</p>
+<p class="key">Each point is the geometric mean over that project's own programs, on a log scale. An arrow means "next in time", by the version year used here, not that one language grew out of the other. The published project's own dates would put Haskell just before Python. The last orange arrow goes from its prompts as first written to their shortened versions.</p>
 <div class="two" style="margin-top:20px"><p><b>Where they agree.</b> Size drops sharply from assembly to FORTRAN, then goes back and forth for decades, then drops again with prompts. Early Python takes about half the lines of C in both: {vs("Python (early)","ours"):.2f} times here and {vs("Python (early)","theirs"):.2f} times there.</p>
 <p><b>Where they don't.</b> JavaScript isn't a like-for-like pair: this project uses the 1996 version with its web page, theirs the 1999 version without one. And their prompts fell from {vs("Prompt (theirs before shortening)","theirs"):.2f} to {vs("Prompt (theirs shortened)","theirs"):.2f} times C once they were cut to the shortest wording that still passed, so a prompt's length depends on how hard someone tries to shorten it.</p></div>
 <p>Claude wrote the programs in both projects, so they could share the same habits. This page uses the published counts; those programs weren't rerun.</p></section>
@@ -123,7 +123,7 @@ a{{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}}ul{{ma
 <div class="two" style="margin-top:24px"><p><b>Where it held.</b> For primes, sort, eight queens and linear equations, the prompt grew more than the program, and every unfamiliar prompt was longer than every familiar one. The primes prompt went from {N["pairs"]["primes"]["prompt"][0]} characters to {N["pairs"]["primes"]["prompt"][1]}, while the code gained two. This group was noticed only afterwards, so it needs its own test.</p>
 <p><b>Where it didn't.</b> Payroll, the calculator and the Lisp interpreter got shorter prompts. Theirs are mostly formats and special cases, which have to be spelled out either way. The writers were also told to leave nothing out, which discourages relying on shared knowledge.</p></div></section>
 
-<section class="tint"><h2>The more useful next step: log your own hours</h2>
+<section><h2>The more useful next step: log your own hours</h2>
 <p>Record the hours you spend deciding, building, checking and waiting, because that tests the main claim of <a href="https://borischerny.com/ai/2026/12/21/software-singularity.html">Boris Cherny's essay on the software singularity</a> on real work. The essay says software is becoming faster to build than to plan. Five pieces of work are enough for a first look.</p>
 <div class="four"><div><h3>Deciding</h3><p>Working out what to build and how you'll know it's right.</p></div><div><h3>Building</h3><p>From the first request to a version that runs.</p></div><div><h3>Checking</h3><p>Testing, reviewing and fixing what that turns up.</p></div><div><h3>Waiting</h3><p>For people, approvals or slow tools.</p></div></div>
 <p>If building takes less time than deciding, the essay's claim holds for you. If checking takes longest, building faster won't help much until checking speeds up.</p></section>
