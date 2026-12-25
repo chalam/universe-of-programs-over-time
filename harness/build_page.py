@@ -59,7 +59,7 @@ body{{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "IBM Plex Sa
 main>*,header>*{{max-width:1240px;margin-inline:auto;padding-inline:clamp(16px,3vw,32px)}}
 header{{padding:clamp(28px,5vw,52px) 0 20px}}
 h1{{font-size:clamp(32px,5vw,52px);line-height:1.05;margin-block:0 14px;letter-spacing:-.015em}}
-header p{{font-size:clamp(18px,2vw,21px);line-height:1.45}}header p{{max-width:none}}header p span{{display:block;max-width:44em}}
+header p{{font-size:clamp(18px,2vw,21px);line-height:1.45}}header p{{max-width:1240px;margin-inline:auto}}header p span{{display:block;max-width:44em}}
 h2{{font-size:clamp(25px,3vw,32px);line-height:1.12;margin:0 0 14px}}h3{{font-size:19px;margin:0 0 4px}}p{{margin:0 0 12px;max-width:42em}}
 .ctl{{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:8px}}.ctl div{{display:flex;flex-wrap:wrap;gap:4px}}
 button,select{{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:3px;cursor:pointer}}
@@ -83,7 +83,7 @@ a{{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}}ul{{ma
 </style></head><body>
 <header><h1>The biggest cut in code came first</h1>
 <p><span>Claude wrote the same five programs in 17 language versions, from 1955 machine code to Java 17, and as prompts to itself. Assembly to FORTRAN made a typical program {r("sap","f2"):.1f} times shorter. The next fifty years, FORTRAN to Python, made it {r("f2","py3"):.1f} times shorter again. A prompt has less than half the lines of the Python, but it is a different kind of thing.</span></p>
-<p style="font-size:18px;line-height:1.5;max-width:46em;margin-top:14px"><b>The original idea is Boris Cherny's.</b> He asked how much code a program takes and how that has changed, and published <a href="https://github.com/bcherny/universe-of-programs-over-time">his original experiment</a> and <a href="https://borischerny.com/ai/2026/12/21/software-singularity.html">an essay about it</a>. This separate project builds on his idea with its own versions of five programs. It follows seven languages from an early version to a later one, and tests whether unfamiliar programs need longer prompts. He isn't involved in it and hasn't endorsed it.</p></header>
+<p style="font-size:18px;line-height:1.5;margin-top:14px"><span style="max-width:46em"><b>The original idea is Boris Cherny's.</b> He asked how much code a program takes and how that has changed, and published <a href="https://github.com/bcherny/universe-of-programs-over-time">his original experiment</a> and <a href="https://borischerny.com/ai/2026/12/21/software-singularity.html">an essay about it</a>. This separate project builds on his idea with its own versions of five programs. It follows seven languages from an early version to a later one, and tests whether unfamiliar programs need longer prompts. He isn't involved in it and hasn't endorsed it.</span></p></header>
 <main>
 <div><div class="ctl"><div role="group" aria-label="Measure">{btn("m","lines","Lines",1)}{btn("m","tokens","Tokens",0)}</div><div role="group" aria-label="Program">{btn("q","typ","Typical",1)}{"".join(btn("q",p,n,0) for p,n in PROG[::-1])}</div></div>
 <div class="scroll wrap">{svg(D,"lines")}{svg(D,"tokens").replace("<svg ","<svg hidden ",1)}</div>
